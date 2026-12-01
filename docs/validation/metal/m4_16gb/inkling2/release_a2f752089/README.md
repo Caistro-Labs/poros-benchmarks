@@ -1,7 +1,7 @@
 # Inkling 2 Mini on the 16 GB M4 at commit a2f752089 (2026-11-30)
 
 Run A of `../README.md` again on commit a2f7520893fc01f5d4a0b61499663be3a11b18f7 (the commit the
-1.0.1 recipes are certified at), with the plain command: on this commit the family is validated
+1.0.1 recipes are certified at), with the plain command: on this commit the family is checked
 on a Mac, so the run has no `--unvalidated`. Then `poros check` on the model.
 
 Machine: Apple M4, 10 GPU cores, 16 GB (`apple-m4-10gpu-16gb`), macOS build 26B131. Run of
