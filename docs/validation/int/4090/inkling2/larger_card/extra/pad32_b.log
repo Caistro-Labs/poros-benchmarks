@@ -1,0 +1,215 @@
+VAL_HOOK installed
+2026-11-27 15:46:36,361 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+[15:46:36] config <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+2026-11-27 15:46:36,402 INFO config <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+2026-11-27 15:46:41,658 INFO HTTP Request: HEAD https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-11-27 15:46:41,662 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/OpenAssistant/oasst1/fdf72ae0827c1cda404aff25b6603abec9e3399b/README.md?%2Fdatasets%2FOpenAssistant%2Foasst1%2Fresolve%2Fmain%2FREADME.md=&etag=%227973fcd39f6489029d0b5e7409f0ed9e6cee468a%22 "HTTP/1.1 200 OK"
+2026-11-27 15:46:41,675 INFO HTTP Request: HEAD https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/oasst1.py "HTTP/1.1 404 Not Found"
+2026-11-27 15:46:41,702 INFO HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/OpenAssistant/oasst1/OpenAssistant/oasst1.py "HTTP/1.1 404 Not Found"
+2026-11-27 15:46:41,721 INFO HTTP Request: GET https://huggingface.co/api/datasets/OpenAssistant/oasst1/revision/fdf72ae0827c1cda404aff25b6603abec9e3399b "HTTP/1.1 200 OK"
+2026-11-27 15:46:41,737 INFO HTTP Request: HEAD https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/.huggingface.yaml "HTTP/1.1 404 Not Found"
+2026-11-27 15:46:41,781 INFO HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=OpenAssistant/oasst1 "HTTP/1.1 200 OK"
+2026-11-27 15:46:41,799 INFO HTTP Request: GET https://huggingface.co/api/datasets/OpenAssistant/oasst1/tree/fdf72ae0827c1cda404aff25b6603abec9e3399b/data?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-27 15:46:41,814 INFO HTTP Request: GET https://huggingface.co/api/datasets/OpenAssistant/oasst1/tree/fdf72ae0827c1cda404aff25b6603abec9e3399b?recursive=false&expand=false "HTTP/1.1 200 OK"
+2026-11-27 15:46:41,828 INFO HTTP Request: HEAD https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/dataset_infos.json "HTTP/1.1 404 Not Found"
+[15:46:41] gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition sm=12.0 vram=102038896640 one_layer=525783040
+2026-11-27 15:46:41,920 INFO gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition sm=12.0 vram=102038896640 one_layer=525783040
+[15:46:41] loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 15:46:41,990 INFO loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 15:47:02,299 WARNING 422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+2026-11-27 15:47:02,307 INFO streamed MoE load: 3072 expert slabs quantized on cuda (store=ram)
+[15:47:02] loaded in 20.3s
+2026-11-27 15:47:02,307 INFO loaded in 20.3s
+[15:47:02] prepare_moe streamed streamed=True
+2026-11-27 15:47:02,308 INFO prepare_moe streamed streamed=True
+VAL_ARM 1 prepare_moe streamed=True expert_compute=reference POROS_INKLING_ATTENTION='fused'
+2026-11-27 15:47:03,561 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+2026-11-27 15:47:03,572 INFO Found 24 transformer layers
+2026-11-27 15:47:03,574 INFO Froze embeddings at 'model.embed_tokens'
+2026-11-27 15:47:03,574 INFO Froze LM head at 'lm_head'
+2026-11-27 15:47:03,574 INFO BlockManager initialized: 24 layers -> 24 blocks (block_size=1)
+2026-11-27 15:47:04,852 INFO Offloaded all 24 blocks to CPU storage
+2026-11-27 15:47:04,860 INFO prepare_moe complete: 3072 experts quantized, 24 blocks installed, guarantee=experimental_moe_streamed, dense_streamed=True
+[15:47:04] prepare_moe streamed done in 2.6s dense_streamed=True experts=3072 blocks=24
+2026-11-27 15:47:04,860 INFO prepare_moe streamed done in 2.6s dense_streamed=True experts=3072 blocks=24
+[15:47:04] train streamed steps=32 seq_len=256
+2026-11-27 15:47:04,860 INFO train streamed steps=32 seq_len=256
+VAL_ATTN_VERDICT arm=1 {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}
+[15:48:51] streamed sec/step=3.2920 peak_vram=7908630016 eval_ce=22.257298 last_loss=1.071979
+2026-11-27 15:48:51,232 INFO streamed sec/step=3.2920 peak_vram=7908630016 eval_ce=22.257298 last_loss=1.071979
+[15:48:52] loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 15:48:52,585 INFO loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 15:49:08,965 WARNING 422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+2026-11-27 15:49:08,974 INFO streamed MoE load: 3072 expert slabs quantized on cuda (store=ram)
+[15:49:08] loaded in 16.4s
+2026-11-27 15:49:08,974 INFO loaded in 16.4s
+[15:49:08] prepare_moe resident streamed=False
+2026-11-27 15:49:08,975 INFO prepare_moe resident streamed=False
+VAL_ATTN_CALLS arm=1 eager=0 fused=3120 (before the next arm's prepare)
+VAL_ARM 2 prepare_moe streamed=False expert_compute=reference POROS_INKLING_ATTENTION='fused'
+2026-11-27 15:49:10,227 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+2026-11-27 15:49:10,230 INFO prepare_moe complete: 3072 experts quantized, 24 blocks installed, guarantee=resident_reference, dense_streamed=False
+[15:49:10] prepare_moe resident done in 1.3s dense_streamed=False experts=3072 blocks=24
+2026-11-27 15:49:10,230 INFO prepare_moe resident done in 1.3s dense_streamed=False experts=3072 blocks=24
+[15:49:10] train resident steps=32 seq_len=256
+2026-11-27 15:49:10,230 INFO train resident steps=32 seq_len=256
+VAL_ATTN_VERDICT arm=2 {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}
+[15:50:15] resident sec/step=2.0357 peak_vram=24605184000 eval_ce=22.257298 last_loss=1.071979
+2026-11-27 15:50:15,922 INFO resident sec/step=2.0357 peak_vram=24605184000 eval_ce=22.257298 last_loss=1.071979
+[15:50:17] ABSOLUTE GATE PASS {"parity": true, "quality": true, "max_abs_loss_diff": 0.0, "streamed_sec_per_step": 3.291959748406242, "resident_sec_per_step": 2.035702095718733}
+2026-11-27 15:50:17,215 INFO ABSOLUTE GATE PASS {"parity": true, "quality": true, "max_abs_loss_diff": 0.0, "streamed_sec_per_step": 3.291959748406242, "resident_sec_per_step": 2.035702095718733}
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 41138626560,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 32,
+  "seq_len": 256,
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "total_memory_bytes": 102038896640,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887 MiB, 5, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 1051066368,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 3.291959748406242,
+    "resident_sec_per_step": 2.035702095718733,
+    "streamed_over_resident": 1.617112717685723,
+    "streamed_peak_vram_bytes": 7908630016,
+    "resident_peak_vram_bytes": 24605184000
+  },
+  "quality": {
+    "eval_ce_streamed": 22.25729751586914,
+    "eval_ce_resident": 22.25729751586914,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "streamed": {
+    "report": {
+      "guarantee": "experimental_moe_streamed",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": [
+        "This run is outside the validated poros.moe configuration (a validated MoE architecture loaded in bf16, the built-in NF4 store and residency, streamed, dense layers streamed on CUDA), so no validated_bitwise guarantee applies. Its parity claim is streamed-vs-resident bitwise equality (0.00e+00) as proven by poros.moe.gates on this run's configuration."
+      ]
+    },
+    "losses": [
+      1.071284294128418,
+      1.072279453277588,
+      1.073171854019165,
+      1.0721262693405151,
+      1.0724480152130127,
+      1.0731754302978516,
+      1.072095513343811,
+      1.0725518465042114,
+      1.0730923414230347,
+      1.0736348628997803,
+      1.0717136859893799,
+      1.0711069107055664,
+      1.0723156929016113,
+      1.0734442472457886,
+      1.0728824138641357,
+      1.0722754001617432,
+      1.0712907314300537,
+      1.0714441537857056,
+      1.0713976621627808,
+      1.071553349494934,
+      1.072566270828247,
+      1.071903944015503,
+      1.072708010673523,
+      1.0727416276931763,
+      1.0715268850326538,
+      1.0709975957870483,
+      1.0733312368392944,
+      1.0728466510772705,
+      1.0714397430419922,
+      1.0720562934875488,
+      1.0713852643966675,
+      1.071979284286499
+    ],
+    "eval_loss": 22.25729751586914,
+    "sec_per_step": 3.291959748406242,
+    "peak_vram_bytes": 7908630016,
+    "capacity_bytes": 1051066368
+  },
+  "resident": {
+    "report": {
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      1.071284294128418,
+      1.072279453277588,
+      1.073171854019165,
+      1.0721262693405151,
+      1.0724480152130127,
+      1.0731754302978516,
+      1.072095513343811,
+      1.0725518465042114,
+      1.0730923414230347,
+      1.0736348628997803,
+      1.0717136859893799,
+      1.0711069107055664,
+      1.0723156929016113,
+      1.0734442472457886,
+      1.0728824138641357,
+      1.0722754001617432,
+      1.0712907314300537,
+      1.0714441537857056,
+      1.0713976621627808,
+      1.071553349494934,
+      1.072566270828247,
+      1.071903944015503,
+      1.072708010673523,
+      1.0727416276931763,
+      1.0715268850326538,
+      1.0709975957870483,
+      1.0733312368392944,
+      1.0728466510772705,
+      1.0714397430419922,
+      1.0720562934875488,
+      1.0713852643966675,
+      1.071979284286499
+    ],
+    "eval_loss": 22.25729751586914,
+    "sec_per_step": 2.035702095718733,
+    "peak_vram_bytes": 24605184000,
+    "capacity_bytes": 0
+  },
+  "passed": true,
+  "train_data": "4 oasst1 rows, padded, attention mask, pads out of the loss"
+}
+VAL_ATTN_CALLS arm=2 eager=0 fused=3120 (at exit)
+MAXRSS_CHILDREN_KB 42639748

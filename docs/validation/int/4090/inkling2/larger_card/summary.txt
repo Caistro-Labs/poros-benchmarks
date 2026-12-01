@@ -1,0 +1,42 @@
+== pass_a: tree dad408efe33d54d196595abb6287ce1fd236939b; NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.70.06
+  step3: VERDICT PASS; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.23 GiB resident 22.77 GiB; s/step streamed 8.034 resident 2.040; host peak 40.6 GiB; nvidia-smi peak 24887 MiB; wall 95 s
+     losses [21.753997802734375, 21.751646041870117, 21.757843017578125, 21.750703811645508]; eval CE 22.250530242919922
+     arms [('1', 'True', 'reference', 'None'), ('2', 'False', 'reference', 'None')]; attention calls [('1', '432', '0'), ('2', '432', '0')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+  step4a: VERDICT PASS; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 10.38 GiB resident 25.99 GiB; s/step streamed 8.726 resident 3.296; host peak 40.6 GiB; nvidia-smi peak 29163 MiB; wall 103 s
+     losses [23.379480361938477, 23.376527786254883, 23.37727165222168, 23.374780654907227]; eval CE 23.596254348754883
+     arms [('1', 'True', 'reference', 'None'), ('2', 'False', 'reference', 'None')]; attention calls [('1', '432', '0'), ('2', '432', '0')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+  step4b: VERDICT PASS; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 9.90 GiB resident 23.14 GiB; s/step streamed 7.615 resident 3.270; host peak 43.0 GiB; nvidia-smi peak 26219 MiB; wall 337 s
+     losses [23.084177017211914, 23.080726623535156, 23.085552215576172, 23.07994842529297]; eval CE 23.259084701538086
+     arms [('1', 'True', 'reference', 'None'), ('2', 'False', 'reference', 'None')]; attention calls [('1', '432', '0'), ('2', '432', '0')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+  step5a: VERDICT FAIL; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.16 GiB resident 22.70 GiB; s/step streamed 19.675 resident 1.909; host peak 23.0 GiB; nvidia-smi peak 28571 MiB; wall 199 s
+     losses [21.753997802734375, 21.748584747314453, 21.754159927368164, 21.754810333251953]; eval CE 22.253589630126953
+     arms [('1', 'True', 'reference', 'None'), ('2', 'False', 'reference', 'None')]; attention calls [('1', '432', '0'), ('2', '432', '0')]; loads [('quantized on cuda', 'ssd'), ('reused', 'ssd')]
+  step5b: VERDICT FAIL; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.17 GiB resident 22.71 GiB; s/step streamed 17.346 resident 1.937; host peak 13.6 GiB; nvidia-smi peak 27789 MiB; wall 143 s
+     losses [21.753997802734375, 21.748584747314453, 21.754159927368164, 21.754810333251953]; eval CE 22.253589630126953
+     arms [('1', 'True', 'reference', 'None'), ('2', 'False', 'reference', 'None')]; attention calls [('1', '432', '0'), ('2', '432', '0')]; loads [('reused', 'ssd'), ('reused', 'ssd')]
+== pass_b: tree dad408efe+attn tree 5cfc6094; POROS_INKLING_ATTENTION=fused; NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.70.06
+  step3: VERDICT FAIL; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.16 GiB resident 22.71 GiB; s/step streamed 11.924 resident 2.105; host peak 40.6 GiB; nvidia-smi peak 25011 MiB; wall 109 s
+     losses [21.748207092285156, 21.74945068359375, 21.74812889099121, 21.7524356842041]; eval CE 22.257516860961914
+     arms [('1', 'True', 'reference', "'fused'"), ('2', 'False', 'reference', "'fused'")]; attention calls [('1', '0', '432'), ('2', '0', '432')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+     attention verdict arm 1: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+     attention verdict arm 2: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+  step4a: VERDICT PASS; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 10.38 GiB resident 25.97 GiB; s/step streamed 4.378 resident 2.566; host peak 40.6 GiB; nvidia-smi peak 29273 MiB; wall 76 s
+     losses [23.377586364746094, 23.377443313598633, 23.378332138061523, 23.372777938842773]; eval CE 23.594711303710938
+     arms [('1', 'True', 'reference', "'fused'"), ('2', 'False', 'reference', "'fused'")]; attention calls [('1', '0', '432'), ('2', '0', '432')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+     attention verdict arm 1: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+     attention verdict arm 2: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+  step4b: VERDICT PASS; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 9.89 GiB resident 23.13 GiB; s/step streamed 4.092 resident 2.550; host peak 42.9 GiB; nvidia-smi peak 26313 MiB; wall 314 s
+     losses [23.08373260498047, 23.086040496826172, 23.083524703979492, 23.07964324951172]; eval CE 23.264284133911133
+     arms [('1', 'True', 'reference', "'fused'"), ('2', 'False', 'reference', "'fused'")]; attention calls [('1', '0', '432'), ('2', '0', '432')]; loads [('quantized on cuda', 'ram'), ('quantized on cuda', 'ram')]
+     attention verdict arm 1: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+     attention verdict arm 2: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+  step5a: VERDICT FAIL; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.12 GiB resident 22.66 GiB; s/step streamed 17.447 resident 1.955; host peak 23.2 GiB; nvidia-smi peak 28721 MiB; wall 153 s
+     losses [21.748207092285156, 21.75459098815918, 21.751834869384766, 21.75436782836914]; eval CE 22.242624282836914
+     arms [('1', 'True', 'reference', "'fused'"), ('2', 'False', 'reference', "'fused'")]; attention calls [('1', '0', '432'), ('2', '0', '432')]; loads [('quantized on cuda', 'ssd'), ('reused', 'ssd')]
+     attention verdict arm 1: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+     attention verdict arm 2: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+  step5b: VERDICT FAIL; losses_bitwise True grad_norms_bitwise True adapters_bitwise True eval_ce_bitwise True; peak VRAM streamed 7.12 GiB resident 22.67 GiB; s/step streamed 17.425 resident 1.905; host peak 13.9 GiB; nvidia-smi peak 27955 MiB; wall 132 s
+     losses [21.748207092285156, 21.75459098815918, 21.751834869384766, 21.75436782836914]; eval CE 22.242624282836914
+     arms [('1', 'True', 'reference', "'fused'"), ('2', 'False', 'reference', "'fused'")]; attention calls [('1', '0', '432'), ('2', '0', '432')]; loads [('reused', 'ssd'), ('reused', 'ssd')]
+     attention verdict arm 1: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))
+     attention verdict arm 2: path kernel (verified on cuda:0 (bfloat16, head_dim=128, block_d=128))

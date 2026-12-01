@@ -1,0 +1,42 @@
+W1128 10:19:42.095000 38492 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+○ Note inkling2_loop runs on your own assertion
+  │ no parity guarantee applies to this run
+▛▜ poros v1.0.1 · thinkingmachines/Inkling-2-Mini · Apple M4 10-core GPU 16GB
+
+● Checked lc101-inkval-D  run 1128-1019-24f0
+  │ rank 16 · 512 tokens
+  │ SFT · every token · lr 2e-5
+  │ output    <path>
+  │ weights   <path>
+
+● Loaded Inkling-2-Mini  5.8s
+  │ MoE · 24 layers · 128 experts
+step 1/16  loss 1.0474  54.37 s/step  memory 6.9 GiB (peak 9.7)  eta 13m 36s
+step 2/16  loss 1.1789  44.31 s/step  memory 9.9 GiB (peak 13.2)  eta 11m 31s
+step 3/16  loss 1.1190  45.67 s/step  memory 9.9 GiB (peak 13.4)  eta 10m 26s
+step 4/16  loss 1.1430  46.89 s/step  memory 9.9 GiB (peak 13.6)  eta 9m 34s
+step 5/16  loss 1.1417  45.42 s/step  memory 9.9 GiB (peak 13.6)  eta 8m 41s
+step 6/16  loss 1.1545  43.75 s/step  memory 9.9 GiB (peak 13.7)  eta 7m 47s
+step 7/16  loss 1.0868  45.43 s/step  memory 9.9 GiB (peak 13.9)  eta 6m 59s
+step 8/16  loss 1.0718  47.34 s/step  memory 9.9 GiB (peak 13.9)  eta 6m 13s
+step 9/16  loss 1.0684  44.38 s/step  memory 9.9 GiB (peak 14.0)  eta 5m 25s
+step 10/16  loss 1.1147  45.20 s/step  memory 9.9 GiB (peak 14.0)  eta 4m 38s
+step 11/16  loss 1.1903  44.89 s/step  memory 9.9 GiB (peak 14.0)  eta 3m 51s
+step 12/16  loss 1.1785  44.48 s/step  memory 9.9 GiB (peak 14.1)  eta 3m 04s
+step 13/16  loss 1.1854  45.20 s/step  memory 9.9 GiB (peak 14.1)  eta 2m 18s
+step 14/16  loss 1.1570  45.03 s/step  memory 9.9 GiB (peak 14.1)  eta 1m 32s
+step 15/16  loss 1.1023  44.37 s/step  memory 9.9 GiB (peak 14.1)  eta 46s
+step 16/16  loss 1.0003  45.72 s/step  memory 9.9 GiB (peak 14.2)
+
+● Trained 16 steps · SFT  12m 18s
+  │ final loss 1.1108
+  │
+  │ peak       ━━━━━━━━━━━━━━──  14.2 GiB of 16.0 GiB
+  │ speed      11 tok/s
+  │
+  │ adapter    <path>
+  │ receipt    <path>
+
+Continue with: poros export 1128-1019-24f0
+No rows were held out: `poros eval 1128-1019-24f0 --data FILE` scores a file of yours.
+Keep it as a recipe: poros recipes save last

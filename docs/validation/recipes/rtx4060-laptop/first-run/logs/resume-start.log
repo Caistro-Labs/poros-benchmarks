@@ -1,19 +1,20 @@
-▛▜ poros v1.0.0 · Qwen/Qwen2.5-0.5B-Instruct · RTX 4060 Laptop GPU 7.7 GiB
+▛▜ poros v1.0.1 · Qwen/Qwen2.5-0.5B-Instruct · RTX 4060 Laptop GPU 7.7 GiB
 
-● Checked cert-first-run-resume  run 1124-0034-2c0f
+● Checked cert-first-run-resume  run 1130-1224-54fe
   │ nf4 · block 4 · rank 16 · seq 256 · efficient path
   │ SFT · answers only · lr 2e-4
-  │ output    work-1a8d7e912/cert/rtx4060-laptop/.first-run-work/home/runs/1124-0034-2c0f
+  │ output    poros-moeprec/cert101/ra2f752089/work-first-run/home/runs/1130-1224-54fe
   │ eval      7 rows held out  scored at the start, each checkpoint and the end
 
-● Loaded Qwen2.5-0.5B-Instruct  3.5s
+● Loaded Qwen2.5-0.5B-Instruct  3.7s
   │ dense · 24 layers · 6 blocks
+○ placement
+  │ after downloading the model, its tokenizer confirmed that dataset rows reach max_seq_length, so placement was recomputed for that length
 ● Scored the base  held out 7.3467 · ends its answers 0 of 0
-step 1/16  loss 7.3163  1.71 s/step  vram 0.7 GiB (peak 1.3)  eta 26s
+step 1/16  loss 7.3163  1.67 s/step  vram 0.7 GiB (peak 1.3)  eta 25s
 ○ Stopped after 9 steps
-  │ saved
-  │ work-1a8d7e912/cert/rtx4060-laptop/.first-run-work/home/runs/1124-0034-2c0f/checkpoint-8
+  │ saved     poros-moeprec/cert101/ra2f752089/work-first-run/home/runs/1130-1224-54fe/checkpoint-8
   │           it holds all 9 steps
 
-Continue with: poros runs continue 1124-0034-2c0f
-{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1124-0034-2c0f/checkpoint-8 holds the run so far","hint":"poros runs continue 1124-0034-2c0f","docs":"poros docs training checkpoints and resume"}}
+Continue with: poros runs continue 1130-1224-54fe
+{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1130-1224-54fe/checkpoint-8 holds the run so far","hint":"poros runs continue 1130-1224-54fe","docs":"poros docs training checkpoints and resume"}}

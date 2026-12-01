@@ -1,0 +1,35 @@
+○ memory is short right now
+  │ Other apps hold memory this run may need. Close other apps, or expect it to swap: the memory guard stops a run whose swap grows.
+▛▜ poros v1.0.1 · thinkingmachines/Inkling-2-Mini · Apple M4 10-core GPU 16GB
+
+● Checked lc101-p0cd902793-A  run 1129-0314-74dc
+  │ rank 16 · 128 tokens
+  │ SFT · every token · lr 2e-5
+  │ output    <path>
+  │ weights   <path>
+
+● Loaded Inkling-2-Mini  7.7s
+  │ MoE · 24 layers · 128 experts
+step 1/16  loss 1.5070  39.03 s/step  memory 7.4 GiB (peak 9.1)  eta 9m 46s
+step 3/16  loss 1.3843  29.90 s/step  memory 7.6 GiB (peak 9.3)  eta 7m 08s
+step 5/16  loss 1.4225  29.39 s/step  memory 7.6 GiB (peak 9.4)  eta 5m 48s
+step 7/16  loss 1.3895  30.02 s/step  memory 7.6 GiB (peak 9.4)  eta 4m 40s
+step 9/16  loss 1.3227  30.06 s/step  memory 7.6 GiB (peak 9.4)  eta 3m 36s
+● Saved checkpoint-8 (9 steps)  <path>
+step 10/16  loss 1.3777  30.26 s/step  memory 7.6 GiB (peak 10.4)  eta 3m 05s
+step 12/16  loss 1.3774  30.36 s/step  memory 7.6 GiB (peak 10.4)  eta 2m 03s
+step 14/16  loss 1.3678  29.94 s/step  memory 7.6 GiB (peak 10.4)  eta 1m 01s
+step 16/16  loss 1.3209  29.67 s/step  memory 7.6 GiB (peak 10.4)
+
+● Trained 16 steps · SFT  8m 16s
+  │ final loss 1.3738
+  │
+  │ peak       ━━━━━━━━━━──────  10.4 GiB of 16.0 GiB
+  │ speed      4 tok/s
+  │
+  │ adapter    <path>
+  │ receipt    <path>
+
+Continue with: poros export 1129-0314-74dc
+No rows were held out: `poros eval 1129-0314-74dc --data FILE` scores a file of yours.
+Keep it as a recipe: poros recipes save last

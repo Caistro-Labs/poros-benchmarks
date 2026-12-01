@@ -1,0 +1,37 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked e1_kernel.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/e/runs/e1_kernel
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 10s
+  │ dense · 64 layers · 16 blocks
+step 1/40  loss 1.1760  29.08 s/step  vram 11.2 GiB (peak 18.5)  eta 18m 54s
+step 3/40  loss 1.2303  24.77 s/step  vram 11.2 GiB (peak 18.5)  eta 16m 09s
+step 5/40  loss 1.3410  24.69 s/step  vram 11.2 GiB (peak 18.5)  eta 14m 55s
+step 7/40  loss 1.3728  24.98 s/step  vram 11.2 GiB (peak 18.5)  eta 13m 57s
+step 9/40  loss 1.2503  24.80 s/step  vram 11.2 GiB (peak 18.5)  eta 13m 03s
+step 11/40  loss 1.2190  24.58 s/step  vram 11.2 GiB (peak 18.5)  eta 12m 10s
+step 13/40  loss 1.2428  24.74 s/step  vram 11.2 GiB (peak 18.5)  eta 11m 18s
+step 15/40  loss 1.3324  24.61 s/step  vram 11.2 GiB (peak 18.5)  eta 10m 26s
+step 17/40  loss 1.2606  24.56 s/step  vram 11.2 GiB (peak 18.5)  eta 9m 35s
+step 19/40  loss 1.3743  24.31 s/step  vram 11.2 GiB (peak 18.5)  eta 8m 44s
+step 21/40  loss 1.1844  24.72 s/step  vram 11.2 GiB (peak 18.5)  eta 7m 49s
+step 23/40  loss 1.2047  24.75 s/step  vram 11.2 GiB (peak 18.5)  eta 7m 00s
+step 25/40  loss 1.2668  25.27 s/step  vram 11.2 GiB (peak 18.5)  eta 6m 11s
+step 27/40  loss 1.3215  24.97 s/step  vram 11.2 GiB (peak 18.5)  eta 5m 22s
+step 29/40  loss 1.2293  24.09 s/step  vram 11.2 GiB (peak 18.5)  eta 4m 32s
+step 31/40  loss 1.2202  24.47 s/step  vram 11.2 GiB (peak 18.5)  eta 3m 42s
+step 33/40  loss 1.2359  25.10 s/step  vram 11.2 GiB (peak 18.5)  eta 2m 53s
+step 35/40  loss 1.2636  24.61 s/step  vram 11.2 GiB (peak 18.5)  eta 2m 04s
+step 37/40  loss 1.2041  24.76 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 14s
+OSError: [Errno 28] No space left on device
+{"schema":"poros.error.v1","error":{"code":"E_DISK","exit_code":5,"message":"The disk is full: it filled while writing a file (<home>/poros_rel/partD_24317f901/tmp); 0.0 GB free there now.","hint":"free space there, then run it again","docs":"poros docs training refusals"}}
+{"schema":"poros.error.v1","error":{"code":"E_DISK","exit_code":5,"message":"The disk is full: it filled while writing a file (<home>/poros_rel/partD_24317f901/tmp); 0.0 GB free there now.","hint":"free space there, then run it again","docs":"poros docs training refusals"}}

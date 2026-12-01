@@ -1,0 +1,57 @@
+{
+ "ref": "<home>/poros_rc/out_c/b1/runs/inkling2_loop_seq",
+ "cand": "<home>/poros_rc/out_c/b1/runs/inkling2_loop_rep",
+ "ref_file": "<home>/poros_rc/out_c/b1/runs/inkling2_loop_seq/adapter_weights.pt",
+ "cand_file": "<home>/poros_rc/out_c/b1/runs/inkling2_loop_rep/adapter_weights.pt",
+ "steps_ref": 8,
+ "steps_cand": 8,
+ "losses_equal": true,
+ "grad_norms_equal": true,
+ "adapter_tensors": 288,
+ "adapter_keys_equal": true,
+ "adapter_unequal_n": 0,
+ "adapter_unequal": [],
+ "ref_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a",
+ "cand_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a",
+ "ref_losses": [
+  0.9626122713088989,
+  1.3801448345184326,
+  1.345116376876831,
+  1.1041580438613892,
+  0.8693678379058838,
+  1.025714635848999,
+  1.0441278219223022,
+  1.5804879665374756
+ ],
+ "cand_losses": [
+  0.9626122713088989,
+  1.3801448345184326,
+  1.345116376876831,
+  1.1041580438613892,
+  0.8693678379058838,
+  1.025714635848999,
+  1.0441278219223022,
+  1.5804879665374756
+ ],
+ "ref_grad_norms": [
+  0.15558287501335144,
+  0.17753876745700836,
+  0.1699324995279312,
+  0.16694168746471405,
+  0.17782898247241974,
+  0.1870359182357788,
+  0.19527266919612885,
+  0.1691160649061203
+ ],
+ "cand_grad_norms": [
+  0.15558287501335144,
+  0.17753876745700836,
+  0.1699324995279312,
+  0.16694168746471405,
+  0.17782898247241974,
+  0.1870359182357788,
+  0.19527266919612885,
+  0.1691160649061203
+ ],
+ "pass": true
+}

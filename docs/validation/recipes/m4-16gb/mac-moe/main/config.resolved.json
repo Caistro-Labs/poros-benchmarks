@@ -54,7 +54,7 @@
   "eval_dataset": null,
   "eval_split": 0.0,
   "eval_rows": 0,
-  "output_dir": "<home>/runs/1124-0002-36f3",
+  "output_dir": "<home>/runs/1130-1602-59a2",
   "save_steps": 50,
   "eval_steps": 500,
   "eval_checkpoints": true,
@@ -74,6 +74,15 @@
   "nf4_dequant_cache_mb": null,
   "fused_compute": null,
   "ran_compute": {
+    "mac_long_rows": {
+      "attention": "eager",
+      "loss": "whole",
+      "true_chunks": [],
+      "why": {
+        "attention": "matches certified Mac recipe mac-moe (up to 128 tokens), so attention and loss run whole as certified",
+        "loss": "matches certified Mac recipe mac-moe (up to 128 tokens), so attention and loss run whole as certified"
+      }
+    },
     "expert_optimizer": {
       "mps:0": {
         "path": "kernel"

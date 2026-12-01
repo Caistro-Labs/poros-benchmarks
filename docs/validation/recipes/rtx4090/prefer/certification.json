@@ -1,9 +1,9 @@
 {
  "schema": "poros.certify.run.v1",
  "recipe": "prefer",
- "commit": "1a8d7e912b166c373fcfec862ad7297221d33a71",
+ "commit": "a2f7520893fc01f5d4a0b61499663be3a11b18f7",
  "tree_clean": true,
- "poros": "1.0.0",
+ "poros": "1.0.1",
  "simulated": false,
  "machine": {
   "platform": "cuda",
@@ -84,39 +84,39 @@
   "rc": 0,
   "updates": 16,
   "s_per_update": [
-   4.262853162363172,
-   3.503004312515259,
-   3.496772773563862,
-   3.5195167288184166,
-   3.504691680893302,
-   3.492344729602337,
-   3.4937943648546934,
-   3.495825506746769,
-   3.4994051679968834,
-   3.5009717382490635,
-   3.4970042016357183,
-   3.5115590803325176,
-   3.513112660497427,
-   3.501256361603737,
-   3.4936386793851852,
-   3.494446400552988
+   4.28820644877851,
+   3.518883978947997,
+   3.5347998552024364,
+   3.5136618837714195,
+   3.529471557587385,
+   3.4951564762741327,
+   3.574596142396331,
+   3.4924479387700558,
+   3.4854546524584293,
+   3.493833327665925,
+   3.4895682223141193,
+   3.488068237900734,
+   3.4975040405988693,
+   3.5125603768974543,
+   3.4960401356220245,
+   3.499897016212344
   ],
   "adapter_sha256": "51da31151a6c8976d8b5224e84f3b55d5ba52d14a2a4f8c842a05a687a3f41a6",
-  "s_per_step": 3.4994,
+  "s_per_step": 3.4975,
   "s_per_step_rule": "median of updates 2..N"
  },
  "gpu_memory": {
-  "used_gib": 9.695,
+  "used_gib": 9.541,
   "source": "nvidia-smi card total less its reading before launch",
   "what": "the GPU memory the run's processes used, load and training, as nvidia-smi shows it"
  },
  "torch_memory": {
-  "reserved_peak_gib": 9.654,
+  "reserved_peak_gib": 9.498,
   "allocated_peak_gib": 7.376,
   "what": "torch's caching allocator in training (receipt.json)"
  },
  "host_ram": {
-  "peak_gib": 7.221,
+  "peak_gib": 7.223,
   "what": "RssAnon + RssShmem of the process tree, sampled 4 times a second",
   "samples": 467
  },

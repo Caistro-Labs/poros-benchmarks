@@ -1,0 +1,60 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked r40.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/diskq_24317f901/runs/r40
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 06s
+  │ dense · 64 layers · 16 blocks
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 1/40  loss 1.1753  25.28 s/step  vram 11.2 GiB (peak 18.5)  eta 16m 26s
+step 3/40  loss 1.2301  21.48 s/step  vram 11.2 GiB (peak 18.5)  eta 14m 03s
+step 5/40  loss 1.3411  22.22 s/step  vram 11.2 GiB (peak 18.5)  eta 13m 05s
+step 7/40  loss 1.3731  21.45 s/step  vram 11.2 GiB (peak 18.5)  eta 12m 12s
+step 9/40  loss 1.2502  22.39 s/step  vram 11.2 GiB (peak 18.5)  eta 11m 28s
+step 11/40  loss 1.2187  21.69 s/step  vram 11.2 GiB (peak 18.5)  eta 10m 40s
+step 13/40  loss 1.2424  21.86 s/step  vram 11.2 GiB (peak 18.5)  eta 9m 55s
+step 15/40  loss 1.3318  22.25 s/step  vram 11.2 GiB (peak 18.5)  eta 9m 12s
+step 17/40  loss 1.2601  21.98 s/step  vram 11.2 GiB (peak 18.5)  eta 8m 27s
+step 19/40  loss 1.3737  22.09 s/step  vram 11.2 GiB (peak 18.5)  eta 7m 43s
+step 21/40  loss 1.1835  22.36 s/step  vram 11.2 GiB (peak 18.5)  eta 6m 56s
+step 23/40  loss 1.2036  21.77 s/step  vram 11.2 GiB (peak 18.5)  eta 6m 14s
+step 25/40  loss 1.2656  21.54 s/step  vram 11.2 GiB (peak 18.5)  eta 5m 29s
+step 27/40  loss 1.3202  22.24 s/step  vram 11.2 GiB (peak 18.5)  eta 4m 46s
+step 29/40  loss 1.2280  22.25 s/step  vram 11.2 GiB (peak 18.5)  eta 4m 02s
+step 31/40  loss 1.2186  22.10 s/step  vram 11.2 GiB (peak 18.5)  eta 3m 19s
+step 33/40  loss 1.2343  21.56 s/step  vram 11.2 GiB (peak 18.5)  eta 2m 34s
+step 35/40  loss 1.2619  21.89 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 50s
+step 37/40  loss 1.2023  21.60 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 06s
+step 39/40  loss 1.1616  21.52 s/step  vram 11.2 GiB (peak 18.5)  eta 22s
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+  ╭─ Trained ───────────────────────────────────────────────────── 40 steps · classic · 14m 50s ─╮
+  │                                                                      final loss              │
+  │          ▃▅     ▅     ▂                                              1.1071  ↓ 6%            │
+  │  1.5    ▁██  ▂  █    ▅█    ▇█▁         ▂▁           █                from 1.1753             │
+  │         ███▃▆█  █   ▄██▄   ███ ▇▇     ▄██▄▄▅▇      ▂█  ▁▆▃     ▃                             │
+  │      ▄▁▄██████ ▅█▅ ▁████  ▆███▅██ ▅█  ███████▅ ▄▅▄ ██▆▁███  ▄▄██▆▃▁  vram 18.5 GiB peak      │
+  │  1.0 █████████▅███▄█████▅▂███████▇██▁▇████████▇███████████▅████████  ram  19.8 GiB peak      │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │  0.5 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                             20                            40                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      372 tok/s
+  │
+  │ adapter    ~/poros_rel/diskq_24317f901/runs/r40
+  │ receipt    ~/poros_rel/diskq_24317f901/runs/r40/receipt.json
+
+Continue with: poros eval <home>/poros_rel/diskq_24317f901/rec/r40.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/diskq_24317f901/runs/r40","events":"<home>/poros_rel/diskq_24317f901/runs/r40/events.jsonl","metrics":{"device":"cuda:0","total_steps":40,"final_loss":1.1071494817733765,"loss_history":[1.1752886772155762,1.0533579587936401,1.4615451097488403,1.793994426727295,1.2214654684066772,1.531901478767395,0.85659259557724,1.70456862449646,0.9365890026092529,1.1095530986785889,1.4861328601837158,1.638533115386963,1.0412952899932861,0.9231313467025757,1.5697840452194214,1.5815002918243408,1.1847823858261108,1.531423807144165,1.0010533332824707,1.341631531715393,0.8584974408149719,1.3065130710601807,1.5100934505462646,1.3318016529083252,1.3212398290634155,1.3989282846450806,1.0388519763946533,1.191983938217163,1.1891348361968994,1.057342767715454,1.6159172058105469,1.032519817352295,1.2765178680419922,1.4249863624572754,0.9595189094543457,1.1774520874023438,1.1730515956878662,1.3294024467468262,1.1686789989471436,1.1071494817733765],"grad_norm_history":[1.0345051288604736,0.22859419882297516,0.3369196057319641,0.9265098571777344,0.9105784296989441,0.17679251730442047,0.19541136920452118,0.18369410932064056,0.13802102208137512,0.14455625414848328,0.1832614541053772,0.2812081277370453,0.14392168819904327,0.15963993966579437,0.16647574305534363,0.16674746572971344,0.14466592669487,0.15264390408992767,0.1388390213251114,0.1761103868484497,0.1588897854089737,0.1464165896177292,0.1488417685031891,0.2503693699836731,0.1547376811504364,0.1447865515947342,0.15733075141906738,0.1476580649614334,0.14250440895557404,0.1560525745153427,0.16158998012542725,0.14450524747371674,0.16597498953342438,0.15934836864471436,0.1378779113292694,0.15712496638298035,0.1734144240617752,0.16174942255020142,0.1436719000339508,0.16385163366794586],"eval_history":[],"total_time_s":879.9304872620851,"step_time_history":[25.282491367310286,21.56275642476976,21.478591481223702,21.619039315730333,22.22198416106403,21.597162125632167,21.454588064923882,22.074606779962778,22.390782119706273,21.35923983156681,21.694457046687603,21.95237630791962,21.855957947671413,22.498394645750523,22.254159048199654,21.49997915700078,21.976435866206884,22.48781476728618,22.087098859250546,21.991561975330114,22.36394844017923,22.278993332758546,21.770510716363788,21.893743358552456,21.53647531569004,21.717730863019824,22.242985228076577,22.192306220531464,22.25477994978428,22.16485558077693,22.09534694440663,22.292792309075594,21.55990028195083,22.011724093928933,21.887367960065603,21.855454755946994,21.602061171084642,21.596021328121424,21.522915929555893,21.751096189022064],"vram_alloc_history_mb":[12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024],"avg_vram_allocated_mb":12026.817024,"avg_step_time_ms":21998.262181552127,"steps_per_sec":0.04545813627217362,"tokens_processed":327680,"tokens_per_sec":372.3930523416463,"peak_vram_allocated_gb":19.83128832,"peak_vram_reserved_gb":24.404557824,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

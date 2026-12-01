@@ -1,0 +1,32 @@
+{
+ "run": "q1",
+ "machine": "AWS g5.2xlarge: one A10G (24 GB), 32 GiB of RAM, no swap",
+ "memavailable_start_kb": 31261208,
+ "memavailable_start_gib": 29.813,
+ "memavailable_lowest_kb": 9820808,
+ "memavailable_lowest_gib": 9.366,
+ "lowest_at": "load",
+ "lowest_seconds_after_start": 126,
+ "lowest_during_load_gib": 9.366,
+ "lowest_during_training_gib": 10.037,
+ "taken_gib": 20.5,
+ "rc": 0,
+ "updates": 20,
+ "updates_asked": 20,
+ "oom_kernel_lines_during_run": 0,
+ "median_s_updates_3_to_10": 28.919,
+ "median_s_updates_11_to_20": 28.773,
+ "median_s_updates_3_on": 28.8434,
+ "steady": true,
+ "major_faults_training_halves": [
+  32,
+  2
+ ],
+ "major_faults_flat": true,
+ "swap_in_out": [
+  0,
+  0
+ ],
+ "applies": true,
+ "method": "what the run took from the machine: MemAvailable at the start minus its lowest value during the run, sampled every 5 s, on a machine with 32 GiB of RAM and a 24 GB card (AWS g5.2xlarge, A10G); the run trained 20 updates at a steady 28.84 s/update with no swap and no OOM kill; the process's resident peak on an RTX 4090 with 62 GiB was 38.6 GiB, most of it file pages the system drops under pressure"
+}

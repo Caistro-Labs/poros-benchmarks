@@ -1,0 +1,1 @@
+ls: cannot access '<home>/poros_rel/ink_P3/hf/hub/models--thinkingmachines--Inkling-2-Mini/refs': No such file or directory

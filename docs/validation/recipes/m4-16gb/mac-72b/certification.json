@@ -1,9 +1,9 @@
 {
  "schema": "poros.certify.run.v1",
  "recipe": "mac-72b",
- "commit": "1a8d7e912b166c373fcfec862ad7297221d33a71",
+ "commit": "a2f7520893fc01f5d4a0b61499663be3a11b18f7",
  "tree_clean": true,
- "poros": "1.0.0",
+ "poros": "1.0.1",
  "simulated": false,
  "machine": {
   "platform": "mac",
@@ -70,15 +70,15 @@
   "rc": 0,
   "updates": 6,
   "s_per_update": [
-   69.3098687499878,
-   40.852671541972086,
-   41.24073983402923,
-   41.06424916605465,
-   41.020810000016354,
-   41.110838833032176
+   69.57789704203606,
+   41.732444500084966,
+   40.78888029209338,
+   41.2806424589362,
+   41.01119829202071,
+   40.9593551249709
   ],
   "adapter_sha256": "5b9d1dcac98fc5a9a951bb74bbd670227ff96cd7b298354233fbb65e9e9f6870",
-  "s_per_step": 41.0642,
+  "s_per_step": 41.0112,
   "s_per_step_rule": "median of updates 2..N"
  },
  "gpu_memory": {
@@ -88,7 +88,7 @@
  "torch_memory": {
   "reserved_peak_gib": null,
   "why_none": "a Mac's one pool has no reserved peak",
-  "allocated_peak_gib": 11.342,
+  "allocated_peak_gib": 11.346,
   "what": "the run's peak of the one pool (receipt.json)"
  },
  "host_ram": {

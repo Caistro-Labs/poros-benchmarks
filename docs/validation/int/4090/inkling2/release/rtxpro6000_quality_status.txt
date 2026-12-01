@@ -1,0 +1,28 @@
+2026-11-27T20:35:21Z DRIVE START role quality, commit 58ca8ddbb5343a34c75a680e48877ee5d080b351; NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.70.06; Mem:              62           1          60           0           0          60
+2026-11-27T20:40:56Z setup rc=0: torch 2.14.1+cu130 cuda 13.0 transformers 5.22.2 peft 0.20.0 bitsandbytes 0.50.2 triton 3.8.0|gpu NVIDIA RTX PRO 6000 Blackwell Server Edition 95.03 GiB|MINI <home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6|setup done: tree 58ca8ddbb5343a34c75a680e48877ee5d080b351, venv <home>/poros_rc/venv, HF_HOME <home>/poros_rc/hf|
+2026-11-27T20:40:56Z hook installed in <home>/poros_rc/venv/lib/python3.12/site-packages
+2026-11-27T20:40:56Z tree 58ca8ddbb5343a34c75a680e48877ee5d080b351; role quality; gate attention: fused
+2026-11-27T20:40:56Z a2 (REQUIRED: the run sheet's steps 3-5 as written) starts, on C
+2026-11-27T20:42:50Z a2_3 rc=0 114s smi_peak_mib=25151 MAXRSS_CHILDREN_KB 43365116 | VERDICT PASS | experts fused, attention POROS_INKLING_ATTENTION=fused (expected fused)
+2026-11-27T20:42:50Z a2_3 record: record peak_vram streamed 7.02 GiB, resident 21.94 GiB; sec_per_step streamed 7.228, resident 1.006; load host RSS 38.2 GiB | PYTORCH_CUDA_ALLOC_CONF=unset | 
+2026-11-27T20:44:12Z a2_4a rc=0 82s smi_peak_mib=29229 MAXRSS_CHILDREN_KB 43560708 | VERDICT PASS | experts fused, attention POROS_INKLING_ATTENTION=fused (expected fused)
+2026-11-27T20:44:12Z a2_4a record: record peak_vram streamed 10.38 GiB, resident 25.21 GiB; sec_per_step streamed 2.272, resident 1.491; load host RSS 38.2 GiB | PYTORCH_CUDA_ALLOC_CONF=unset | 
+2026-11-27T20:49:33Z a2_4b rc=0 321s smi_peak_mib=26311 MAXRSS_CHILDREN_KB 46035916 | VERDICT PASS | experts fused, attention POROS_INKLING_ATTENTION=fused (expected fused)
+2026-11-27T20:49:33Z a2_4b record: record peak_vram streamed 9.89 GiB, resident 22.37 GiB; sec_per_step streamed 2.185, resident 1.498; load host RSS 40.8 GiB | PYTORCH_CUDA_ALLOC_CONF=unset | 
+2026-11-27T20:52:22Z a2_5a rc=0 169s smi_peak_mib=28117 MAXRSS_CHILDREN_KB 24432608 | VERDICT PASS | experts fused, attention POROS_INKLING_ATTENTION=fused (expected fused)
+2026-11-27T20:52:22Z a2_5a record: record peak_vram streamed 7.11 GiB, resident 21.91 GiB; sec_per_step streamed 20.904, resident 0.979; load host RSS 23.3 GiB | PYTORCH_CUDA_ALLOC_CONF=unset | 
+2026-11-27T20:54:41Z a2_5b rc=0 139s smi_peak_mib=28097 MAXRSS_CHILDREN_KB 15464008 | VERDICT PASS | experts fused, attention POROS_INKLING_ATTENTION=fused (expected fused)
+2026-11-27T20:54:41Z a2_5b record: record peak_vram streamed 7.11 GiB, resident 21.90 GiB; sec_per_step streamed 19.616, resident 0.979; load host RSS 10.7 GiB | PYTORCH_CUDA_ALLOC_CONF=unset | 
+2026-11-27T20:54:41Z a2 done: 5 of 5 PASS
+2026-11-27T21:18:15Z b2 train rc=0 1414s smi_peak_mib=26963 MAXRSS_CHILDREN_KB 40973680 | VERDICT PASS
+b2 ok   cuda_expandable_segments true: True
+b2 ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, head_dim=128, block_d=128)', 'default': None}
+b2 ok   moe_expert_format released: released
+b2 ok   losses and grad norms finite: 200 step events
+b2 ok   200 updates: {'receipt steps': 200, 'step events': 200}
+b2 record expert cache line: MoE expert cache 14.59 GiB, sized on update 2 (every expert (14.59 GiB) is cached: 94.01 GiB this process may hold - 10.64 GiB reserved peak - 2.48 GiB for longer updates - 18.80 GiB margin)
+b2 record s per update: median of updates 3.. 5.43 (first two [14.7, 10.8]); updates 200
+b2 record peaks: allocated 26.554 GiB, reserved 27.179 GiB, host 41.957 GB; losses first 1.9592872932553291 last 0.9645345062017441
+b2 held-out loss by step: [(0, 1.4934263612958603), (199, 1.041835769690806)]: falls
+2026-11-27T21:28:56Z b2 eval (48 tokens, the reloaded adapter) rc=0 641s:  │ loss 1.201 base 0.928 trained 23% lower
+2026-11-27T21:28:56Z DRIVE DONE (role quality): 6 checks PASS, 0 not PASS

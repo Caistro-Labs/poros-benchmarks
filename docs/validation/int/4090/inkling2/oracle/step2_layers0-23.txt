@@ -1,0 +1,40 @@
+    def test_the_released_format_converts_as_transformers_loads_it(tmp_path):
+        from safetensors import safe_open
+    
+        from poros.moe.inkling2.codec import convert_state_dict
+        from poros.moe.inkling2.config import text_config_of
+        from poros.moe.inkling2.modeling import Inkling2LoopForCausalLM
+    
+        config = text_config_of(json.loads((Path(TINY_CHECKPOINT) / "config.json").read_text()))
+        ids = torch.randint(0, 2000, (1, 40), generator=torch.Generator().manual_seed(1))
+        ref = _oracle(
+            dict(checkpoint=TINY_CHECKPOINT, input_ids=ids, labels=ids, return_state=True), tmp_path
+        )
+        with safe_open(str(Path(TINY_CHECKPOINT) / "model.safetensors"), "pt") as f:
+            state = convert_state_dict(
+                f.get_tensor,
+                list(f.keys()),
+                unpadded_vocab_size=config.unpadded_vocab_size,
+                dtype=torch.float32,
+                expert_dtype=torch.float32,
+            )
+        state = {k: v.float() for k, v in state.items()}
+        assert state.keys() == ref["state"].keys()
+        assert all(torch.equal(state[k], ref["state"][k].float()) for k in state)  # decoded exactly
+        # Held at most three copies of the weights at once (this test also runs on a
+        # real-weight slice): the official state goes once compared, the converted one once loaded.
+        del ref["state"]
+        m = Inkling2LoopForCausalLM(config).float()
+        m.load_state_dict(state)
+        del state
+        out = m(input_ids=ids, labels=ids)
+        out.loss.backward()
+        assert _rel(out.logits, ref["logits"]) < RTOL
+        worst = max((_rel(p.grad, ref["grads"][n]), n) for n, p in m.named_parameters())
+>       assert worst[0] < RTOL, worst
+E       AssertionError: (6.09442031418439e-05, 'model.layers.16.mlp.gate.weight')
+E       assert 6.09442031418439e-05 < 1e-05
+
+tests/moe/test_inkling2_oracle.py:306: AssertionError
+1 failed, 2 passed, 12 deselected in 260.22s (0:04:20)
+MAXRSS_CHILDREN_KB 43722368

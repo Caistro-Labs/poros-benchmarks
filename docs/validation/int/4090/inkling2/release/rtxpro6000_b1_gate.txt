@@ -1,0 +1,18 @@
+family_gate: tree <home>/poros_rc/tree -> <home>/poros_rc/out_c/b1
+start 2026-11-27T20:41:37Z
+PASS  env                                sha 58ca8ddbb534 dirty=0 {"gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": [12, 0], "vram_gib": 95.03, "driver": "620.70.06", "torch": "2.14.1+cu130", "cuda": "13.0", "transformers": "5.22.2", "peft": "0.20.0", "bitsandbytes": "0.50.2", "triton": "3.8.0", "python":
+PASS  data                               6c8609d5be317280 <home>/poros_rc/fg_models/oasst_long2400.jsonl
+--- inkling2_loop (thinkingmachines/Inkling-2-Mini @ 7a67ae23 snapshot 0) 2026-11-27T20:41:41Z
+PASS  inkling2_loop:fetch                FETCH snapshot <home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0 -> <home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d3
+PASS  inkling2_loop:check                model_type=inkling2_loop status=validated
+PASS  inkling2_loop:refused:eff          path=efficient refused before it trained: exit 2 E_CONFIG, the reason in words
+PASS  inkling2_loop:refused:fast         path=fast refused before it trained: exit 2 E_CONFIG, the reason in words
+PASS  inkling2_loop:paths                a looped decoder: efficient and fast refused in words, unset trains sequential | ran_path=sequential fused_compute=False moe_expert_compute=fused moe_expert_cache_gib=14.594 compute_reason=None
+PASS  inkling2_loop:repeat               sequential twice bitwise, digest fadf8bfbce7c5e79
+PASS  inkling2_loop:ran                  every run: sequential, for its reason; no offload_reason, moe=fused reason=none
+PASS  inkling2_loop:moe-ref              reference experts, sequential twice bitwise, digest b26396553500fa4f
+PASS  inkling2_loop:refcheck             {"updates": 100, "dev_mean": 0.0017362797260284423, "dev_max": 0.0052950382232666016, "noise_mean": 0.01956111192703247, "noise_max": 0.06738781929016113, "pass": true}
+PASS  inkling2_loop:moe-gate             streamed==resident (losses, grad norms, adapters, eval CE), experts fused/fused attention eager/eager streamed_over_resident": 2.6397277182004104
+PASS  inkling2_loop:resume               {"pass": true, "resumed_steps": [5, 6, 7], "steps_equal": true, "adapter_tensors": 288, "adapter_unequal_n": 0, "full_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a", "resumed_digest": 
+end 2026-11-27T21:43:13Z
+FAILS=0

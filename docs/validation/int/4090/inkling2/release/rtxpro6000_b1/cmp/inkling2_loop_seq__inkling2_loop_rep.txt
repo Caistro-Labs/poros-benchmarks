@@ -1,0 +1,1 @@
+COMPARE {"pass": true, "losses_equal": true, "grad_norms_equal": true, "adapter_tensors": 288, "adapter_unequal_n": 0, "ref_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a", "cand_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a"}

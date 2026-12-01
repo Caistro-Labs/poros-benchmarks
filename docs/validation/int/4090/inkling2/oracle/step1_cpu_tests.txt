@@ -1,0 +1,6 @@
+........................................................................ [ 54%]
+........................................s.........s........              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/moe/test_inkling2_oracle.py:272: POROS_INKLING_TINY_CHECKPOINT not set
+SKIPPED [1] tests/moe/test_keyed_rng.py:249: the default is the reference compute here: its arm covers it
+129 passed, 2 skipped in 332.42s (0:05:32)

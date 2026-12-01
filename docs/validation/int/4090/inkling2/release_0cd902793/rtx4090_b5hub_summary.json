@@ -1,0 +1,16 @@
+{
+ "source": "rtx4090_b5hub_events.jsonl",
+ "updates": 8,
+ "s_per_step": [
+  23.976705439388752,
+  23.975615300238132,
+  16.18370571732521,
+  15.758476572111249,
+  15.840504765510559,
+  15.860499888658524,
+  15.712390087544918,
+  15.883859012275934
+ ],
+ "median_s_updates_3_on": 15.8505,
+ "method": "the median of updates 3..N: updates 1 and 2 size the MoE expert cache (sized on update 2)"
+}

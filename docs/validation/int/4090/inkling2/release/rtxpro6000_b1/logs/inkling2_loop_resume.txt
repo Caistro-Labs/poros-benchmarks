@@ -1,0 +1,2 @@
+COMPARE {"pass": false, "losses_equal": false, "grad_norms_equal": false, "adapter_tensors": 288, "adapter_unequal_n": 0, "ref_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a", "cand_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a"}
+RESUME {"pass": true, "resumed_steps": [5, 6, 7], "steps_equal": true, "adapter_tensors": 288, "adapter_unequal_n": 0, "full_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a", "resumed_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a"}

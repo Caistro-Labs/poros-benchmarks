@@ -1,0 +1,22 @@
+2026-11-27T20:41:45Z run inkling2_loop_eff lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null path=efficient 
+2026-11-27T20:42:28Z end inkling2_loop_eff rc=2 43s
+2026-11-27T20:42:28Z run inkling2_loop_fast lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null path=fast 
+2026-11-27T20:42:48Z end inkling2_loop_fast rc=2 20s
+2026-11-27T20:42:48Z run inkling2_loop_seq lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null 
+2026-11-27T20:45:15Z end inkling2_loop_seq rc=0 147s
+2026-11-27T20:45:15Z run inkling2_loop_rep lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null 
+2026-11-27T20:47:22Z end inkling2_loop_rep rc=0 127s
+2026-11-27T20:47:25Z run inkling2_loop_mref_seq lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null moe_expert_compute=reference 
+2026-11-27T20:50:02Z end inkling2_loop_mref_seq rc=0 157s
+2026-11-27T20:50:02Z run inkling2_loop_mref_rep lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null moe_expert_compute=reference 
+2026-11-27T20:52:25Z end inkling2_loop_mref_rep rc=0 143s
+2026-11-27T20:52:29Z run inkling2_loop_rc_ref1 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null moe_expert_compute=reference 
+2026-11-27T21:15:17Z end inkling2_loop_rc_ref1 rc=0 1368s
+2026-11-27T21:15:17Z run inkling2_loop_rc_fused1 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null 
+2026-11-27T21:25:51Z end inkling2_loop_rc_fused1 rc=0 634s
+2026-11-27T21:25:51Z run inkling2_loop_rc_ref2 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null moe_expert_compute=reference per_device_batch_size=2 gradient_accumulation_steps=4 
+2026-11-27T21:38:09Z end inkling2_loop_rc_ref2 rc=0 738s
+2026-11-27T21:39:14Z run inkling2_loop_resA lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null save_steps=4 
+2026-11-27T21:41:32Z end inkling2_loop_resA rc=0 138s
+2026-11-27T21:41:32Z run inkling2_loop_resB lora_dropout=0.05 per_device_batch_size=2 gradient_accumulation_steps=4 max_steps=8 seed=42 lora_target_modules=null save_steps=4 --resume-from <home>/poros_rc/out_c/b1/runs/inkling2_loop_resA/checkpoint-4
+2026-11-27T21:43:07Z end inkling2_loop_resB rc=0 95s

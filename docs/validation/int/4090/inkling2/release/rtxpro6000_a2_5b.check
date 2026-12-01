@@ -1,0 +1,20 @@
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   receipt passed: True
+ok   streamed expert compute fused: fused
+ok   streamed attention fused on the kernel: {'calls': {'fused': 384, 'eager': 0}, 'verdict path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, head_dim=128, block_d=128)'}
+ok   streamed losses finite: [21.760717391967773, 21.747364044189453, 21.738903045654297, 21.726707458496094]
+ok   streamed trained (adapters moved, all finite): {'moved': 273, 'tensors': 288, 'max_abs_change': 0.00031243622652255, 'finite': True, 'trained': True}
+ok   resident expert compute fused: fused
+ok   resident attention fused on the kernel: {'calls': {'fused': 384, 'eager': 0}, 'verdict path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, head_dim=128, block_d=128)'}
+ok   resident losses finite: [21.760717391967773, 21.747364044189453, 21.738903045654297, 21.726707458496094]
+ok   resident trained (adapters moved, all finite): {'moved': 273, 'tensors': 288, 'max_abs_change': 0.00031243622652255, 'finite': True, 'trained': True}
+note losses falling (last below first): True, 21.760717391967773 -> 21.726707458496094; step by step: True (reported, not counted: four plain-SGD steps at 2e-4 move a loss less than its noise)
+ok   both loads reused the store: ['reused', 'reused']
+record peak_vram streamed 7.11 GiB, resident 21.90 GiB; sec_per_step streamed 19.616, resident 0.979; load host RSS 10.7 GiB
+VERDICT PASS

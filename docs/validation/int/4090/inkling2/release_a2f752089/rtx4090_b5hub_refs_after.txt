@@ -1,0 +1,13 @@
+<home>/poros_rel/ink_P3/hf/hub/models--thinkingmachines--Inkling-2-Mini/refs:
+total 12
+drwxrwxr-x 2 <user> <user> 4096 Nov 30 21:36 .
+drwxrwxr-x 7 <user> <user> 4096 Nov 30 21:36 ..
+-rw-rw-r-- 1 <user> <user>   40 Nov 30 21:36 main
+
+<home>/poros_rel/ink_P3/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots:
+total 16
+drwxrwxr-x 4 <user> <user> 4096 Nov 30 21:36 .
+drwxrwxr-x 7 <user> <user> 4096 Nov 30 21:36 ..
+drwxrwxr-x 2 <user> <user> 4096 Nov 30 21:36 5e0e8d98e3f11390f3e0fae32cbbf6ed6e6f6e52
+drwxrwxr-x 3 <user> <user> 4096 Nov 30 21:19 7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+5e0e8d98e3f11390f3e0fae32cbbf6ed6e6f6e52

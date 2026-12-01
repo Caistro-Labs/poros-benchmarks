@@ -1,0 +1,77 @@
+{
+ "pad_token": "<|endoftext|>",
+ "pad_token_id": 199999,
+ "tokenizer_had_pad": true,
+ "eos_token": "<|content_model_end_sampling|>",
+ "padding_side": "right",
+ "vocab": 200058,
+ "seq64": {
+  "shape": [
+   4,
+   64
+  ],
+  "real_tokens_per_row": [
+   35,
+   29,
+   40,
+   55
+  ],
+  "pad_positions": 97,
+  "targets": 252,
+  "pad_targets": 97,
+  "pad_target_share": 0.3849,
+  "first_row_tail_ids": [
+   199999,
+   199999,
+   199999,
+   199999,
+   199999
+  ]
+ },
+ "seq256": {
+  "shape": [
+   4,
+   256
+  ],
+  "real_tokens_per_row": [
+   35,
+   29,
+   40,
+   55
+  ],
+  "pad_positions": 865,
+  "targets": 1020,
+  "pad_targets": 865,
+  "pad_target_share": 0.848,
+  "first_row_tail_ids": [
+   199999,
+   199999,
+   199999,
+   199999,
+   199999
+  ]
+ },
+ "seq512": {
+  "shape": [
+   4,
+   512
+  ],
+  "real_tokens_per_row": [
+   35,
+   29,
+   40,
+   55
+  ],
+  "pad_positions": 1889,
+  "targets": 2044,
+  "pad_targets": 1889,
+  "pad_target_share": 0.9242,
+  "first_row_tail_ids": [
+   199999,
+   199999,
+   199999,
+   199999,
+   199999
+  ]
+ }
+}

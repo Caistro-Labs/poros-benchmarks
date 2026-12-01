@@ -1,0 +1,167 @@
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 41029345280,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 4,
+  "seq_len": 512,
+  "expert_compute_asked": "fused",
+  "expert_compute_requested": "fused",
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "total_memory_bytes": 102038896640,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887 MiB, 5, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 1051066368,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 2.271744317750006,
+    "resident_sec_per_step": 1.4909147702499865,
+    "streamed_over_resident": 1.5237251404847878,
+    "streamed_peak_vram_bytes": 11140919808,
+    "resident_peak_vram_bytes": 27073231360
+  },
+  "quality": {
+    "eval_ce_streamed": 23.557607650756836,
+    "eval_ce_resident": 23.557607650756836,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "trained": {
+    "streamed": {
+      "tensors": 288,
+      "moved": 275,
+      "max_abs_change": 0.0004688351764343679,
+      "finite": true,
+      "trained": true
+    },
+    "resident": {
+      "tensors": 288,
+      "moved": 275,
+      "max_abs_change": 0.0004688351764343679,
+      "finite": true,
+      "trained": true
+    },
+    "passed": true
+  },
+  "streamed": {
+    "adapters": {
+      "tensors": 288,
+      "moved": 275,
+      "max_abs_change": 0.0004688351764343679,
+      "finite": true,
+      "trained": true
+    },
+    "attention": {
+      "asked": "fused",
+      "ran": "fused",
+      "calls": {
+        "fused": 384,
+        "eager": 0
+      },
+      "verdict": {
+        "path": "kernel",
+        "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)",
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "head_dims": [
+          128
+        ]
+      },
+      "path": "kernel"
+    },
+    "report": {
+      "expert_compute": "fused",
+      "expert_compute_reason": null,
+      "guarantee": "validated_bitwise",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      23.383386611938477,
+      23.365440368652344,
+      23.350305557250977,
+      23.338655471801758
+    ],
+    "eval_loss": 23.557607650756836,
+    "sec_per_step": 2.271744317750006,
+    "peak_vram_bytes": 11140919808,
+    "capacity_bytes": 1051066368
+  },
+  "resident": {
+    "adapters": {
+      "tensors": 288,
+      "moved": 275,
+      "max_abs_change": 0.0004688351764343679,
+      "finite": true,
+      "trained": true
+    },
+    "attention": {
+      "asked": "fused",
+      "ran": "fused",
+      "calls": {
+        "fused": 384,
+        "eager": 0
+      },
+      "verdict": {
+        "path": "kernel",
+        "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)",
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "head_dims": [
+          128
+        ]
+      },
+      "path": "kernel"
+    },
+    "report": {
+      "expert_compute": "fused",
+      "expert_compute_reason": null,
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      23.383386611938477,
+      23.365440368652344,
+      23.350305557250977,
+      23.338655471801758
+    ],
+    "eval_loss": 23.557607650756836,
+    "sec_per_step": 1.4909147702499865,
+    "peak_vram_bytes": 27073231360,
+    "capacity_bytes": 0
+  },
+  "passed": true
+}

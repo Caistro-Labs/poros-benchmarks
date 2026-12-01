@@ -1,0 +1,8 @@
+ok   cuda_expandable_segments true: True
+FAIL attention default: fused on the kernel: {'mode': None, 'path': None, 'why': None, 'default': None}
+FAIL moe_expert_format released: None
+FAIL losses and grad norms finite: 0 step events
+record expert cache line: none in the log
+record s per update: median of updates 3.. None (first two []); updates 0
+record peaks: allocated None GiB, reserved None GiB, host None GB; losses first None last None
+VERDICT FAIL

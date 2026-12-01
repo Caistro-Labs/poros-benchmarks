@@ -1,0 +1,94 @@
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_rel/ink_101/val_fg_models/thinkingmachines_Inkling-2-Mini__snapshot0",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 40732155904,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 4,
+  "seq_len": 64,
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "total_memory_bytes": 25250627584,
+    "nvidia_smi": "NVIDIA GeForce RTX 4090, 580.173.02, 24564 MiB, 1, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 1051066368,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 5.012415225617588,
+    "resident_sec_per_step": 3.635381401516497,
+    "streamed_over_resident": 1.3787866174169956,
+    "streamed_peak_vram_bytes": 6993743360,
+    "resident_peak_vram_bytes": 23716559360
+  },
+  "quality": {
+    "eval_ce_streamed": 13.78799057006836,
+    "eval_ce_resident": 13.78799057006836,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "streamed": {
+    "report": {
+      "guarantee": "validated_bitwise",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      11.69090747833252,
+      11.687162399291992,
+      11.695198059082031,
+      11.690699577331543
+    ],
+    "eval_loss": 13.78799057006836,
+    "sec_per_step": 5.012415225617588,
+    "peak_vram_bytes": 6993743360,
+    "capacity_bytes": 1051066368
+  },
+  "resident": {
+    "report": {
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      11.69090747833252,
+      11.687162399291992,
+      11.695198059082031,
+      11.690699577331543
+    ],
+    "eval_loss": 13.78799057006836,
+    "sec_per_step": 3.635381401516497,
+    "peak_vram_bytes": 23716559360,
+    "capacity_bytes": 0
+  },
+  "passed": true
+}

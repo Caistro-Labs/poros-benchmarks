@@ -1,0 +1,18 @@
+family_gate: tree <home>/poros_rel/ink_101/val_src_c65c55772 -> <home>/poros_rel/ink_101/val_fg2
+start 2026-11-26T17:16:21Z
+PASS  env                                sha c65c557724a0 dirty=0 {"gpu": "NVIDIA GeForce RTX 4090", "capability": [8, 9], "vram_gib": 23.52, "driver": "580.173.02", "torch": "2.14.1+cu130", "cuda": "13.0", "transformers": "5.22.2", "peft": "0.20.0", "bitsandbytes": "0.50.2", "triton": "3.8.0", "python": "3.12.3", "poros": "
+PASS  data                               6c8609d5be317280 <home>/poros_rel/ink_101/val_fg_models/oasst_long2400.jsonl
+--- inkling2_loop (thinkingmachines/Inkling-2-Mini @ 7a67ae23 snapshot 0) 2026-11-26T17:16:28Z
+PASS  inkling2_loop:fetch                FETCH snapshot <home>/poros_rel/ink_101/val_fg_models/thinkingmachines_Inkling-2-Mini__snapshot0 -> <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67a
+PASS  inkling2_loop:check                model_type=inkling2_loop status=validated
+FAIL  inkling2_loop:refused:eff          REFUSED {"rc": 2, "code": null, "message": null, "steps": 0, "fails": ["error 'poros.error.v1' None, expected E_CONFIG", "message lacks the refusal's words: 'None'"], "pass": false}
+FAIL  inkling2_loop:refused:fast         REFUSED {"rc": 2, "code": null, "message": null, "steps": 0, "fails": ["error 'poros.error.v1' None, expected E_CONFIG", "message lacks the refusal's words: 'None'"], "pass": false}
+FAIL  inkling2_loop:ran:seq              moe_expert_compute 'fused', expected reference; compute_reason lacks 'SiLU': None
+FAIL  inkling2_loop:ran:rep              moe_expert_compute 'fused', expected reference; compute_reason lacks 'SiLU': None
+FAIL  inkling2_loop:paths                refused_ok=0 | ran_path=sequential fused_compute=False moe_expert_compute=fused moe_expert_cache_gib=5.295 compute_reason=None
+PASS  inkling2_loop:repeat               sequential twice bitwise, digest 0bd50c1bff54095c
+SKIP  inkling2_loop:refcheck             the default is the reference experts here (fused cannot run them: )
+PASS  inkling2_loop:moe-gate             streamed==resident (losses, grad norms, adapters, eval CE) streamed_over_resident": 1.3787866174169956
+PASS  inkling2_loop:resume               {"pass": true, "resumed_steps": [5, 6, 7], "steps_equal": true, "adapter_tensors": 288, "adapter_unequal_n": 0, "full_digest": "0bd50c1bff54095c144ef035e9699db689c8264011866dfd3691787015104e9c", "resumed_digest": 
+end 2026-11-26T17:37:17Z
+FAILS=5

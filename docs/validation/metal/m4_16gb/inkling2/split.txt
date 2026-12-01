@@ -1,0 +1,7 @@
+d4e6e3f76f9ab8ed34909286794c26e047284cf9cf420b07dcff9a79f4c052d7  alpaca_long32.jsonl
+32c038631d629c6d1a4f15e232a681cfb1dd2327a14625c308f2547f5c5253ba  inkval/train24.jsonl
+d2c9ea1154978858bba06c823c6f449d16899f1a8829e9c5d2643e1330997e00  inkval/eval8.jsonl
+      32 alpaca_long32.jsonl
+       8 inkval/eval8.jsonl
+      24 inkval/train24.jsonl
+      64 total

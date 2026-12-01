@@ -1,0 +1,35 @@
+2026-11-27T20:35:34Z DRIVE START role gate, commit 58ca8ddbb5343a34c75a680e48877ee5d080b351; NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.70.06; Mem:              62           1          60           0           0          61
+2026-11-27T20:41:34Z setup rc=0: torch 2.14.1+cu130 cuda 13.0 transformers 5.22.2 peft 0.20.0 bitsandbytes 0.50.2 triton 3.8.0|gpu NVIDIA RTX PRO 6000 Blackwell Server Edition 95.03 GiB|MINI <home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6|setup done: tree 58ca8ddbb5343a34c75a680e48877ee5d080b351, venv <home>/poros_rc/venv, HF_HOME <home>/poros_rc/hf|
+2026-11-27T20:41:34Z hook installed in <home>/poros_rc/venv/lib/python3.12/site-packages
+2026-11-27T20:41:35Z tree 58ca8ddbb5343a34c75a680e48877ee5d080b351; role gate; gate attention: fused
+2026-11-27T20:41:35Z b1: the family gate row starts (inkling2_loop only, FG_RUN_TIMEOUT=3600)
+2026-11-27T21:43:13Z b1 rc=0 3698s: 13 PASS, 1 FAIL, 0 SKIP; last line: FAILS=0; env: PASS  env                                sha 58ca8ddbb534 dirty=0 {"gpu": "NVIDI
+PASS  env                                sha 58ca8ddbb534 dirty=0 {"gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": [12, 0], "vram_gib": 95.03, "driver": "620.70.06", "torch": "2.14.1+cu130", "cuda": "13.0", "transformers": "5.22.2", "peft"
+PASS  data                               6c8609d5be317280 <home>/poros_rc/fg_models/oasst_long2400.jsonl
+PASS  inkling2_loop:fetch                FETCH snapshot <home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0 -> <home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d3
+PASS  inkling2_loop:check                model_type=inkling2_loop status=validated
+PASS  inkling2_loop:refused:eff          path=efficient refused before it trained: exit 2 E_CONFIG, the reason in words
+PASS  inkling2_loop:refused:fast         path=fast refused before it trained: exit 2 E_CONFIG, the reason in words
+PASS  inkling2_loop:paths                a looped decoder: efficient and fast refused in words, unset trains sequential | ran_path=sequential fused_compute=False moe_expert_compute=fused moe_expert_cache_gib=14.594 compute_reason=None
+PASS  inkling2_loop:repeat               sequential twice bitwise, digest fadf8bfbce7c5e79
+PASS  inkling2_loop:ran                  every run: sequential, for its reason; no offload_reason, moe=fused reason=none
+PASS  inkling2_loop:moe-ref              reference experts, sequential twice bitwise, digest b26396553500fa4f
+PASS  inkling2_loop:refcheck             {"updates": 100, "dev_mean": 0.0017362797260284423, "dev_max": 0.0052950382232666016, "noise_mean": 0.01956111192703247, "noise_max": 0.06738781929016113, "pass": true}
+PASS  inkling2_loop:moe-gate             streamed==resident (losses, grad norms, adapters, eval CE), experts fused/fused attention eager/eager streamed_over_resident": 2.6397277182004104
+PASS  inkling2_loop:resume               {"pass": true, "resumed_steps": [5, 6, 7], "steps_equal": true, "adapter_tensors": 288, "adapter_unequal_n": 0, "full_digest": "fadf8bfbce7c5e790fe9b3883cabb49a92847e4399fa1a0dbeb03eb68ef1172a", "resumed_digest": 
+FAILS=0
+2026-11-27T21:43:13Z b1 run inkling2_loop_eff: VERDICT FAIL ok   cuda_expandable_segments true: True|FAIL attention default: fused on the kernel: {'mode': None, 'path': None, 'why': None, 'default': None}|
+2026-11-27T21:43:13Z b1 run inkling2_loop_fast: VERDICT FAIL ok   cuda_expandable_segments true: True|FAIL attention default: fused on the kernel: {'mode': None, 'path': None, 'why': None, 'default': None}|
+2026-11-27T21:43:13Z b1 run inkling2_loop_mref_rep: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_mref_seq: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_rc_fused1: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_rc_ref1: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_rc_ref2: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_rep: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_resA: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:13Z b1 run inkling2_loop_resB: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+2026-11-27T21:43:14Z b1 run inkling2_loop_seq: VERDICT PASS ok   cuda_expandable_segments true: True|ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, h|
+b1 refcheck inkling2_loop_rc_fused1: first ten 1.1394, last ten 1.0535: PASS
+b1 refcheck inkling2_loop_rc_ref1: first ten 1.1387, last ten 1.0526: PASS
+b1 refcheck inkling2_loop_rc_ref2: first ten 1.1329, last ten 1.0603: PASS
+2026-11-27T21:43:14Z DRIVE DONE (role gate): 9 checks PASS, 2 not PASS

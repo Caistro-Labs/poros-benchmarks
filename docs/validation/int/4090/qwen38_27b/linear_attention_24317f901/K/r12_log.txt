@@ -1,0 +1,47 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked r12.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/diskq_24317f901/runs/r12
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 30s
+  │ dense · 64 layers · 16 blocks
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 1/12  loss 1.1753  25.28 s/step  vram 11.2 GiB (peak 18.5)  eta 4m 38s
+[W1129 03:54:51.904025351 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14352384, total: 25250627584).
+step 3/12  loss 1.2301  21.80 s/step  vram 11.2 GiB (peak 18.5)  eta 3m 27s
+step 5/12  loss 1.3411  21.59 s/step  vram 11.2 GiB (peak 18.5)  eta 2m 38s
+step 7/12  loss 1.3731  21.60 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 51s
+step 9/12  loss 1.2502  21.80 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 07s
+step 11/12  loss 1.2187  21.62 s/step  vram 11.2 GiB (peak 18.5)  eta 22s
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+  ╭─ Trained ────────────────────────────────────────────────────── 12 steps · classic · 4m 35s ─╮
+  │                                                                      final loss              │
+  │                    ▃▅██▃                    ▅                    ▁▃  1.6385  ↑ 39%           │
+  │  1.5            ▂▅██████▆▁     ▁▄▄         ██▆              ▂▄▅▇███  from 1.1753             │
+  │               ▃▆██████████▄ ▁▄▆███▆      ▁████▇▁          ▃▇███████                          │
+  │      ▄▃▂▁   ▄▇██████████████████████▂   ▂███████▂      ▂▅██████████  vram 18.5 GiB peak      │
+  │  1.0 █████▇██████████████████████████▅ ▂█████████▃▂▃▅▆█████████████  ram  19.8 GiB peak      │
+  │      █████████████████████████████████▇████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │  0.5 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                                6                          12                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      371 tok/s
+  │
+  │ adapter    ~/poros_rel/diskq_24317f901/runs/r12
+  │ receipt    ~/poros_rel/diskq_24317f901/runs/r12/receipt.json
+
+Continue with: poros eval <home>/poros_rel/diskq_24317f901/rec/r12.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/diskq_24317f901/runs/r12","events":"<home>/poros_rel/diskq_24317f901/runs/r12/events.jsonl","metrics":{"device":"cuda:0","total_steps":12,"final_loss":1.638533115386963,"loss_history":[1.1752886772155762,1.0533579587936401,1.4615451097488403,1.793994426727295,1.2214654684066772,1.531901478767395,0.85659259557724,1.70456862449646,0.9365890026092529,1.1095530986785889,1.4861328601837158,1.638533115386963],"grad_norm_history":[1.0345051288604736,0.22859419882297516,0.3369196057319641,0.9265098571777344,0.9105784296989441,0.17679251730442047,0.19541136920452118,0.18369410932064056,0.13802102208137512,0.14455625414848328,0.1832614541053772,0.2812081277370453],"eval_history":[],"total_time_s":264.85307688452303,"step_time_history":[25.280079539865255,22.06091965176165,21.802924325689673,22.103927206248045,21.58650383912027,21.513299571350217,21.598051372915506,21.884817423298955,21.801164269447327,21.35707587748766,21.61959051899612,22.244723288342357],"vram_alloc_history_mb":[12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024,12026.817024],"avg_vram_allocated_mb":12026.817023999998,"avg_step_time_ms":22071.08974037692,"steps_per_sec":0.04530813891670228,"tokens_processed":98304,"tokens_per_sec":371.1642740056251,"peak_vram_allocated_gb":19.83128832,"peak_vram_reserved_gb":23.894949888,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

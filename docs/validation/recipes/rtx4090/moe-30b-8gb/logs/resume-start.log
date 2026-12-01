@@ -1,21 +1,25 @@
-▛▜ poros v1.0.0 · Qwen/Qwen3-30B-A3B-Instruct-2507 · RTX 4090 23.5 GiB
+▛▜ poros v1.0.1 · Qwen/Qwen3-30B-A3B-Instruct-2507 · RTX 4090 23.5 GiB
 
-● Checked cert-moe-30b-8gb-resume  run 1124-0949-e2e1
+● Checked cert-moe-30b-8gb-resume  run 1130-2157-d3ea
   │ nf4 · rank 8 · seq 256 · efficient path
   │ SFT · answers only · lr 2e-4
-  │ output    homes/moe-30b-ssd/runs/1124-0949-e2e1
+  │ output    homes/moe-30b-ssd/runs/1130-2157-d3ea
   │ store     ssd <home>/sss
   │ eval      7 rows held out  scored at the start, each checkpoint and the end
 
-● Loaded Qwen3-30B-A3B-Instruct-2507  10.0s
+● Loaded Qwen3-30B-A3B-Instruct-2507  10s
   │ MoE · 48 layers · 128 experts
+○ placement
+  │ after downloading the model, its tokenizer confirmed that dataset rows reach max_seq_length, so placement was recomputed for that length
 ● Scored the base  held out 6.7392 · ends its answers 0 of 0
-step 1/16  loss 6.7555  14.79 s/step  vram 3.9 GiB (peak 4.5)  eta 3m 42s
-step 4/16  loss 6.6509  13.74 s/step  vram 3.9 GiB (peak 5.1)  eta 2m 54s
-step 7/16  loss 6.4278  13.15 s/step  vram 3.9 GiB (peak 5.1)  eta 2m 06s
+step 1/16  loss 6.7555  17.87 s/step  vram 3.9 GiB (peak 4.5)  eta 4m 28s
+step 3/16  loss 6.6965  15.90 s/step  vram 3.9 GiB (peak 5.1)  eta 3m 44s
+step 5/16  loss 6.6034  15.87 s/step  vram 3.9 GiB (peak 5.1)  eta 3m 04s
+step 7/16  loss 6.4278  15.23 s/step  vram 3.9 GiB (peak 5.1)  eta 2m 27s
+step 9/16  loss 6.2676  15.47 s/step  vram 3.9 GiB (peak 5.1)  eta 1m 54s
 ○ Stopped after 9 steps
-  │ saved     homes/moe-30b-ssd/runs/1124-0949-e2e1/checkpoint-8
+  │ saved     homes/moe-30b-ssd/runs/1130-2157-d3ea/checkpoint-8
   │           it holds all 9 steps
 
-Continue with: poros runs continue 1124-0949-e2e1
-{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1124-0949-e2e1/checkpoint-8 holds the run so far","hint":"poros runs continue 1124-0949-e2e1","docs":"poros docs training checkpoints and resume"}}
+Continue with: poros runs continue 1130-2157-d3ea
+{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1130-2157-d3ea/checkpoint-8 holds the run so far","hint":"poros runs continue 1130-2157-d3ea","docs":"poros docs training checkpoints and resume"}}

@@ -1,0 +1,2 @@
+2026-11-27T15:05:40Z pass B: inkling_sss -> /opt/dlami/nvme/poros_val_b_sss (the instance NVMe; pass A's store is on the EBS root volume, about 130 MB/s with O_DIRECT reads)
+2026-11-27T15:20:54Z pass A step 5a stopped by pid (run_steps.sh 6046, its sampler 10954, the wrapper 10957, the gate 10960) after 21 min of its streamed arm on the EBS root volume (130 MB/s O_DIRECT reads; about 62-94 GB a step): steps 5a and 5b of pass A run again after pass B, with the store on the instance NVMe (run_steps_5.sh)

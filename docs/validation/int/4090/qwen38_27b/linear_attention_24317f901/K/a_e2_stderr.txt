@@ -1,0 +1,16 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked a_e3.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/diskq_24317f901/runs/a_e
+  │ resume    ~/poros_rel/diskq_24317f901/runs/a_e/checkpoint-1
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 22s
+  │ dense · 64 layers · 16 blocks

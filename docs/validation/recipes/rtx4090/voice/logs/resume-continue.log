@@ -1,16 +1,18 @@
-▛▜ poros v1.0.0 · Qwen/Qwen2.5-7B-Instruct · RTX 4090 23.5 GiB
+▛▜ poros v1.0.1 · Qwen/Qwen2.5-7B-Instruct · RTX 4090 23.5 GiB
 
-● Checked cert-voice-resume  run 1124-0842-5f7a
+● Checked cert-voice-resume  run 1130-1836-ab58
   │ nf4 · block 4 · rank 16 · seq 512 · efficient path
   │ SFT · answers only · lr 2e-4
-  │ output    homes/voice/runs/1124-0842-5f7a
-  │ resume    homes/voice/runs/1124-0842-5f7a/checkpoint-8
+  │ output    homes/voice/runs/1130-1836-ab58
+  │ resume    homes/voice/runs/1130-1836-ab58/checkpoint-8
   │ eval      7 rows held out  scored at the start, each checkpoint and the end
 
 ● Loaded Qwen2.5-7B-Instruct  16s
   │ dense · 28 layers · 7 blocks
+○ placement
+  │ after downloading the model, its tokenizer confirmed that dataset rows reach max_seq_length, so placement was recomputed for that length
 ● Resumed after step 9/16
-step 10/16  loss 5.6598  4.04 s/step  vram 4.7 GiB (peak 6.4)  eta 24s
+step 10/16  loss 5.6598  4.11 s/step  vram 4.7 GiB (peak 6.4)  eta 25s
 ● Scored step 16  held out 5.5257 · ends its answers 0 of 0
 
   ╭─ Trained  Learned well ──────────────────────────────────────────────── 7 steps · SFT · 26s ─╮
@@ -27,11 +29,11 @@ step 10/16  loss 5.6598  4.04 s/step  vram 4.7 GiB (peak 6.4)  eta 24s
   │      1                             3                              7                          │
   ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
 
-  │ speed      1,334 tok/s
+  │ speed      1,313 tok/s
   │
-  │ adapter    homes/voice/runs/1124-0842-5f7a
-  │ receipt    homes/voice/runs/1124-0842-5f7a/receipt.json
+  │ adapter    homes/voice/runs/1130-1836-ab58
+  │ receipt    homes/voice/runs/1130-1836-ab58/receipt.json
 
-Continue with: poros eval 1124-0842-5f7a
+Continue with: poros eval 1130-1836-ab58
 Keep it as a recipe: poros recipes save last
-{"schema":"poros.runs.v1","learned":null,"do":"continue","runs":[{"id":"1124-0842-5f7a","kind":"run","state":"succeeded","model":"Qwen/Qwen2.5-7B-Instruct","name":"cert-voice-resume","output_dir":"<home>/runs/1124-0842-5f7a","created_at":"2026-11-24T08:42:07+00:00","started_at":"2026-11-24T08:43:03+00:00","finished_at":"2026-11-24T08:43:51+00:00","step":16,"total":16,"loss":5.513530731201172,"error":null,"folder":"<home>/runs/1124-0842-5f7a","from":null,"eval_loss_start":6.615596021924699,"eval_loss":5.525723184858049,"eval_rows":7,"eval_ends":0,"eval_answer_rows":0,"eval_prefers_start":null,"eval_prefers":null,"best":"poros://1124-0842-5f7a/weights/16"}],"report":null,"next":["poros runs 1124-0842-5f7a --live --wait 30"],"more":0,"starts_next":null}
+{"schema":"poros.runs.v1","learned":null,"do":"continue","runs":[{"id":"1130-1836-ab58","kind":"run","state":"succeeded","model":"Qwen/Qwen2.5-7B-Instruct","name":"cert-voice-resume","output_dir":"<home>/runs/1130-1836-ab58","created_at":"2026-11-30T18:36:11+00:00","started_at":"2026-11-30T18:37:08+00:00","finished_at":"2026-11-30T18:37:57+00:00","step":16,"total":16,"loss":5.513530731201172,"error":null,"folder":"<home>/runs/1130-1836-ab58","from":null,"eval_loss_start":6.615596021924699,"eval_loss":5.525723184858049,"eval_rows":7,"eval_ends":0,"eval_answer_rows":0,"eval_prefers_start":null,"eval_prefers":null,"best":"poros://1130-1836-ab58/weights/16"}],"report":null,"next":["poros runs 1130-1836-ab58 --live --wait 30"],"more":0,"starts_next":null}

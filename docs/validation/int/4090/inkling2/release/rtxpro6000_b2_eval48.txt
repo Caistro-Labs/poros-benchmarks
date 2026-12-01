@@ -1,0 +1,126 @@
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+● Scored run 1127-2054-ba20  10 of 256 rows of chats_eval.jsonl
+  │
+  │ loss      1.201 base   0.928 trained   23% lower
+  │ better    10 of 10 rows
+  │
+  │ answers   10 prompts   greedy, the first 48 tokens
+  │
+  │ 1         Act as a psychologist and explain the basics of psychology to me in a way that is easy
+  │           to understand. Expand these explanations with arguments and examples why psychology is
+  │           a human science and how safe its findings are.
+  │ expected  Psychology is the scientific study of human behavior, thoughts, and emotions. At its
+  │           core, psychology seeks to understand why people behave the way they do and what
+  │           influences their behavior. To understand psychology, it is important to co…
+  │ base      The user asks to act as a psychologist and explain basics of psychology in an easy
+  │           way, expand with arguments and examples why psychology is a human science and how safe
+  │           its findings are. Need answer. Need be careful: "
+  │ trained   Sure, I can do that. Psychology is the study of the human mind and behavior. It is a
+  │           human science because it deals with the study of human beings and their behavior.
+  │           Psychology is a science because it uses scientific methods to
+  │
+  │ 2         I have a speech I have to attend next week, but I don't want it to be boring. I need
+  │           you to create for me a hilarious speech that thanks the development teams unrelenting
+  │           work over the previous year to create an automatic system for organi…
+  │ expected  Sure, I can help you with that. Here is a possible speech you can use: Hello everyone,
+  │           and thank you for joining me today. I’m here to express my gratitude and appreciation
+  │           for the development team’s unrelenting work over the previous year…
+  │ base      The user asks for a hilarious speech thanking development teams for unrelenting work
+  │           over previous year to create an automatic system for organizing office snack room.
+  │           Need produce speech. Need consider safety? This is benign. Need craft
+  │ trained   Thank you, development team, for your unrelenting work over the past year to create an
+  │           automatic system for organizing the office's snack room. Your efforts have truly made
+  │           a difference in our daily lives. I remember
+  │
+  │ 3         Write the dialog for the following scene: The superhero Captain Dynamic has just burst
+  │           into the lair of supervillain Doctor Devious. Doctor Devious is planning to use his
+  │           mutation ray to turn the entire population of Oklahoma into talking…
+  │ expected  (Captain Dynamic bursts into the lair of Doctor Devious) Captain Dynamic: Freeze,
+  │           Doctor Devious! I won't let you carry out your evil plan to turn the people of
+  │           Oklahoma into talking squirrels. Doctor Devious: Ah, Captain Dynamic. How kind…
+  │ base      The user wants a dialogue scene. Need assess safety: superhero/supervillain, mutation
+  │           ray turning population into talking squirrels. This is fictional absurd scenario. It
+  │           involves turning people into animals—could be seen as
+  │ trained   Captain Dynamic: Doctor Devious, what are you doing?! You're going to turn the entire
+  │           population of Oklahoma into talking squirrels! Doctor Devious: Oh, Captain Dynamic,
+  │           you're so
+  │
+  │ 4         Whats the best Android phone in 2023 if we only consider hardware?
+  │ expected  Galaxy S23 Ultra As of today, source:
+  │           https://www.androidauthority.com/best-android-phones-568001/
+  │ base      The user asks: "Whats the best Android phone in 2023 if we only consider hardware?"
+  │           Need answer based on knowledge. Need be careful: 2023 best Android phone hardware.
+  │           Candidates: Samsung Galaxy S23
+  │ trained   The best Android phone in 2023, considering only hardware, is the Samsung Galaxy S23
+  │           Ultra. It features a 6.8-inch Dynamic AMOLED 2X display with a 120Hz refresh rate, a
+  │
+  │ 5         I am currently trying to build a new computer and I already have a PC. I do not know
+  │           which parts on my PC I should upgrade next. What kinds of benefits would I gain from
+  │           upgrading the individual parts? I am considering a new CPU, GPU, moth…
+  │ expected  Upgrading individual parts of your computer can provide different benefits, depending
+  │           on which components you choose to upgrade. Here are some potential benefits of
+  │           upgrading the parts you mentioned: 1.CPU: Upgrading your CPU can improve y…
+  │ base      The user asks about benefits of upgrading individual parts: CPU, GPU, motherboard,
+  │           RAM. They have a 600W PSU and watercooler. Need answer likely general, not
+  │           personalized without specs. Need
+  │ trained   Upgrading your CPU, GPU, motherboard, and RAM can provide several benefits, including:
+  │           1. Improved performance: Upgrading your CPU, GPU, and RAM can significantly improve
+  │           the performance of your computer, making it
+  │
+  │ 6         What are a few things to do in Wellington, New Zealand on a rainy day?
+  │ expected  Wellington is a vibrant city with plenty of things to do, even on a rainy day. Here
+  │           are a few suggestions: 1. Visit Te Papa Museum: Te Papa is New Zealand's national
+  │           museum and is an excellent place to learn about the country's culture, hi…
+  │ base      The user asks for a few things to do in Wellington, New Zealand on a rainy day. Need
+  │           answer with practical suggestions. Need ensure factual. Wellington is rainy, has
+  │           museums, galleries,
+  │ trained   Wellington, New Zealand is a beautiful city with a lot to offer, even on a rainy day.
+  │           Here are a few things you can do: 1. Visit the Museum of New Zealand Te Papa Tongarewa
+  │
+  │ 7         If I add a USB GPS dongle to a Microsoft surface tablet, can googlemaps then use my
+  │           location and do car navigation for me?
+  │ expected  Yes, you can use a USB GPS dongle to provide your location information to Google Maps
+  │           on a Microsoft Surface tablet. Once the dongle is connected and recognized by the
+  │           tablet, you can use the Google Maps app to navigate in your car by prov…
+  │ base      The user asks: If I add a USB GPS dongle to a Microsoft Surface tablet, can Google
+  │           Maps then use my location and do car navigation for me? Need answer factual. Need
+  │           consider Surface tablet USB-C
+  │ trained   Yes, you can use a USB GPS dongle with a Microsoft Surface tablet to enable Google
+  │           Maps to use your location and provide car navigation. To do this, you will need to
+  │           connect the USB GPS dongle to
+  │
+  │ 8         How are you
+  │ expected  I'm doing well, thank you! How are you doing today? Is there anything I can help you
+  │           with, or would you like to chat?
+  │ base      The user asks "How are you" — a casual greeting. I should respond warmly and honestly,
+  │           noting I'm doing well and ready to help, without overclaiming feelings. Keep it brief
+  │           and natural.
+  │ trained   I'm doing well, thank you for asking. How about you?
+  │
+  │ 9         I need you to be the gamemaster for my next DnD campaign. Can you create the initial
+  │           setting for a story based on a fantasy world with elves, dwarfs, humans, and other
+  │           races you can come up with? It should contain some sort of political co…
+  │ expected  Sure, I'd be happy to help you with that! Welcome to the continent of Eryndor, a land
+  │           filled with political intrigue, epic battles, magical wonders, and dark secrets.
+  │           Eryndor is home to many races, including humans, elves, dwarves, halflin…
+  │ base      The user asks for a gamemaster-style initial setting for a DnD campaign: fantasy world
+  │           with elves, dwarves, humans, other races, political conflict between nations, middle
+  │           ages. This is benign
+  │ trained   Sure, I can help you with that. Here's a possible setting for your DnD campaign: The
+  │           world of Aetheria is a land of diverse races and cultures, with elves, dwarfs
+  │
+  │ 10        Who was a more influential artist during their life, Marcel Ducham or Gerhard Richter?
+  │ expected  Both Marcel Duchamp and Gerhard Richter were highly influential artists in their
+  │           respective times, but their impact and influence can be difficult to compare directly
+  │           due to their different approaches and contexts. Marcel Duchamp (1887-196…
+  │ base      The user asks: "Who was a more influential artist during their life, Marcel Ducham or
+  │           Gerhard Richter?" Need answer comparative. Need be careful: spelling Marcel Duchamp
+  │           (not Ducham). Need discuss influence
+  │ trained   It is difficult to compare the influence of Marcel Duchamp and Gerhard Richter, as
+  │           they were artists from different eras and had different styles and approaches to art.
+  │           Marcel Duchamp was a French artist who was a key figure
+  │
+  │ Learned well
+
+Continue with: poros export 1127-2054-ba20

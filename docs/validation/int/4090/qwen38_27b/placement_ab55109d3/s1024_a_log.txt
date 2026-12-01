@@ -1,0 +1,42 @@
+○ path: sequential
+  │ no measured run for this model, recipe, length, GPU, and load covers path efficient, so Poros kept the 1.0.0 placement: path sequential
+▛▜ poros v1.0.1
+
+● Checked s1024_a.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_a
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 04s
+  │ dense · 64 layers · 16 blocks
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 1/4  loss 1.1753  29.97 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 30s
+step 3/4  loss 1.2301  28.72 s/step  vram 11.2 GiB (peak 18.5)  eta 29s
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+  ╭─ Trained ─────────────────────────────────────────────────────── 4 steps · classic · 2m 07s ─╮
+  │                                                                 ▁▁▂  final loss              │
+  │                                                       ▁▁▂▃▄▅▅▆▇████  1.7940  ↑ 53%           │
+  │  1.5                                        ▁▂▂▃▄▅▆▆▇██████████████  from 1.1753             │
+  │                                     ▁▂▃▄▅▆▇████████████████████████                          │
+  │      ▄▄▄▄▃▃▃▂▂▂▂▁▁▁         ▁▂▃▄▅▆▇████████████████████████████████  vram 18.5 GiB peak      │
+  │  1.0 ██████████████████▇▇▇▇████████████████████████████████████████  ram  19.8 GiB peak      │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │  0.5 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                                        2                   4                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      281 tok/s
+  │
+  │ adapter    ~/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_a
+  │ receipt    ~/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_a/receipt.json
+
+Continue with: poros eval <home>/poros_rel/ink_101/sweep27_ab55109d3/rec/s1024_a.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_a","events":"<home>/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_a/events.jsonl","metrics":{"device":"cuda:0","total_steps":4,"final_loss":1.793994426727295,"loss_history":[1.1752886772155762,1.0533579587936401,1.4615451097488403,1.793994426727295],"grad_norm_history":[1.0345051288604736,0.22859419882297516,0.3369196057319641,0.9265098571777344],"eval_history":[],"total_time_s":116.4919118899852,"step_time_history":[29.97456656396389,28.85135426558554,28.724742433056235,28.941248627379537],"vram_alloc_history_mb":[12026.640896,12026.640896,12026.640896,12026.640896],"avg_vram_allocated_mb":12026.640896,"avg_step_time_ms":29122.9779724963,"steps_per_sec":0.03433714783372767,"tokens_processed":32768,"tokens_per_sec":281.28991505389706,"peak_vram_allocated_gb":19.826791936,"peak_vram_reserved_gb":22.4919552,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

@@ -56,7 +56,7 @@
   "eval_dataset": null,
   "eval_split": 0.05,
   "eval_rows": 0,
-  "output_dir": "<home>/runs/1124-0931-18e2",
+  "output_dir": "<home>/runs/1130-1926-35cd",
   "save_steps": 500,
   "eval_steps": 500,
   "eval_checkpoints": true,
@@ -79,7 +79,7 @@
     "moe_expert_compute": "fused",
     "fused_compute": true,
     "moe_expert_cache_gib": 10.5,
-    "moe_expert_cache_reason": "moe_expert_cache_gib caps it (22.97 GiB this process may hold - 7.78 GiB reserved peak - 4.59 GiB margin leaves more)",
+    "moe_expert_cache_reason": "moe_expert_cache_gib caps it (22.97 GiB this process may hold - 7.72 GiB reserved peak - 4.59 GiB margin leaves more)",
     "expert_optimizer": {
       "cuda:0": {
         "path": "kernel"

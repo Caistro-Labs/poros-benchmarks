@@ -1,0 +1,26 @@
+VAL_HOOK installed
+2026-11-27 14:58:51,996 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+[14:58:51] config <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+2026-11-27 14:58:51,997 INFO config <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+[14:58:52] gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition sm=12.0 vram=102038896640 one_layer=525783040
+2026-11-27 14:58:52,614 INFO gpu=NVIDIA RTX PRO 6000 Blackwell Server Edition sm=12.0 vram=102038896640 one_layer=525783040
+[14:58:52] loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ssd)
+2026-11-27 14:58:52,694 INFO loading <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ssd)
+2026-11-27 14:59:54,699 WARNING 422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+2026-11-27 15:01:19,653 INFO streamed MoE load: 3072 expert slabs quantized on cuda (store=ssd, <home>/poros_val_a/inkling_sss/home--ubuntu--poros_val_a--hf--hub--models--thinkingmachines--Inkling-2-Mini--snapshots--7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6.moe.sss)
+[15:01:19] loaded in 147.0s
+2026-11-27 15:01:19,654 INFO loaded in 147.0s
+[15:01:19] prepare_moe streamed streamed=True
+2026-11-27 15:01:19,654 INFO prepare_moe streamed streamed=True
+VAL_ARM 1 prepare_moe streamed=True expert_compute=reference POROS_INKLING_ATTENTION=None
+2026-11-27 15:01:20,865 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+2026-11-27 15:01:20,871 INFO Found 24 transformer layers
+2026-11-27 15:01:20,874 INFO Froze embeddings at 'model.embed_tokens'
+2026-11-27 15:01:20,874 INFO Froze LM head at 'lm_head'
+2026-11-27 15:01:20,874 INFO BlockManager initialized: 24 layers -> 24 blocks (block_size=1)
+2026-11-27 15:01:21,980 INFO Offloaded all 24 blocks to CPU storage
+2026-11-27 15:01:21,988 INFO prepare_moe complete: 3072 experts quantized, 24 blocks installed, guarantee=experimental_moe_streamed, dense_streamed=True
+[15:01:21] prepare_moe streamed done in 2.3s dense_streamed=True experts=3072 blocks=24
+2026-11-27 15:01:21,988 INFO prepare_moe streamed done in 2.3s dense_streamed=True experts=3072 blocks=24
+[15:01:21] train streamed steps=4 seq_len=256
+2026-11-27 15:01:21,988 INFO train streamed steps=4 seq_len=256

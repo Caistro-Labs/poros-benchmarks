@@ -1,0 +1,12 @@
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+▛▜ poros v1.0.1 · <home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0
+
+● Checked inkling2_loop_fast.yaml  config
+  │ nf4 · rank 16 · seq 512 · fast path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rc/out_c/b1/runs/inkling2_loop_fast
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+{"schema":"poros.error.v1","error":{"code":"E_CONFIG","exit_code":2,"message":"path: fast trains block-major, which cannot give the sequential loop's update with a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk. Set path: sequential, or leave path unset.","hint":"Set path: sequential, or leave path unset.","docs":"poros docs api"}}

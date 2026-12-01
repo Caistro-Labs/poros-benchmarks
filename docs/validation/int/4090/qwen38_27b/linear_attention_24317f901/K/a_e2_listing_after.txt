@@ -1,0 +1,61 @@
+-rw-rw-r-- 1218 2026-11-29 04:23:50.4782482080 ./adapter_config.json
+-rw------- 467047680 2026-11-29 04:23:50.4612478100 ./adapter_model.safetensors
+drwxrwxr-x 4096 2026-11-29 04:23:05.2631996960 ./checkpoint-1
+-rw-rw-r-- 1218 2026-11-29 04:23:01.8671216080 ./checkpoint-1/adapter_config.json
+-rw------- 467047680 2026-11-29 04:23:01.8401209870 ./checkpoint-1/adapter_model.safetensors
+-rw-rw-r-- 637977863 2026-11-29 04:23:03.0711492810 ./checkpoint-1/optimizer_state.pt
+-rw-rw-r-- 6965 2026-11-29 04:23:02.1181273760 ./checkpoint-1/rng_state.pt
+drwxrwxr-x 4096 2026-11-29 04:23:49.3592220650 ./checkpoint-2
+-rw-rw-r-- 1218 2026-11-29 04:23:46.1571473120 ./checkpoint-2/adapter_config.json
+-rw------- 467047680 2026-11-29 04:23:46.1391468920 ./checkpoint-2/adapter_model.safetensors
+-rw-rw-r-- 637977863 2026-11-29 04:23:47.1421702990 ./checkpoint-2/optimizer_state.pt
+-rw-rw-r-- 6965 2026-11-29 04:23:46.1581473350 ./checkpoint-2/rng_state.pt
+-rw-rw-r-- 2852 2026-11-29 04:23:44.9921201330 ./events.jsonl
+-rw-rw-r-- 637977863 2026-11-29 04:23:51.3632688900 ./optimizer_state.pt
+-rw-rw-r-- 6965 2026-11-29 04:23:50.4792482310 ./rng_state.pt
+-- sha256
+d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35  ./.poros_checkpoint_complete
+6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b  ./.poros_checkpoint_format
+c8dd924af8a14f02a44f0f83d07eff7b513788f1fa00d27ae5e4cefb52351502  ./.poros_run
+8248048d4954ff7c19e21ac8bcd483d5d424efb3fe60be1fb749a644ecd3c690  ./README.md
+7f7edb2d9e994fd896d1ddd6c3619d417197b46a309df43d01e57f342eb63cbe  ./adapter_config.json
+e46b221089d26c462a745b16fd44df06a8771752e2311a6bd4002602547f4bd2  ./adapter_model.safetensors
+af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375  ./chat_template.jinja
+6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b  ./checkpoint-1/.poros_checkpoint_complete
+6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b  ./checkpoint-1/.poros_checkpoint_format
+c8dd924af8a14f02a44f0f83d07eff7b513788f1fa00d27ae5e4cefb52351502  ./checkpoint-1/.poros_run
+cf125154ae6e87cc394c9ddeaa888ea883d076e8b1190ffc6e3c92bd68ebd50b  ./checkpoint-1/README.md
+7f7edb2d9e994fd896d1ddd6c3619d417197b46a309df43d01e57f342eb63cbe  ./checkpoint-1/adapter_config.json
+162f267bf5e568b56d9a139c0078b879868491f69fe49aab31d7a7d6e8adad40  ./checkpoint-1/adapter_model.safetensors
+af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375  ./checkpoint-1/chat_template.jinja
+55b260392968067e6790aa70603ad13ee7015859ab8abb263570bf9c5c963c93  ./checkpoint-1/inputs.json
+fc03194599088e494e86c78764c249291ae2e2e2a10144fa0862defbd70740f2  ./checkpoint-1/optimizer.json
+57d2890e4087f28907caea88bc16396b6910bf0d6e2c15c529879a8b3ea07179  ./checkpoint-1/optimizer_state.pt
+aa3e84253d86d7e39b549f2bf751fba102406ee47021f2ce18c6a28b818d4a1d  ./checkpoint-1/poros_config.json
+6a76deaa26ba47f6d535951ee8f525641c02d94d45a30ba6ac5c1b0f82689577  ./checkpoint-1/rng_state.pt
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  ./checkpoint-1/tokenizer.json
+27c9bb9dbc425fafea54d21a57aab11d0ad3cd1a206757147d73852ab3f99734  ./checkpoint-1/tokenizer_config.json
+d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35  ./checkpoint-2/.poros_checkpoint_complete
+6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b  ./checkpoint-2/.poros_checkpoint_format
+c8dd924af8a14f02a44f0f83d07eff7b513788f1fa00d27ae5e4cefb52351502  ./checkpoint-2/.poros_run
+cf125154ae6e87cc394c9ddeaa888ea883d076e8b1190ffc6e3c92bd68ebd50b  ./checkpoint-2/README.md
+7f7edb2d9e994fd896d1ddd6c3619d417197b46a309df43d01e57f342eb63cbe  ./checkpoint-2/adapter_config.json
+e46b221089d26c462a745b16fd44df06a8771752e2311a6bd4002602547f4bd2  ./checkpoint-2/adapter_model.safetensors
+af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375  ./checkpoint-2/chat_template.jinja
+55b260392968067e6790aa70603ad13ee7015859ab8abb263570bf9c5c963c93  ./checkpoint-2/inputs.json
+fc03194599088e494e86c78764c249291ae2e2e2a10144fa0862defbd70740f2  ./checkpoint-2/optimizer.json
+13fd7f723129d936186c6cb8f5f7e623fb16870b52486157f02a431ffeb27c87  ./checkpoint-2/optimizer_state.pt
+aa3e84253d86d7e39b549f2bf751fba102406ee47021f2ce18c6a28b818d4a1d  ./checkpoint-2/poros_config.json
+3c08ac3fdc6151a64d12dce763df36e33727f9e811cdf3191c1568117993c852  ./checkpoint-2/rng_state.pt
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  ./checkpoint-2/tokenizer.json
+27c9bb9dbc425fafea54d21a57aab11d0ad3cd1a206757147d73852ab3f99734  ./checkpoint-2/tokenizer_config.json
+06e77a6978c881994b369cef4c19f9f9f4751d607cc0c448eb998d127b6e4c7c  ./config.resolved.json
+ceafaa7b40529155163876a7599e81e94ee56441609d3050815a9ff08329f929  ./events.jsonl
+55b260392968067e6790aa70603ad13ee7015859ab8abb263570bf9c5c963c93  ./inputs.json
+fc03194599088e494e86c78764c249291ae2e2e2a10144fa0862defbd70740f2  ./optimizer.json
+13fd7f723129d936186c6cb8f5f7e623fb16870b52486157f02a431ffeb27c87  ./optimizer_state.pt
+aa3e84253d86d7e39b549f2bf751fba102406ee47021f2ce18c6a28b818d4a1d  ./poros_config.json
+762b1726030c2d469f043efb7c7beb4ec901144ca908681ea27e8c79dc4525a0  ./receipt.json
+3c08ac3fdc6151a64d12dce763df36e33727f9e811cdf3191c1568117993c852  ./rng_state.pt
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  ./tokenizer.json
+27c9bb9dbc425fafea54d21a57aab11d0ad3cd1a206757147d73852ab3f99734  ./tokenizer_config.json

@@ -1,0 +1,1 @@
+POROS_LINEAR_ATTENTION=kernel poros train <home>/poros_rel/partD_24317f901/d6/rec/a.yaml --output-dir <home>/poros_rel/partD_24317f901/d6/runs/d6a --resume-from <home>/poros_rel/partD_24317f901/d6/runs/d6a/checkpoint-2 --yes --json

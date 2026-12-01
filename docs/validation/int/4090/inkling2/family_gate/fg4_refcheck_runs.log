@@ -1,0 +1,7 @@
+2026-11-26T18:22:10Z run inkling2_loop_rc_ref1 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null moe_expert_compute=reference 
+2026-11-26T19:02:21Z end inkling2_loop_rc_ref1 rc=0 2411s
+2026-11-26T19:02:22Z run inkling2_loop_rc_fused1 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null 
+2026-11-26T19:24:21Z end inkling2_loop_rc_fused1 rc=0 1319s
+2026-11-26T19:24:23Z run inkling2_loop_rc_ref2 lora_dropout=0.05 learning_rate=1e-4 max_steps=100 eval_split=0.0 seed=42 lora_target_modules=null moe_expert_compute=reference per_device_batch_size=2 gradient_accumulation_steps=4 
+2026-11-26T19:45:55Z run inkling2_loop_rc_ref2 (val_rc2.sh, the gate's own config)
+2026-11-26T20:09:44Z end inkling2_loop_rc_ref2 rc=0 1429s

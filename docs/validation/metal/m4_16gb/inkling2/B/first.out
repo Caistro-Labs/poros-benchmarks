@@ -1,0 +1,1 @@
+{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <path> holds the run so far","hint":"poros runs continue 1128-0910-d714","docs":"poros docs training checkpoints and resume"}}

@@ -54,7 +54,7 @@
   "eval_dataset": null,
   "eval_split": 0.05,
   "eval_rows": 0,
-  "output_dir": "<home>/runs/1124-0913-52a6",
+  "output_dir": "<home>/runs/1130-1907-3172",
   "save_steps": 500,
   "eval_steps": 500,
   "eval_checkpoints": true,

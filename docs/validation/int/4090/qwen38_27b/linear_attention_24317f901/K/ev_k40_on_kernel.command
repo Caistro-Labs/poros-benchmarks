@@ -1,0 +1,1 @@
+POROS_LINEAR_ATTENTION=kernel poros eval <home>/poros_rel/diskq_24317f901/rec/eval_1024.yaml --adapter <home>/poros_rel/diskq_24317f901/runs/k40 --json [tree <home>/poros_rel/cert101/r24317f901/cert-24317f901, recorder 0]

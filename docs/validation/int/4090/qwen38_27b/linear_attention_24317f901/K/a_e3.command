@@ -1,0 +1,1 @@
+POROS_LINEAR_ATTENTION=kernel poros train <home>/poros_rel/diskq_24317f901/rec/a_e3_sequential.yaml --output-dir <home>/poros_rel/diskq_24317f901/runs/a_e --resume-from <home>/poros_rel/diskq_24317f901/runs/a_e/checkpoint-1 --yes --json [tree <home>/poros_rel/cert101/r24317f901/tree-kres-367cfde22b8a39a0, recorder 0]

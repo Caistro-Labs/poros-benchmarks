@@ -1,0 +1,1 @@
+{"target_free_mib": 13312, "card_total_mib": 24564, "used_mib": 11252, "free_mib": 13312, "ballast_tensors_mib": 10792, "mem_get_info_free_mib": 12829, "how": "another process holds the rest of the card's memory (kit/vram_ballast.py)"}

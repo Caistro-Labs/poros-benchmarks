@@ -1,0 +1,2 @@
+memory.used [MiB], memory.free [MiB], memory.total [MiB]
+12276 MiB, 11806 MiB, 24564 MiB

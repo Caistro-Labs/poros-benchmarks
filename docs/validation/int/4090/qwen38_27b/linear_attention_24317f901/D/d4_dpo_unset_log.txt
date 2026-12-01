@@ -1,0 +1,43 @@
+○ path: sequential
+  │ no measured run for this model, recipe, length, GPU, and load covers path efficient, so Poros kept the 1.0.0 placement: path sequential
+○ tables: host RAM
+  │ to leave GPU memory for training
+▛▜ poros v1.0.1
+
+● Checked d4_dpo_unset.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024
+  │ DPO · beta 0.1 · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/runs/d4_dpo_unset
+
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  59s
+  │ dense · 64 layers · 16 blocks
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 1/2  loss 0.6931  55.68 s/step  vram 1.7 GiB (peak 12.2)  eta 56s
+step 2/2  loss 0.6555  55.62 s/step  vram 1.7 GiB (peak 13.1)
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+  ╭─ Trained ─────────────────────────────────────────────────────────── 2 steps · DPO · 3m 01s ─╮
+  │       ▅▄▃▂▁                                                          final loss              │
+  │       █████▇▆▅▄▃▁                                                    0.6178  ↓ 11%           │
+  │ 0.675 ████████████▇▆▅▃▂▁                                             from 0.6931             │
+  │       ███████████████████▇▅▄▃▂                                                               │
+  │       █████████████████████████▇▆▅▄▂▁                                vram 13.1 GiB peak      │
+  │ 0.650 ████████████████████████████████▇▆▄▃▂▁                         ram  19.9 GiB peak      │
+  │       ███████████████████████████████████████▆▅▄▃▂                                           │
+  │       █████████████████████████████████████████████▇▆▅▄▂▁                                    │
+  │ 0.625 ████████████████████████████████████████████████████▇▅▄▃▂▁                             │
+  │       ██████████████████████████████████████████████████████████▇▆▅                          │
+  │       1                                                           2                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ acc        ━━━━━━━━────────  50%  chosen ranked first over its last 2 steps
+  │ margin     1.389  chosen +2.47 · rejected +1.08
+  │ speed      242 tok/s
+  │
+  │ adapter    ~/poros_rel/partD_24317f901/runs/d4_dpo_unset
+  │ receipt    ~/poros_rel/partD_24317f901/runs/d4_dpo_unset/receipt.json
+
+Continue with: poros eval <home>/poros_rel/partD_24317f901/rec/d4_dpo_unset.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/partD_24317f901/runs/d4_dpo_unset","events":"<home>/poros_rel/partD_24317f901/runs/d4_dpo_unset/events.jsonl","metrics":{"device":"cuda:0","total_steps":2,"final_loss":0.6177634879713878,"loss_history":[0.6931471824645996,0.6177634879713878],"grad_norm_history":[55.24424362182617,16.89085578918457],"eval_history":[],"total_time_s":111.29281852953136,"step_time_history":[55.676807848736644,55.616010680794716],"vram_alloc_history_mb":[1855.428608,1855.428608],"avg_vram_allocated_mb":1855.428608,"avg_step_time_ms":55646.40926476568,"steps_per_sec":0.017970611459258743,"tokens_processed":26897,"tokens_per_sec":241.6777682098412,"peak_vram_allocated_gb":13.968805888,"peak_vram_reserved_gb":19.664994304,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

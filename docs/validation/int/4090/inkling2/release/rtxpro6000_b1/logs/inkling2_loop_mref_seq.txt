@@ -1,0 +1,41 @@
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+○ path: sequential
+  │ a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk
+▛▜ poros v1.0.1 · <home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0
+
+● Checked inkling2_loop_mref_seq.yaml  config
+  │ nf4 · rank 16 · seq 512
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rc/out_c/b1/runs/inkling2_loop_mref_seq
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+● Loaded thinkingmachines_Inkling-2-Mini__snapshot0  17s
+  │ MoE · 24 layers · 128 experts
+step 1/8  loss 0.9610  26.34 s/step  vram 5.8 GiB (peak 7.7)  eta 3m 04s
+MoE expert cache 14.59 GiB, sized on update 2 (every expert (14.59 GiB) is cached: 94.02 GiB this process may hold - 10.96 GiB reserved peak - 2.13 GiB for longer updates - 18.80 GiB margin)
+step 5/8  loss 1.1322  6.35 s/step  vram 20.7 GiB (peak 25.1)  eta 35s
+
+  ╭─ Trained ─────────────────────────────────────────────────────── 8 steps · classic · 1m 45s ─╮
+  │                                                                      final loss              │
+  │                                                                      1.5820  ↑ 65%           │
+  │  1.5                                                            ▂▅█  from 0.9610             │
+  │             ▂▅▆▆▆▆▅▅▅▅▅▄▂▁                                   ▁▄▇███                          │
+  │         ▁▃▆████████████████▆▅▄▃▁                           ▃▆██████  vram 25.2 GiB peak      │
+  │  1.0 ▂▄▇█████████████████████████▇▅▄▃▁      ▁▂▃▄▅▅▅▅▆▆▆▆▆▆█████████  ram  39.1 GiB peak      │
+  │      ██████████████████████████████████▇▆▇█████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │  0.5 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                                  4                         8                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      324 tok/s
+  │
+  │ adapter    ~/poros_rc/out_c/b1/runs/inkling2_loop_mref_seq
+  │ receipt    ~/poros_rc/out_c/b1/runs/inkling2_loop_mref_seq/receipt.json
+
+Continue with: poros eval <home>/poros_rc/out_c/b1/cfg/inkling2_loop_mref_seq.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rc/out_c/b1/runs/inkling2_loop_mref_seq","events":"<home>/poros_rc/out_c/b1/runs/inkling2_loop_mref_seq/events.jsonl","metrics":{"device":"cuda:0","total_steps":8,"final_loss":1.5819565057754517,"loss_history":[0.9610252380371094,1.379643201828003,1.3448796272277832,1.104135274887085,0.8713116645812988,1.0252593755722046,1.0430303812026978,1.5819565057754517],"grad_norm_history":[0.15690350532531738,0.1774933785200119,0.17425207793712616,0.1620694249868393,0.2814987003803253,0.17377765476703644,0.19962938129901886,0.15996961295604706],"eval_history":[],"total_time_s":76.94132785,"step_time_history":[26.337336434000008,11.774205923999943,6.84112570700006,6.344876545000034,6.348284248000027,6.389636437000036,6.39992219699991,6.505940357999975],"vram_alloc_history_mb":[6259.116032,6317.343744,22238.771712,22246.980096,22246.980096,22246.975488,22246.981632,22246.983168],"avg_vram_allocated_mb":18256.266496,"avg_step_time_ms":9617.665981249998,"steps_per_sec":0.10397533059991244,"tokens_processed":24918,"tokens_per_sec":323.8571609860773,"peak_vram_allocated_gb":27.018881024,"peak_vram_reserved_gb":27.296530432,"torch_num_threads":4,"quantization":"nf4","block_size":null,"adapter_backend":"native","adapter_summary":null},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

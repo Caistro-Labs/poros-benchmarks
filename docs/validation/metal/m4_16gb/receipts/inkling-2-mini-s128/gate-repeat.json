@@ -1,0 +1,150 @@
+{
+ "schema": "poros.metal.receipt.v1",
+ "gate": "repeat",
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "seq": 128,
+ "g": 1,
+ "steps": 20,
+ "first_microstep": 0,
+ "expected_records": 20,
+ "lora_dropout": 0.05,
+ "pin": {
+  "chip": "apple-m4",
+  "gpu_cores": "10",
+  "macos_build": "26B131",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "torch_hash": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+  "transformers": "5.20.2",
+  "peft": "0.20.0",
+  "shader_sha256": "e4583316b09a4112c2e9dcbad22d3604e421f0f076fb52eb0f1203429639b24a",
+  "route": "linear",
+  "ssd_sha256": "f2172e00f30ad0cfc232e84c2e6a906e6e7d253daa7d544a2b5d2d6c3776bb10",
+  "poros_commit": "ff4004913",
+  "engine_tree_hash": "1c8f533a3b2eb79247daa8c8d6ecb5af614e6f035005d23480e7f6524c7c3a2b",
+  "wheel_hash": "none"
+ },
+ "arms": [
+  {
+   "name": "ssd",
+   "records": 20,
+   "microsteps": 20,
+   "nonfinite": 0,
+   "nonzero_grad_fraction": 0.3585971391879446,
+   "transcript_b2": "112d49eaaafa863f1029cf96fccebba9bbe6ad0b69b675e7882d6a52138fdba0",
+   "pin": {
+    "chip": "apple-m4",
+    "gpu_cores": "10",
+    "macos_build": "26B131",
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "torch_hash": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "transformers": "5.20.2",
+    "peft": "0.20.0",
+    "shader_sha256": "e4583316b09a4112c2e9dcbad22d3604e421f0f076fb52eb0f1203429639b24a",
+    "route": "linear",
+    "ssd_sha256": "f2172e00f30ad0cfc232e84c2e6a906e6e7d253daa7d544a2b5d2d6c3776bb10",
+    "poros_commit": "ff4004913",
+    "engine_tree_hash": "1c8f533a3b2eb79247daa8c8d6ecb5af614e6f035005d23480e7f6524c7c3a2b",
+    "wheel_hash": "none"
+   },
+   "digests": {
+    "losses": "9564536dbcde149732f322b3cfe2e13c36b5611ae13c467d6113ce306714ac08",
+    "logits": "82610dfc275cc08dc045722448d35b81ec465502ae3acda0a5820e900b48225e",
+    "grads": "93ee5341afe7386ee9a84667bd679d55642efb140a0f71a947dea621cefa9b68",
+    "adapter": "73f2b7e42c52ca3d3111b4a8e862cd19c6bc09c4e44fdf5dd1d6df2c95b0d871",
+    "adam": "612f84fc23a1f00fcddceda29d49ab0562a4d1771aa943c3a08149d89346ab25",
+    "scheduler": "89a2bd5ea75509169f296f4a119b41e3820abad5457eee08a740c78c9bb51299"
+   },
+   "disk": {
+    "preflight_resident_fraction": 0.0,
+    "predicted_read_bytes": 557576330880,
+    "read_bytes": 1118737182720
+   }
+  },
+  {
+   "name": "ssd-sync",
+   "records": 20,
+   "microsteps": 20,
+   "nonfinite": 0,
+   "nonzero_grad_fraction": 0.3585971391879446,
+   "transcript_b2": "4fa52651d89a6610608c85653013758773d4ec20a1b94483480ab49cb96bab70",
+   "pin": {
+    "chip": "apple-m4",
+    "gpu_cores": "10",
+    "macos_build": "26B131",
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "torch_hash": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "transformers": "5.20.2",
+    "peft": "0.20.0",
+    "shader_sha256": "e4583316b09a4112c2e9dcbad22d3604e421f0f076fb52eb0f1203429639b24a",
+    "route": "linear",
+    "ssd_sha256": "f2172e00f30ad0cfc232e84c2e6a906e6e7d253daa7d544a2b5d2d6c3776bb10",
+    "poros_commit": "ff4004913",
+    "engine_tree_hash": "1c8f533a3b2eb79247daa8c8d6ecb5af614e6f035005d23480e7f6524c7c3a2b",
+    "wheel_hash": "none"
+   },
+   "digests": {
+    "losses": "9564536dbcde149732f322b3cfe2e13c36b5611ae13c467d6113ce306714ac08",
+    "logits": "82610dfc275cc08dc045722448d35b81ec465502ae3acda0a5820e900b48225e",
+    "grads": "93ee5341afe7386ee9a84667bd679d55642efb140a0f71a947dea621cefa9b68",
+    "adapter": "73f2b7e42c52ca3d3111b4a8e862cd19c6bc09c4e44fdf5dd1d6df2c95b0d871",
+    "adam": "612f84fc23a1f00fcddceda29d49ab0562a4d1771aa943c3a08149d89346ab25",
+    "scheduler": "89a2bd5ea75509169f296f4a119b41e3820abad5457eee08a740c78c9bb51299"
+   },
+   "disk": {
+    "preflight_resident_fraction": 0.0,
+    "predicted_read_bytes": 557576330880,
+    "read_bytes": 1118173954048
+   }
+  },
+  {
+   "name": "ssd.2",
+   "records": 20,
+   "microsteps": 20,
+   "nonfinite": 0,
+   "nonzero_grad_fraction": 0.3585971391879446,
+   "transcript_b2": "0436a26104cbe07aeb150f9c97562ee8e979884734740cf0181f54ab5dde67ce",
+   "pin": {
+    "chip": "apple-m4",
+    "gpu_cores": "10",
+    "macos_build": "26B131",
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "torch_hash": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "transformers": "5.20.2",
+    "peft": "0.20.0",
+    "shader_sha256": "e4583316b09a4112c2e9dcbad22d3604e421f0f076fb52eb0f1203429639b24a",
+    "route": "linear",
+    "ssd_sha256": "f2172e00f30ad0cfc232e84c2e6a906e6e7d253daa7d544a2b5d2d6c3776bb10",
+    "poros_commit": "ff4004913",
+    "engine_tree_hash": "1c8f533a3b2eb79247daa8c8d6ecb5af614e6f035005d23480e7f6524c7c3a2b",
+    "wheel_hash": "none"
+   },
+   "digests": {
+    "losses": "9564536dbcde149732f322b3cfe2e13c36b5611ae13c467d6113ce306714ac08",
+    "logits": "82610dfc275cc08dc045722448d35b81ec465502ae3acda0a5820e900b48225e",
+    "grads": "93ee5341afe7386ee9a84667bd679d55642efb140a0f71a947dea621cefa9b68",
+    "adapter": "73f2b7e42c52ca3d3111b4a8e862cd19c6bc09c4e44fdf5dd1d6df2c95b0d871",
+    "adam": "612f84fc23a1f00fcddceda29d49ab0562a4d1771aa943c3a08149d89346ab25",
+    "scheduler": "89a2bd5ea75509169f296f4a119b41e3820abad5457eee08a740c78c9bb51299"
+   },
+   "disk": {
+    "preflight_resident_fraction": 0.0,
+    "predicted_read_bytes": 557576330880,
+    "read_bytes": 1118761721856
+   }
+  }
+ ],
+ "witness": {
+  "checked": 2880,
+  "expected": 2880,
+  "mismatches": 0
+ },
+ "swap_delta_gb": 0.0,
+ "pass": true,
+ "probe": null,
+ "failures": [],
+ "sealed_b2": "35a7882220d11db81caf56f02984a5ed964d099d250b3803e06f1695e55b076d"
+}

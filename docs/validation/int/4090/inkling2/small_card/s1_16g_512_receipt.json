@@ -1,0 +1,43 @@
+{
+  "arch": "MoE \u00b7 24 layers \u00b7 128 experts",
+  "config": {
+    "block_size": null,
+    "dataset": "<home>/poros_rel/ink_101/smallcard2_d0686f94a/data/chats_train.jsonl",
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_seq_length": 512,
+    "max_steps": 8,
+    "per_device_batch_size": 1,
+    "quantization": "nf4"
+  },
+  "final_loss": 0.9594223946332932,
+  "finished_at": "2026-11-28T15:23:29+00:00",
+  "gpu": {
+    "name": "RTX 4090",
+    "total_gb": 25.25
+  },
+  "host_staging": {
+    "budget_basis": "no ceiling found",
+    "granted_bytes": 17448304640,
+    "mode": "pinned",
+    "pinned_budget_bytes": null,
+    "refusals": 0
+  },
+  "kind": "poros.train.receipt",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "output_dir": "<home>/poros_rel/ink_101/smallcard2_d0686f94a/home_s1_16g_512/runs/1128-1518-9740",
+  "peak_host_ram_gb": 41.485,
+  "peak_vram_allocated_gb": 10.048,
+  "peak_vram_reserved_gb": 12.782,
+  "poros": "1.0.1",
+  "recipe": "SFT",
+  "run": "cca8a72c",
+  "s_per_step": 27.4649,
+  "simulated": false,
+  "steps": 8,
+  "tokens_per_sec": 81.87,
+  "version": 1,
+  "wall_s": 229.31
+}

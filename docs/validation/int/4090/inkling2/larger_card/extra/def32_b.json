@@ -1,0 +1,152 @@
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 41079508992,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 32,
+  "seq_len": 256,
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "total_memory_bytes": 102038896640,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887 MiB, 5, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 1051066368,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 3.1061143362499877,
+    "resident_sec_per_step": 1.9767378792187458,
+    "streamed_over_resident": 1.5713334422860348,
+    "streamed_peak_vram_bytes": 7700296192,
+    "resident_peak_vram_bytes": 24392028160
+  },
+  "quality": {
+    "eval_ce_streamed": 21.963062286376953,
+    "eval_ce_resident": 21.963062286376953,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "streamed": {
+    "report": {
+      "guarantee": "experimental_moe_streamed",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": [
+        "This run is outside the validated poros.moe configuration (a validated MoE architecture loaded in bf16, the built-in NF4 store and residency, streamed, dense layers streamed on CUDA), so no validated_bitwise guarantee applies. Its parity claim is streamed-vs-resident bitwise equality (0.00e+00) as proven by poros.moe.gates on this run's configuration."
+      ]
+    },
+    "losses": [
+      21.748207092285156,
+      21.74945068359375,
+      21.74812889099121,
+      21.7524356842041,
+      21.752830505371094,
+      21.739883422851562,
+      21.73964500427246,
+      21.731307983398438,
+      21.730865478515625,
+      21.727210998535156,
+      21.716983795166016,
+      21.710220336914062,
+      21.705242156982422,
+      21.697834014892578,
+      21.686906814575195,
+      21.669326782226562,
+      21.666074752807617,
+      21.65977668762207,
+      21.644027709960938,
+      21.633222579956055,
+      21.625205993652344,
+      21.613916397094727,
+      21.6016845703125,
+      21.585905075073242,
+      21.569631576538086,
+      21.556982040405273,
+      21.546188354492188,
+      21.537372589111328,
+      21.51529884338379,
+      21.505809783935547,
+      21.495677947998047,
+      21.47867202758789
+    ],
+    "eval_loss": 21.963062286376953,
+    "sec_per_step": 3.1061143362499877,
+    "peak_vram_bytes": 7700296192,
+    "capacity_bytes": 1051066368
+  },
+  "resident": {
+    "report": {
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      21.748207092285156,
+      21.74945068359375,
+      21.74812889099121,
+      21.7524356842041,
+      21.752830505371094,
+      21.739883422851562,
+      21.73964500427246,
+      21.731307983398438,
+      21.730865478515625,
+      21.727210998535156,
+      21.716983795166016,
+      21.710220336914062,
+      21.705242156982422,
+      21.697834014892578,
+      21.686906814575195,
+      21.669326782226562,
+      21.666074752807617,
+      21.65977668762207,
+      21.644027709960938,
+      21.633222579956055,
+      21.625205993652344,
+      21.613916397094727,
+      21.6016845703125,
+      21.585905075073242,
+      21.569631576538086,
+      21.556982040405273,
+      21.546188354492188,
+      21.537372589111328,
+      21.51529884338379,
+      21.505809783935547,
+      21.495677947998047,
+      21.47867202758789
+    ],
+    "eval_loss": 21.963062286376953,
+    "sec_per_step": 1.9767378792187458,
+    "peak_vram_bytes": 24392028160,
+    "capacity_bytes": 0
+  },
+  "passed": true
+}

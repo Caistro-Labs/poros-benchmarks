@@ -1,0 +1,200 @@
+{
+  "what": "Allocated GPU peaks the plan's long-row estimates are calibrated on (poros.plan.estimate.token_estimate, looped_estimate)",
+  "gpu": "RTX 4090 (24 GB), Linux",
+  "tree": "97ecd703d",
+  "settings": "NF4, rank 16, alpha 32, dropout 0, 1 x 8, rows that reach max_seq_length, deterministic",
+  "unit": "GiB (torch max_memory_allocated during training)",
+  "qwen3.8-27b": [
+    {
+      "path": "efficient",
+      "block_size": 4,
+      "tables": "gpu",
+      "tokens": 512,
+      "allocated": 18.29,
+      "reserved": 20.14,
+      "s_per_update": 14.7,
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 4,
+      "tables": "gpu",
+      "tokens": 1024,
+      "allocated": 18.46,
+      "reserved": 20.93,
+      "s_per_update": 27.8,
+      "attention": "math"
+    },
+    {
+      "path": "efficient",
+      "block_size": 4,
+      "tables": "gpu",
+      "tokens": 2048,
+      "allocated": 21.97,
+      "reserved": 22.95,
+      "s_per_update": 53.9,
+      "attention": "math"
+    },
+    {
+      "path": "efficient",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 4096,
+      "out_of_memory": "21.62 held, 1.50 asked",
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 4096,
+      "allocated": 11.96,
+      "reserved": 14.44,
+      "s_per_update": 162.2,
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 4096,
+      "free_gib": 12.0,
+      "allocated": 9.57,
+      "reserved": 10.97,
+      "s_per_update": 204.7,
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 4096,
+      "free_gib": 8.0,
+      "out_of_memory": "6.05 held, 0.95 asked (the head's logit chunk)",
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 8192,
+      "out_of_memory": "21.32 held, 6.00 asked (math attention)",
+      "attention": "math"
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 8192,
+      "deterministic": false,
+      "allocated": 12.0,
+      "reserved": 13.14,
+      "s_per_update": 509.8
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 8192,
+      "attention": "efficient",
+      "allocated": 12.04,
+      "reserved": 13.2,
+      "s_per_update": 565.0,
+      "tree": "0a2c21833 + the memory-efficient kernel",
+      "note": "twice, identical losses"
+    },
+    {
+      "path": "sequential",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 4096,
+      "attention": "efficient",
+      "allocated": 10.04,
+      "s_per_update": 171.0,
+      "note": "memory_efficient_attention set by hand"
+    },
+    {
+      "path": "efficient",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 2048,
+      "attention": "math",
+      "allocated": 12.49,
+      "reserved": 16.61,
+      "s_per_update": 56.5,
+      "note": "every setting unset, the check's own choice, tree 7ca8df446 (box ink_101/lcv2)"
+    },
+    {
+      "path": "sequential",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 4096,
+      "attention": "math",
+      "allocated": 11.96,
+      "reserved": 14.44,
+      "s_per_update": 163.2,
+      "note": "every setting unset, the check's own choice, tree 7ca8df446 (box ink_101/lcv2)"
+    },
+    {
+      "path": "sequential",
+      "block_size": 4,
+      "tables": "host",
+      "tokens": 8192,
+      "attention": "efficient",
+      "allocated": 15.77,
+      "reserved": 17.4,
+      "s_per_update": 486.9,
+      "note": "every setting unset, the check's own choice, tree 7ca8df446 (box ink_101/lcv2)"
+    },
+    {
+      "path": "sequential",
+      "block_size": 1,
+      "tables": "host",
+      "saved_inputs": "host",
+      "tokens": 4096,
+      "free_gib": 12.0,
+      "attention": "math",
+      "allocated": 9.65,
+      "reserved": 11.0,
+      "s_per_update": 171.8,
+      "note": "every setting unset, the check's own choice, tree 7ca8df446 (box ink_101/lcv2); block_size lowered from 4 to 1 by the check"
+    }
+  ],
+  "inkling-2-mini": [
+    {
+      "path": "sequential",
+      "tokens": 512,
+      "update_0_allocated": 6.89,
+      "allocated_cache_grown": 19.35
+    },
+    {
+      "path": "sequential",
+      "tokens": 1024,
+      "update_0_allocated": 7.92,
+      "allocated_cache_grown": 18.39
+    },
+    {
+      "path": "sequential",
+      "tokens": 2048,
+      "update_0_allocated": 11.16,
+      "allocated_cache_grown": 16.38
+    },
+    {
+      "path": "sequential",
+      "tokens": 4096,
+      "out_of_memory": "19.18 held, 6.07 asked in a visit's backward"
+    },
+    {
+      "path": "sequential",
+      "tokens": 8192,
+      "out_of_memory": "16.48 held, 6.00 asked in the forward softmax"
+    }
+  ],
+  "records": "inkling-101 rec_long27/ and rec_flag/h*, and the box's ink_101/longctx/rec/ (run logs, events, receipts)",
+  "note": "attention: math is SDPA's math backend (deterministic, before the memory-efficient kernel); efficient is poros.core.compute.attention_choice's memory-efficient kernel"
+}

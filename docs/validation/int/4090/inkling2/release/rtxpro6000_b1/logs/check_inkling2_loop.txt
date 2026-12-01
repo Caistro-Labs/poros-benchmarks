@@ -1,0 +1,1 @@
+{"schema":"poros.check.v1","model":"<home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0","model_type":"inkling2_loop","status":"validated","entry":"moe","reason":"","next":[]}

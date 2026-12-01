@@ -1,0 +1,11 @@
+2026-11-27T14:45:38Z DRIVE START; NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 620.70.06; Mem:              62           1          51           0          10          60
+2026-11-27T14:45:38Z swap: /swapfile file  32G   0B   -1
+2026-11-27T14:48:51Z setup A rc=0: torch 2.14.1+cu130 cuda 13.0 transformers 5.22.2 peft 0.20.0 bitsandbytes 0.50.2 triton 3.8.0|gpu NVIDIA RTX PRO 6000 Blackwell Server Edition 95.03 GiB|MINI <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6|setup done: tree dad408efe33d54d196595abb6287ce1fd236939b, venv <home>/poros_val_a/venv, HF_HOME <home>/poros_val_a/hf|
+2026-11-27T14:48:51Z hook installed in <home>/poros_val_a/venv/lib/python3.12/site-packages
+2026-11-27T14:49:53Z setup B rc=0: torch 2.14.1+cu130 cuda 13.0 transformers 5.22.2 peft 0.20.0 bitsandbytes 0.50.2 triton 3.8.0|gpu NVIDIA RTX PRO 6000 Blackwell Server Edition 95.03 GiB|MINI <home>/poros_val_a/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6|setup done: tree dad408efe+attn tree 5cfc6094, venv <home>/poros_val_b/venv, HF_HOME <home>/poros_val_b/hf|
+2026-11-27T14:49:53Z hook installed in <home>/poros_val_b/venv/lib/python3.12/site-packages
+2026-11-27T14:49:53Z PASS A steps start
+2026-11-27T15:20:49Z PASS A steps rc=143: VERDICT PASS
+2026-11-27T15:20:49Z PASS B steps start
+2026-11-27T15:20:49Z PASS B steps rc=0: FAILS=0
+2026-11-27T15:20:49Z DRIVE_DONE

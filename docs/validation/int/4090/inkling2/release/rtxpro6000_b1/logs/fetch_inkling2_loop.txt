@@ -1,0 +1,2 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 4710.50it/s]
+FETCH snapshot <home>/poros_rc/fg_models/thinkingmachines_Inkling-2-Mini__snapshot0 -> <home>/poros_rc/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6

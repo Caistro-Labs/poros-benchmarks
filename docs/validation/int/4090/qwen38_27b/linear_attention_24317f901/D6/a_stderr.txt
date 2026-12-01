@@ -1,0 +1,42 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked a.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/d6/runs/d6a
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 12s
+  │ dense · 64 layers · 16 blocks
+step 1/4  loss 1.1760  29.13 s/step  vram 11.2 GiB (peak 18.5)  eta 1m 27s
+step 3/4  loss 1.2303  25.20 s/step  vram 11.2 GiB (peak 18.5)  eta 26s
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Saved checkpoint-2 (3 steps)  ~/poros_rel/partD_24317f901/d6/runs/d6a/checkpoint-2
+step 4/4  loss 1.3711  25.08 s/step  vram 11.2 GiB (peak 18.5)
+
+  ╭─ Trained ─────────────────────────────────────────────────────── 4 steps · classic · 2m 00s ─╮
+  │                                                                 ▁▁▂  final loss              │
+  │                                                       ▁▁▂▃▄▅▅▆▇████  1.7935  ↑ 53%           │
+  │  1.5                                        ▁▂▂▃▄▅▆▆▇██████████████  from 1.1760             │
+  │                                     ▁▂▃▄▅▆▇████████████████████████                          │
+  │      ▄▄▄▄▃▃▃▂▂▂▂▁▁▁         ▁▂▃▄▅▆▇████████████████████████████████  vram 18.5 GiB peak      │
+  │  1.0 ██████████████████▇▇▇▇████████████████████████████████████████  ram  19.5 GiB peak      │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │  0.5 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                                        2                   4                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      315 tok/s
+  │
+  │ adapter    ~/poros_rel/partD_24317f901/d6/runs/d6a
+  │ receipt    ~/poros_rel/partD_24317f901/d6/runs/d6a/receipt.json
+
+Continue with: poros eval <home>/poros_rel/partD_24317f901/d6/rec/a.yaml

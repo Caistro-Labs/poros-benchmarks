@@ -54,7 +54,7 @@
   "eval_dataset": null,
   "eval_split": 0.05,
   "eval_rows": 0,
-  "output_dir": "<home>/runs/1124-0833-f4e4",
+  "output_dir": "<home>/runs/1130-1826-5df8",
   "save_steps": 500,
   "eval_steps": 500,
   "eval_checkpoints": true,
@@ -75,6 +75,10 @@
   "fused_compute": null,
   "ran_compute": {
     "fused_compute": true,
+    "attention": "math",
+    "attention_reason": "the fp32 score matrix for 1 x 256 tokens takes 0.00 GiB, within 20% of the GPU's 23.52 GiB memory",
+    "run_head": "full",
+    "run_head_reason": "full fp32 logits (1 x 256 tokens, vocab 151936) take 0.14 GiB, within 12.5% of the GPU's 23.52 GiB memory",
     "nf4_dequant_cache_mb": 0
   },
   "compute_reason": null,

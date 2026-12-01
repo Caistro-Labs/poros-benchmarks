@@ -1,0 +1,67 @@
+step3 rc=0 95s smi_peak_mib=24887 MAXRSS_CHILDREN_KB 42623568
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   losses finite: [21.753997802734375, 21.751646041870117, 21.757843017578125, 21.750703811645508]
+ok   losses falling (last below first): 21.753997802734375 -> 21.750703811645508
+note losses falling step by step: False (reported, not counted)
+record peak_vram streamed 7.23 GiB, resident 22.77 GiB; sec_per_step streamed 8.034, resident 2.040; load host RSS 38.3 GiB
+VERDICT PASS
+step4a rc=0 103s smi_peak_mib=29163 MAXRSS_CHILDREN_KB 42564336
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   losses finite: [23.379480361938477, 23.376527786254883, 23.37727165222168, 23.374780654907227]
+ok   losses falling (last below first): 23.379480361938477 -> 23.374780654907227
+note losses falling step by step: False (reported, not counted)
+record peak_vram streamed 10.38 GiB, resident 25.99 GiB; sec_per_step streamed 8.726, resident 3.296; load host RSS 38.2 GiB
+VERDICT PASS
+step4b rc=0 337s smi_peak_mib=26219 MAXRSS_CHILDREN_KB 45052348
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   losses finite: [23.084177017211914, 23.080726623535156, 23.085552215576172, 23.07994842529297]
+ok   losses falling (last below first): 23.084177017211914 -> 23.07994842529297
+note losses falling step by step: False (reported, not counted)
+record peak_vram streamed 9.90 GiB, resident 23.14 GiB; sec_per_step streamed 7.615, resident 3.270; load host RSS 40.8 GiB
+VERDICT PASS
+step5a rc=0 199s smi_peak_mib=28571 MAXRSS_CHILDREN_KB 24131496
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   losses finite: [21.753997802734375, 21.748584747314453, 21.754159927368164, 21.754810333251953]
+FAIL losses falling (last below first): 21.753997802734375 -> 21.754810333251953
+note losses falling step by step: False (reported, not counted)
+record peak_vram streamed 7.16 GiB, resident 22.70 GiB; sec_per_step streamed 19.675, resident 1.909; load host RSS 23.0 GiB
+VERDICT FAIL
+step5b rc=0 143s smi_peak_mib=27789 MAXRSS_CHILDREN_KB 14218592
+ok   log's last ABSOLUTE GATE line: ['PASS']
+ok   parity.losses_bitwise_equal: True
+ok   parity.grad_norms_bitwise_equal: True
+ok   parity.adapter_weights_bitwise_equal: True
+ok   quality.eval_ce_bitwise_equal: True
+ok   streamed arm dense_streamed true: True
+ok   resident arm dense_streamed false: False
+ok   losses finite: [21.753997802734375, 21.748584747314453, 21.754159927368164, 21.754810333251953]
+FAIL losses falling (last below first): 21.753997802734375 -> 21.754810333251953
+note losses falling step by step: False (reported, not counted)
+ok   both loads reused the store: ['reused', 'reused']
+record peak_vram streamed 7.17 GiB, resident 22.71 GiB; sec_per_step streamed 17.346, resident 1.937; load host RSS 10.4 GiB
+VERDICT FAIL
+FAILS=2

@@ -1,0 +1,225 @@
+VAL_HOOK installed
+2026-11-27 20:37:37,229 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+[20:37:37] config <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+2026-11-27 20:37:37,232 INFO config <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+[20:37:38] expert compute asked: fused -> fused
+2026-11-27 20:37:38,273 INFO expert compute asked: fused -> fused
+[20:37:38] gpu=NVIDIA GeForce RTX 4090 sm=8.9 vram=25250627584 one_layer=525783040
+2026-11-27 20:37:38,273 INFO gpu=NVIDIA GeForce RTX 4090 sm=8.9 vram=25250627584 one_layer=525783040
+[20:37:38] loading <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 20:37:38,416 INFO loading <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 20:38:35,430 WARNING 422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+2026-11-27 20:38:35,442 INFO streamed MoE load: 3072 expert slabs quantized on cuda (store=ram)
+[20:38:35] loaded in 57.0s
+2026-11-27 20:38:35,442 INFO loaded in 57.0s
+[20:38:35] prepare_moe streamed streamed=True
+2026-11-27 20:38:35,443 INFO prepare_moe streamed streamed=True
+VAL_ARM 1 prepare_moe streamed=True expert_compute=fused POROS_INKLING_ATTENTION='fused'
+2026-11-27 20:38:37,522 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+2026-11-27 20:38:37,543 INFO Found 24 transformer layers
+2026-11-27 20:38:37,547 INFO Froze embeddings at 'model.embed_tokens'
+2026-11-27 20:38:37,547 INFO Froze LM head at 'lm_head'
+2026-11-27 20:38:37,547 INFO BlockManager initialized: 24 layers -> 24 blocks (block_size=1)
+2026-11-27 20:38:40,807 INFO Offloaded all 24 blocks to CPU storage
+2026-11-27 20:38:41,957 INFO prepare_moe complete: 3072 experts quantized, 24 blocks installed, guarantee=validated_bitwise, dense_streamed=True
+[20:38:41] prepare_moe streamed done in 6.5s dense_streamed=True experts=3072 blocks=24 expert_compute=fused reason=None
+2026-11-27 20:38:41,958 INFO prepare_moe streamed done in 6.5s dense_streamed=True experts=3072 blocks=24 expert_compute=fused reason=None
+[20:38:42] train streamed steps=4 seq_len=64
+2026-11-27 20:38:42,131 INFO train streamed steps=4 seq_len=64
+VAL_ATTN_VERDICT arm=1 {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}
+[20:38:55] streamed attention: {"asked": "fused", "ran": "fused", "calls": {"fused": 384, "eager": 0}, "verdict": {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}, "path": "kernel"}
+2026-11-27 20:38:55,980 INFO streamed attention: {"asked": "fused", "ran": "fused", "calls": {"fused": 384, "eager": 0}, "verdict": {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}, "path": "kernel"}
+[20:39:00] streamed sec/step=3.4446 peak_vram=7023187456 eval_ce=13.774997 last_loss=11.688320
+2026-11-27 20:39:00,370 INFO streamed sec/step=3.4446 peak_vram=7023187456 eval_ce=13.774997 last_loss=11.688320
+[20:39:05] loading <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 20:39:05,983 INFO loading <home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6 on CPU bf16 (streamed loader, store ram)
+2026-11-27 20:39:51,783 WARNING 422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+2026-11-27 20:39:51,796 INFO streamed MoE load: 3072 expert slabs quantized on cuda (store=ram)
+[20:39:51] loaded in 45.8s
+2026-11-27 20:39:51,796 INFO loaded in 45.8s
+[20:39:51] prepare_moe resident streamed=False
+2026-11-27 20:39:51,797 INFO prepare_moe resident streamed=False
+VAL_ATTN_CALLS arm=1 eager=0 fused=432 (before the next arm's prepare)
+VAL_ARM 2 prepare_moe streamed=False expert_compute=fused POROS_INKLING_ATTENTION='fused'
+2026-11-27 20:39:54,050 INFO Determinism enforced: CUBLAS_WORKSPACE_CONFIG=:4096:8, deterministic_algorithms=True, math-only SDPA.
+2026-11-27 20:39:54,058 INFO prepare_moe complete: 3072 experts quantized, 24 blocks installed, guarantee=resident_reference, dense_streamed=False
+[20:39:54] prepare_moe resident done in 2.3s dense_streamed=False experts=3072 blocks=24 expert_compute=fused reason=None
+2026-11-27 20:39:54,058 INFO prepare_moe resident done in 2.3s dense_streamed=False experts=3072 blocks=24 expert_compute=fused reason=None
+[20:39:54] train resident steps=4 seq_len=64
+2026-11-27 20:39:54,316 INFO train resident steps=4 seq_len=64
+VAL_ATTN_VERDICT arm=2 {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}
+[20:39:59] resident attention: {"asked": "fused", "ran": "fused", "calls": {"fused": 384, "eager": 0}, "verdict": {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}, "path": "kernel"}
+2026-11-27 20:39:59,263 INFO resident attention: {"asked": "fused", "ran": "fused", "calls": {"fused": 384, "eager": 0}, "verdict": {"path": "kernel", "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)", "device": "cuda:0", "dtype": "bfloat16", "head_dims": [128]}, "path": "kernel"}
+[20:40:02] resident sec/step=1.2347 peak_vram=22833076224 eval_ce=13.774997 last_loss=11.688320
+2026-11-27 20:40:02,294 INFO resident sec/step=1.2347 peak_vram=22833076224 eval_ce=13.774997 last_loss=11.688320
+[20:40:07] ABSOLUTE GATE PASS {"parity": true, "quality": true, "trained": true, "ran": {"streamed": {"experts": "fused", "attention": {"path": "kernel", "fused": 384, "eager": 0}}, "resident": {"experts": "fused", "attention": {"path": "kernel", "fused": 384, "eager": 0}}}, "max_abs_loss_diff": 0.0, "streamed_sec_per_step": 3.444588511250913, "resident_sec_per_step": 1.2347012958489358}
+2026-11-27 20:40:07,504 INFO ABSOLUTE GATE PASS {"parity": true, "quality": true, "trained": true, "ran": {"streamed": {"experts": "fused", "attention": {"path": "kernel", "fused": 384, "eager": 0}}, "resident": {"experts": "fused", "attention": {"path": "kernel", "fused": 384, "eager": 0}}}, "max_abs_loss_diff": 0.0, "streamed_sec_per_step": 3.444588511250913, "resident_sec_per_step": 1.2347012958489358}
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_rel/ink_101/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 40694951936,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 4,
+  "seq_len": 64,
+  "expert_compute_asked": "fused",
+  "expert_compute_requested": "fused",
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4090",
+    "compute_capability": "8.9",
+    "total_memory_bytes": 25250627584,
+    "nvidia_smi": "NVIDIA GeForce RTX 4090, 580.173.02, 24564 MiB, 4, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 1051066368,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 3.444588511250913,
+    "resident_sec_per_step": 1.2347012958489358,
+    "streamed_over_resident": 2.7898152555857965,
+    "streamed_peak_vram_bytes": 7023187456,
+    "resident_peak_vram_bytes": 22833076224
+  },
+  "quality": {
+    "eval_ce_streamed": 13.774996757507324,
+    "eval_ce_resident": 13.774996757507324,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "trained": {
+    "streamed": {
+      "tensors": 288,
+      "moved": 250,
+      "max_abs_change": 9.393692016601562e-05,
+      "finite": true,
+      "trained": true
+    },
+    "resident": {
+      "tensors": 288,
+      "moved": 250,
+      "max_abs_change": 9.393692016601562e-05,
+      "finite": true,
+      "trained": true
+    },
+    "passed": true
+  },
+  "streamed": {
+    "adapters": {
+      "tensors": 288,
+      "moved": 250,
+      "max_abs_change": 9.393692016601562e-05,
+      "finite": true,
+      "trained": true
+    },
+    "attention": {
+      "asked": "fused",
+      "ran": "fused",
+      "calls": {
+        "fused": 384,
+        "eager": 0
+      },
+      "verdict": {
+        "path": "kernel",
+        "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)",
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "head_dims": [
+          128
+        ]
+      },
+      "path": "kernel"
+    },
+    "report": {
+      "expert_compute": "fused",
+      "expert_compute_reason": null,
+      "guarantee": "validated_bitwise",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      11.693094253540039,
+      11.698583602905273,
+      11.688301086425781,
+      11.68832015991211
+    ],
+    "eval_loss": 13.774996757507324,
+    "sec_per_step": 3.444588511250913,
+    "peak_vram_bytes": 7023187456,
+    "capacity_bytes": 1051066368
+  },
+  "resident": {
+    "adapters": {
+      "tensors": 288,
+      "moved": 250,
+      "max_abs_change": 9.393692016601562e-05,
+      "finite": true,
+      "trained": true
+    },
+    "attention": {
+      "asked": "fused",
+      "ran": "fused",
+      "calls": {
+        "fused": 384,
+        "eager": 0
+      },
+      "verdict": {
+        "path": "kernel",
+        "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)",
+        "device": "cuda:0",
+        "dtype": "bfloat16",
+        "head_dims": [
+          128
+        ]
+      },
+      "path": "kernel"
+    },
+    "report": {
+      "expert_compute": "fused",
+      "expert_compute_reason": null,
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      11.693094253540039,
+      11.698583602905273,
+      11.688301086425781,
+      11.68832015991211
+    ],
+    "eval_loss": 13.774996757507324,
+    "sec_per_step": 1.2347012958489358,
+    "peak_vram_bytes": 22833076224,
+    "capacity_bytes": 0
+  },
+  "passed": true
+}
+VAL_ATTN_CALLS arm=2 eager=0 fused=432 (at exit)
+MAXRSS_CHILDREN_KB 42775628

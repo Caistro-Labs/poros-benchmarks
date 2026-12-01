@@ -1,0 +1,52 @@
+{
+  "arch": "dense \u00b7 64 layers \u00b7 16 blocks",
+  "block_inputs": {
+    "bytes_down": 2516582400,
+    "host_full": false,
+    "kept_on_device": 0,
+    "offloaded": 120,
+    "pageable_slabs": 0,
+    "slab_bytes": 2684354560,
+    "slabs": 10
+  },
+  "config": {
+    "block_size": 4,
+    "dataset": "<home>/poros_rel/ink_101/data_long/oasst_long32.jsonl",
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-05,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_seq_length": 1024,
+    "max_steps": 4,
+    "per_device_batch_size": 1,
+    "quantization": "nf4"
+  },
+  "final_loss": 1.793994426727295,
+  "finished_at": "2026-11-28T17:17:52+00:00",
+  "gpu": {
+    "name": "RTX 4090",
+    "total_gb": 25.25
+  },
+  "host_staging": {
+    "budget_basis": "no ceiling found",
+    "granted_bytes": 15032385536,
+    "mode": "pinned",
+    "pinned_budget_bytes": null,
+    "refusals": 0
+  },
+  "kind": "poros.train.receipt",
+  "model": "<home>/poros_rel/ink_101/sweep27_ab55109d3/hf/hub/models--Qwen--Qwen3.8-27B/snapshots/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "output_dir": "<home>/poros_rel/ink_101/sweep27_ab55109d3/runs/s1024_c",
+  "peak_host_ram_gb": 21.165,
+  "peak_vram_allocated_gb": 19.831,
+  "peak_vram_reserved_gb": 23.901,
+  "poros": "1.0.1",
+  "recipe": "classic",
+  "run": "7eb5a17b",
+  "s_per_step": 22.9183,
+  "simulated": false,
+  "steps": 4,
+  "tokens_per_sec": 357.44,
+  "version": 1,
+  "wall_s": 102.37
+}

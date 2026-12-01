@@ -1,34 +1,35 @@
-▛▜ poros v1.0.0 · Qwen/Qwen2.5-7B-Instruct · Apple M4 10-core GPU 16GB
+▛▜ poros v1.0.1 · Qwen/Qwen2.5-7B-Instruct · Apple M4 10-core GPU 16GB
 
-● Checked cert-mac-support-resume  run 1124-0022-b0d2
+● Checked cert-mac-support-resume  run 1130-1535-81fc
   │ rank 16 · 512 tokens
   │ SFT · answers only · lr 2e-5
   │ output
-  │ <home>/runs/1124-0022-b0d2
+  │ <home>/runs/1130-1535-81fc
   │ weights   <disk>/poros-metal/hf
   │ resume
-  │ <home>/runs/1124-0022-b0d2/checkpoint-8
+  │ <home>/runs/1130-1535-81fc/checkpoint-8
 
-● Loaded Qwen2.5-7B-Instruct  2.1s
+● Loaded Qwen2.5-7B-Instruct  2.2s
   │ dense · 28 layers
 ● Resumed after step 9/16
-step 10/16  loss 6.4404  12.20 s/step  memory 3.3 GiB (peak 5.4)  eta 1m 13s
-step 14/16  loss 6.4026  9.93 s/step  memory 3.3 GiB (peak 5.4)  eta 21s
+step 10/16  loss 6.4404  12.84 s/step  memory 3.3 GiB (peak 5.4)  eta 1m 17s
+step 13/16  loss 6.4122  10.02 s/step  memory 3.3 GiB (peak 5.4)  eta 32s
+step 16/16  loss 6.4204  10.07 s/step  memory 3.3 GiB (peak 5.4)
 <disk>/poros-metal/venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in Qwen/Qwen2.5-7B-Instruct - will assume that the vocabulary was not modified.
   warnings.warn(
 
-● Trained 7 steps · SFT  1m 13s
+● Trained 7 steps · SFT  1m 15s
   │ final loss 6.4140
   │
   │ peak       ━━━━━───────────  5.4 GiB of 16.0 GiB
-  │ speed      50 tok/s
+  │ speed      49 tok/s
   │
   │ adapter
-  │ <home>/runs/1124-0022-b0d2
+  │ <home>/runs/1130-1535-81fc
   │ receipt
-  │ <home>/runs/1124-0022-b0d2/receipt.json
+  │ <home>/runs/1130-1535-81fc/receipt.json
 
-Continue with: poros export 1124-0022-b0d2
-No rows were held out: `poros eval 1124-0022-b0d2 --data FILE` scores a file of yours.
+Continue with: poros export 1130-1535-81fc
+No rows were held out: `poros eval 1130-1535-81fc --data FILE` scores a file of yours.
 Keep it as a recipe: poros recipes save last
-{"schema":"poros.runs.v1","learned":null,"do":"continue","runs":[{"id":"1124-0022-b0d2","kind":"run","state":"succeeded","model":"Qwen/Qwen2.5-7B-Instruct","name":"cert-mac-support-resume","output_dir":"<home>/runs/1124-0022-b0d2","created_at":"2026-11-24T06:22:40+00:00","started_at":"2026-11-24T06:24:16+00:00","finished_at":"2026-11-24T06:25:33+00:00","step":16,"total":16,"loss":6.447848796844482,"error":null,"folder":"<home>/runs/1124-0022-b0d2","from":null,"eval_loss_start":null,"eval_loss":null,"eval_rows":null,"eval_ends":null,"eval_answer_rows":null,"eval_prefers_start":null,"eval_prefers":null,"best":null}],"report":null,"next":["poros runs 1124-0022-b0d2 --live --wait 30"],"more":0,"starts_next":null}
+{"schema":"poros.runs.v1","learned":null,"do":"continue","runs":[{"id":"1130-1535-81fc","kind":"run","state":"succeeded","model":"Qwen/Qwen2.5-7B-Instruct","name":"cert-mac-support-resume","output_dir":"<home>/runs/1130-1535-81fc","created_at":"2026-11-30T21:35:33+00:00","started_at":"2026-11-30T21:37:09+00:00","finished_at":"2026-11-30T21:38:28+00:00","step":16,"total":16,"loss":6.447848796844482,"error":null,"folder":"<home>/runs/1130-1535-81fc","from":null,"eval_loss_start":null,"eval_loss":null,"eval_rows":null,"eval_ends":null,"eval_answer_rows":null,"eval_prefers_start":null,"eval_prefers":null,"best":null}],"report":null,"next":["poros runs 1130-1535-81fc --live --wait 30"],"more":0,"starts_next":null}

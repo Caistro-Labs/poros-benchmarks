@@ -1,0 +1,4 @@
+The Mac's copy of the source these runs used:
+files: 7764
+sha256 of the sorted manifest (sha256 and path of every file): cb89d4c09156ff61e5eea045e23ae7c64c61f80c5ec84b63158b2f9b0872b452
+equal to the sorted manifest of `git archive a2f7520893fc01f5d4a0b61499663be3a11b18f7` (every file's sha256 equal)

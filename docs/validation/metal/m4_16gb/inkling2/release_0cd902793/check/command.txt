@@ -1,0 +1,1 @@
+poros check thinkingmachines/Inkling-2-Mini

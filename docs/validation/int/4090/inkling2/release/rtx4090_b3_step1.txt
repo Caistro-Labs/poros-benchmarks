@@ -1,0 +1,449 @@
+........................................................................ [ 50%]
+.............F.........FFF..............s...s...s.....s................  [100%]
+=================================== FAILURES ===================================
+________________ test_a_partly_quantized_checkpoint_is_refused _________________
+
+validated = None
+tmp_path = PosixPath('<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_partly_quantized_checkp0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75105ce7a060>
+
+    def test_a_partly_quantized_checkpoint_is_refused(validated, tmp_path, monkeypatch):
+        from poros.core.errors import PorosConfigError
+    
+        monkeypatch.delenv("POROS_INKLING_EXPERTS", raising=False)
+        base = tmp_path / "base"
+        base.mkdir()
+        tiny.write_released(base, quantize={0, 1})
+        with pytest.raises(PorosConfigError, match="quantized on some layers and unquantized"):
+>           _trainer(base, tmp_path / "run")
+
+tests/moe/test_inkling2_trainer.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/moe/test_inkling2_trainer.py:42: in _trainer
+    return PorosTrainer.from_pretrained(str(base), **{**knobs, **overrides})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+poros/train/trainer.py:433: in from_pretrained
+    routed = preflight.start.route(trainer, model_name_or_path, start)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+trainer = <poros.train.trainer.PorosTrainer object at 0x75105d22c350>
+model_name_or_path = '<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_partly_quantized_checkp0/base'
+start = Startup(model_json=None, dense_mt=None, arch_checked=False)
+
+    def route(trainer: Any, model_name_or_path: str, start: Startup) -> str:
+        """After the trainer's determinism and seeds, before the load: the compute's refusals, then
+        where the model trains: ``"moe"`` (poros.moe), ``"metal_moe"`` (a Mac's expert layers, on the
+        user's assertion) or ``"dense"``; a store only a MoE model takes is refused, and a dense
+        model's architecture gated (a definitively resolved ``model_type`` only: anything
+        unresolvable, offline, gated or trust_remote_code, falls through to the post-load gate)."""
+        from poros import metal
+        from poros.core.arch_registry import (
+            asserted_moe_types,
+            carried_moe_types,
+            validated_arch_types,
+        )
+        from poros.preflight.arch import cheap_model_type
+    
+        config = trainer.config
+        # Architecture gate BEFORE the weights download: config.json is a few KB and names
+        # model_type; refusing an unvalidated arch after a 140 GB pull wastes the user's disk,
+        # bandwidth, and hour.
+        pre_mt = cheap_model_type(model_name_or_path, config.model_revision)
+        trainer._routed_type = pre_mt  # the family this route decided on (a Mac's setup holds to it)
+        if trainer._metal and pre_mt is not None:
+            from poros.core.arch_registry import arch_status
+    
+            # A looped decoder whose visits the Mac's path runs (poros.metal.runs_visits) reaches
+            # its visit setup where it is validated or its user asserts it (an unvalidated family's
+            # consent); not asserted, it meets the not-validated refusal in every
+            # blockwise_arch_check mode, as a carried family does off a Mac. Any other looped
+            # decoder is refused here, whatever its status, in poros.metal.settle's words.
+            if metal.refuses_looped(pre_mt):
+                from poros.preflight.arch import LoopedOnAMacError, mac_looped, mac_looped_fix
+    
+                raise LoopedOnAMacError(f"{model_name_or_path} ({pre_mt}): {mac_looped(pre_mt)}.",
+                                        remediation=mac_looped_fix(pre_mt))
+            if (metal.declares_visits_of(pre_mt)
+                    and arch_status(pre_mt) not in ("user_asserted", "validated")):
+                require_arch(pre_mt, "error")
+        if config.moe_expert_format is not None and pre_mt is not None:
+            from poros.moe.inkling2.formats import FAMILIES
+    
+            if pre_mt not in FAMILIES:  # a setting this model would not use: said, not ignored
+                raise PorosConfigError(
+                    f"moe_expert_format: {config.moe_expert_format} says how Inkling 2 Mini's "
+                    f"experts are held; {model_name_or_path} ({pre_mt}) has no such choice.",
+                    remediation="Leave moe_expert_format unset.")
+        # A MoE family Poros carries but has not validated takes its own route on its user's
+        # assertion (poros.moe.card_check runs first), and is never sent down the dense one: not
+        # asserted, it is refused in every blockwise_arch_check mode. Off a Mac only.
+        carried = not trainer._metal and pre_mt in carried_moe_types()
+        own = carried and pre_mt in asserted_moe_types()
+        from poros.moe.carried import CARRIED
+    
+        if not trainer._metal and pre_mt in CARRIED and (own or pre_mt in validated_arch_types("moe")):
+            # a family Poros carries its own code for (poros.moe.carried), asserted or validated: its
+            # own rules (config, tensor names, one expert format) refuse here, before the download;
+            # the assertion lifts its not being validated alone, and only an asserted run takes the
+            # on-card check (poros.moe.card_check)
+            from poros.preflight.arch import CarriedRefusedError, carried_refusal
+    
+            why = carried_refusal(model_name_or_path, pre_mt, config.model_revision)
+            if why:
+>               raise CarriedRefusedError(f"{model_name_or_path} ({pre_mt}): {why}.")
+E               poros.preflight.arch.CarriedRefusedError: <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_partly_quantized_checkp0/base (inkling2_loop): This checkpoint stores Inkling 2 Mini's experts quantized on some layers and unquantized on others: no one format holds them, so it does not train..
+
+poros/preflight/start.py:175: CarriedRefusedError
+_ test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file[index_without_weight_map] _
+
+validated = None
+tmp_path = PosixPath('<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7510454aade0>
+broken = 'index_without_weight_map'
+
+    @pytest.mark.parametrize("broken", ["index_without_weight_map", "index_not_json", "header"])
+    def test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file(
+        validated, tmp_path, monkeypatch, broken
+    ):
+        """A local folder whose model.safetensors.index.json has no weight_map (or is no JSON), or
+        whose safetensors header is corrupt: the trainer and the export's early check refuse it in
+        words that name the file, before anything loads, not with a KeyError or a JSON error."""
+        from poros.core.errors import PorosConfigError
+        from poros.moe.inkling2.export import export_merged
+    
+        monkeypatch.delenv("POROS_INKLING_EXPERTS", raising=False)
+        base = tmp_path / "base"
+        base.mkdir()
+        tiny.write_released(base, torch.float32)
+        index = base / "model.safetensors.index.json"
+        if broken == "index_without_weight_map":
+            index.write_text('{"metadata": {}}')
+            bad = index
+        elif broken == "index_not_json":
+            index.write_text("{not json")
+            bad = index
+        else:
+            index.unlink()
+            bad = sorted(base.glob("model-*.safetensors"))[1]
+            data = bytearray(bad.read_bytes())
+            data[8:24] = b"\x00garbage\xff\xfe!!!!!!!"
+            bad.write_bytes(bytes(data))
+        with pytest.raises(PorosConfigError, match=str(bad.name)) as err:
+>           _trainer(base, tmp_path / "run", torch_dtype="float32")
+
+tests/moe/test_inkling2_trainer.py:651: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/moe/test_inkling2_trainer.py:42: in _trainer
+    return PorosTrainer.from_pretrained(str(base), **{**knobs, **overrides})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+poros/train/trainer.py:433: in from_pretrained
+    routed = preflight.start.route(trainer, model_name_or_path, start)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+trainer = <poros.train.trainer.PorosTrainer object at 0x7510454aa600>
+model_name_or_path = '<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_0/base'
+start = Startup(model_json=None, dense_mt=None, arch_checked=False)
+
+    def route(trainer: Any, model_name_or_path: str, start: Startup) -> str:
+        """After the trainer's determinism and seeds, before the load: the compute's refusals, then
+        where the model trains: ``"moe"`` (poros.moe), ``"metal_moe"`` (a Mac's expert layers, on the
+        user's assertion) or ``"dense"``; a store only a MoE model takes is refused, and a dense
+        model's architecture gated (a definitively resolved ``model_type`` only: anything
+        unresolvable, offline, gated or trust_remote_code, falls through to the post-load gate)."""
+        from poros import metal
+        from poros.core.arch_registry import (
+            asserted_moe_types,
+            carried_moe_types,
+            validated_arch_types,
+        )
+        from poros.preflight.arch import cheap_model_type
+    
+        config = trainer.config
+        # Architecture gate BEFORE the weights download: config.json is a few KB and names
+        # model_type; refusing an unvalidated arch after a 140 GB pull wastes the user's disk,
+        # bandwidth, and hour.
+        pre_mt = cheap_model_type(model_name_or_path, config.model_revision)
+        trainer._routed_type = pre_mt  # the family this route decided on (a Mac's setup holds to it)
+        if trainer._metal and pre_mt is not None:
+            from poros.core.arch_registry import arch_status
+    
+            # A looped decoder whose visits the Mac's path runs (poros.metal.runs_visits) reaches
+            # its visit setup where it is validated or its user asserts it (an unvalidated family's
+            # consent); not asserted, it meets the not-validated refusal in every
+            # blockwise_arch_check mode, as a carried family does off a Mac. Any other looped
+            # decoder is refused here, whatever its status, in poros.metal.settle's words.
+            if metal.refuses_looped(pre_mt):
+                from poros.preflight.arch import LoopedOnAMacError, mac_looped, mac_looped_fix
+    
+                raise LoopedOnAMacError(f"{model_name_or_path} ({pre_mt}): {mac_looped(pre_mt)}.",
+                                        remediation=mac_looped_fix(pre_mt))
+            if (metal.declares_visits_of(pre_mt)
+                    and arch_status(pre_mt) not in ("user_asserted", "validated")):
+                require_arch(pre_mt, "error")
+        if config.moe_expert_format is not None and pre_mt is not None:
+            from poros.moe.inkling2.formats import FAMILIES
+    
+            if pre_mt not in FAMILIES:  # a setting this model would not use: said, not ignored
+                raise PorosConfigError(
+                    f"moe_expert_format: {config.moe_expert_format} says how Inkling 2 Mini's "
+                    f"experts are held; {model_name_or_path} ({pre_mt}) has no such choice.",
+                    remediation="Leave moe_expert_format unset.")
+        # A MoE family Poros carries but has not validated takes its own route on its user's
+        # assertion (poros.moe.card_check runs first), and is never sent down the dense one: not
+        # asserted, it is refused in every blockwise_arch_check mode. Off a Mac only.
+        carried = not trainer._metal and pre_mt in carried_moe_types()
+        own = carried and pre_mt in asserted_moe_types()
+        from poros.moe.carried import CARRIED
+    
+        if not trainer._metal and pre_mt in CARRIED and (own or pre_mt in validated_arch_types("moe")):
+            # a family Poros carries its own code for (poros.moe.carried), asserted or validated: its
+            # own rules (config, tensor names, one expert format) refuse here, before the download;
+            # the assertion lifts its not being validated alone, and only an asserted run takes the
+            # on-card check (poros.moe.card_check)
+            from poros.preflight.arch import CarriedRefusedError, carried_refusal
+    
+            why = carried_refusal(model_name_or_path, pre_mt, config.model_revision)
+            if why:
+>               raise CarriedRefusedError(f"{model_name_or_path} ({pre_mt}): {why}.")
+E               poros.preflight.arch.CarriedRefusedError: <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_0/base (inkling2_loop): <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_0/base/model.safetensors.index.json is not a safetensors index (a JSON object with a weight_map of tensor names), so which tensors this checkpoint holds, and how its experts are stored, cannot be read: nothing was loaded..
+
+poros/preflight/start.py:175: CarriedRefusedError
+_ test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file[index_not_json] _
+
+validated = None
+tmp_path = PosixPath('<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75105c900e90>
+broken = 'index_not_json'
+
+    @pytest.mark.parametrize("broken", ["index_without_weight_map", "index_not_json", "header"])
+    def test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file(
+        validated, tmp_path, monkeypatch, broken
+    ):
+        """A local folder whose model.safetensors.index.json has no weight_map (or is no JSON), or
+        whose safetensors header is corrupt: the trainer and the export's early check refuse it in
+        words that name the file, before anything loads, not with a KeyError or a JSON error."""
+        from poros.core.errors import PorosConfigError
+        from poros.moe.inkling2.export import export_merged
+    
+        monkeypatch.delenv("POROS_INKLING_EXPERTS", raising=False)
+        base = tmp_path / "base"
+        base.mkdir()
+        tiny.write_released(base, torch.float32)
+        index = base / "model.safetensors.index.json"
+        if broken == "index_without_weight_map":
+            index.write_text('{"metadata": {}}')
+            bad = index
+        elif broken == "index_not_json":
+            index.write_text("{not json")
+            bad = index
+        else:
+            index.unlink()
+            bad = sorted(base.glob("model-*.safetensors"))[1]
+            data = bytearray(bad.read_bytes())
+            data[8:24] = b"\x00garbage\xff\xfe!!!!!!!"
+            bad.write_bytes(bytes(data))
+        with pytest.raises(PorosConfigError, match=str(bad.name)) as err:
+>           _trainer(base, tmp_path / "run", torch_dtype="float32")
+
+tests/moe/test_inkling2_trainer.py:651: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/moe/test_inkling2_trainer.py:42: in _trainer
+    return PorosTrainer.from_pretrained(str(base), **{**knobs, **overrides})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+poros/train/trainer.py:433: in from_pretrained
+    routed = preflight.start.route(trainer, model_name_or_path, start)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+trainer = <poros.train.trainer.PorosTrainer object at 0x7510442eeb70>
+model_name_or_path = '<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_1/base'
+start = Startup(model_json=None, dense_mt=None, arch_checked=False)
+
+    def route(trainer: Any, model_name_or_path: str, start: Startup) -> str:
+        """After the trainer's determinism and seeds, before the load: the compute's refusals, then
+        where the model trains: ``"moe"`` (poros.moe), ``"metal_moe"`` (a Mac's expert layers, on the
+        user's assertion) or ``"dense"``; a store only a MoE model takes is refused, and a dense
+        model's architecture gated (a definitively resolved ``model_type`` only: anything
+        unresolvable, offline, gated or trust_remote_code, falls through to the post-load gate)."""
+        from poros import metal
+        from poros.core.arch_registry import (
+            asserted_moe_types,
+            carried_moe_types,
+            validated_arch_types,
+        )
+        from poros.preflight.arch import cheap_model_type
+    
+        config = trainer.config
+        # Architecture gate BEFORE the weights download: config.json is a few KB and names
+        # model_type; refusing an unvalidated arch after a 140 GB pull wastes the user's disk,
+        # bandwidth, and hour.
+        pre_mt = cheap_model_type(model_name_or_path, config.model_revision)
+        trainer._routed_type = pre_mt  # the family this route decided on (a Mac's setup holds to it)
+        if trainer._metal and pre_mt is not None:
+            from poros.core.arch_registry import arch_status
+    
+            # A looped decoder whose visits the Mac's path runs (poros.metal.runs_visits) reaches
+            # its visit setup where it is validated or its user asserts it (an unvalidated family's
+            # consent); not asserted, it meets the not-validated refusal in every
+            # blockwise_arch_check mode, as a carried family does off a Mac. Any other looped
+            # decoder is refused here, whatever its status, in poros.metal.settle's words.
+            if metal.refuses_looped(pre_mt):
+                from poros.preflight.arch import LoopedOnAMacError, mac_looped, mac_looped_fix
+    
+                raise LoopedOnAMacError(f"{model_name_or_path} ({pre_mt}): {mac_looped(pre_mt)}.",
+                                        remediation=mac_looped_fix(pre_mt))
+            if (metal.declares_visits_of(pre_mt)
+                    and arch_status(pre_mt) not in ("user_asserted", "validated")):
+                require_arch(pre_mt, "error")
+        if config.moe_expert_format is not None and pre_mt is not None:
+            from poros.moe.inkling2.formats import FAMILIES
+    
+            if pre_mt not in FAMILIES:  # a setting this model would not use: said, not ignored
+                raise PorosConfigError(
+                    f"moe_expert_format: {config.moe_expert_format} says how Inkling 2 Mini's "
+                    f"experts are held; {model_name_or_path} ({pre_mt}) has no such choice.",
+                    remediation="Leave moe_expert_format unset.")
+        # A MoE family Poros carries but has not validated takes its own route on its user's
+        # assertion (poros.moe.card_check runs first), and is never sent down the dense one: not
+        # asserted, it is refused in every blockwise_arch_check mode. Off a Mac only.
+        carried = not trainer._metal and pre_mt in carried_moe_types()
+        own = carried and pre_mt in asserted_moe_types()
+        from poros.moe.carried import CARRIED
+    
+        if not trainer._metal and pre_mt in CARRIED and (own or pre_mt in validated_arch_types("moe")):
+            # a family Poros carries its own code for (poros.moe.carried), asserted or validated: its
+            # own rules (config, tensor names, one expert format) refuse here, before the download;
+            # the assertion lifts its not being validated alone, and only an asserted run takes the
+            # on-card check (poros.moe.card_check)
+            from poros.preflight.arch import CarriedRefusedError, carried_refusal
+    
+            why = carried_refusal(model_name_or_path, pre_mt, config.model_revision)
+            if why:
+>               raise CarriedRefusedError(f"{model_name_or_path} ({pre_mt}): {why}.")
+E               poros.preflight.arch.CarriedRefusedError: <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_1/base (inkling2_loop): <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_1/base/model.safetensors.index.json is not a safetensors index (a JSON object with a weight_map of tensor names), so which tensors this checkpoint holds, and how its experts are stored, cannot be read: nothing was loaded..
+
+poros/preflight/start.py:175: CarriedRefusedError
+_ test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file[header] _
+
+validated = None
+tmp_path = PosixPath('<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75104542fc20>
+broken = 'header'
+
+    @pytest.mark.parametrize("broken", ["index_without_weight_map", "index_not_json", "header"])
+    def test_a_checkpoint_whose_names_do_not_read_is_refused_naming_the_file(
+        validated, tmp_path, monkeypatch, broken
+    ):
+        """A local folder whose model.safetensors.index.json has no weight_map (or is no JSON), or
+        whose safetensors header is corrupt: the trainer and the export's early check refuse it in
+        words that name the file, before anything loads, not with a KeyError or a JSON error."""
+        from poros.core.errors import PorosConfigError
+        from poros.moe.inkling2.export import export_merged
+    
+        monkeypatch.delenv("POROS_INKLING_EXPERTS", raising=False)
+        base = tmp_path / "base"
+        base.mkdir()
+        tiny.write_released(base, torch.float32)
+        index = base / "model.safetensors.index.json"
+        if broken == "index_without_weight_map":
+            index.write_text('{"metadata": {}}')
+            bad = index
+        elif broken == "index_not_json":
+            index.write_text("{not json")
+            bad = index
+        else:
+            index.unlink()
+            bad = sorted(base.glob("model-*.safetensors"))[1]
+            data = bytearray(bad.read_bytes())
+            data[8:24] = b"\x00garbage\xff\xfe!!!!!!!"
+            bad.write_bytes(bytes(data))
+        with pytest.raises(PorosConfigError, match=str(bad.name)) as err:
+>           _trainer(base, tmp_path / "run", torch_dtype="float32")
+
+tests/moe/test_inkling2_trainer.py:651: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/moe/test_inkling2_trainer.py:42: in _trainer
+    return PorosTrainer.from_pretrained(str(base), **{**knobs, **overrides})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+poros/train/trainer.py:433: in from_pretrained
+    routed = preflight.start.route(trainer, model_name_or_path, start)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+trainer = <poros.train.trainer.PorosTrainer object at 0x75105cf40320>
+model_name_or_path = '<home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_2/base'
+start = Startup(model_json=None, dense_mt=None, arch_checked=False)
+
+    def route(trainer: Any, model_name_or_path: str, start: Startup) -> str:
+        """After the trainer's determinism and seeds, before the load: the compute's refusals, then
+        where the model trains: ``"moe"`` (poros.moe), ``"metal_moe"`` (a Mac's expert layers, on the
+        user's assertion) or ``"dense"``; a store only a MoE model takes is refused, and a dense
+        model's architecture gated (a definitively resolved ``model_type`` only: anything
+        unresolvable, offline, gated or trust_remote_code, falls through to the post-load gate)."""
+        from poros import metal
+        from poros.core.arch_registry import (
+            asserted_moe_types,
+            carried_moe_types,
+            validated_arch_types,
+        )
+        from poros.preflight.arch import cheap_model_type
+    
+        config = trainer.config
+        # Architecture gate BEFORE the weights download: config.json is a few KB and names
+        # model_type; refusing an unvalidated arch after a 140 GB pull wastes the user's disk,
+        # bandwidth, and hour.
+        pre_mt = cheap_model_type(model_name_or_path, config.model_revision)
+        trainer._routed_type = pre_mt  # the family this route decided on (a Mac's setup holds to it)
+        if trainer._metal and pre_mt is not None:
+            from poros.core.arch_registry import arch_status
+    
+            # A looped decoder whose visits the Mac's path runs (poros.metal.runs_visits) reaches
+            # its visit setup where it is validated or its user asserts it (an unvalidated family's
+            # consent); not asserted, it meets the not-validated refusal in every
+            # blockwise_arch_check mode, as a carried family does off a Mac. Any other looped
+            # decoder is refused here, whatever its status, in poros.metal.settle's words.
+            if metal.refuses_looped(pre_mt):
+                from poros.preflight.arch import LoopedOnAMacError, mac_looped, mac_looped_fix
+    
+                raise LoopedOnAMacError(f"{model_name_or_path} ({pre_mt}): {mac_looped(pre_mt)}.",
+                                        remediation=mac_looped_fix(pre_mt))
+            if (metal.declares_visits_of(pre_mt)
+                    and arch_status(pre_mt) not in ("user_asserted", "validated")):
+                require_arch(pre_mt, "error")
+        if config.moe_expert_format is not None and pre_mt is not None:
+            from poros.moe.inkling2.formats import FAMILIES
+    
+            if pre_mt not in FAMILIES:  # a setting this model would not use: said, not ignored
+                raise PorosConfigError(
+                    f"moe_expert_format: {config.moe_expert_format} says how Inkling 2 Mini's "
+                    f"experts are held; {model_name_or_path} ({pre_mt}) has no such choice.",
+                    remediation="Leave moe_expert_format unset.")
+        # A MoE family Poros carries but has not validated takes its own route on its user's
+        # assertion (poros.moe.card_check runs first), and is never sent down the dense one: not
+        # asserted, it is refused in every blockwise_arch_check mode. Off a Mac only.
+        carried = not trainer._metal and pre_mt in carried_moe_types()
+        own = carried and pre_mt in asserted_moe_types()
+        from poros.moe.carried import CARRIED
+    
+        if not trainer._metal and pre_mt in CARRIED and (own or pre_mt in validated_arch_types("moe")):
+            # a family Poros carries its own code for (poros.moe.carried), asserted or validated: its
+            # own rules (config, tensor names, one expert format) refuse here, before the download;
+            # the assertion lifts its not being validated alone, and only an asserted run takes the
+            # on-card check (poros.moe.card_check)
+            from poros.preflight.arch import CarriedRefusedError, carried_refusal
+    
+            why = carried_refusal(model_name_or_path, pre_mt, config.model_revision)
+            if why:
+>               raise CarriedRefusedError(f"{model_name_or_path} ({pre_mt}): {why}.")
+E               poros.preflight.arch.CarriedRefusedError: <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_2/base (inkling2_loop): <home>/poros_rel/ink_101/val_tmp/bt_b3s1/test_a_checkpoint_whose_names_2/base/model-00002-of-00003.safetensors has no safetensors header that reads, so which tensors this checkpoint holds, and how its experts are stored, cannot be read: nothing was loaded..
+
+poros/preflight/start.py:175: CarriedRefusedError
+=========================== short test summary info ============================
+SKIPPED [1] tests/moe/test_inkling2_oracle.py:286: POROS_INKLING_TINY_CHECKPOINT not set
+SKIPPED [1] tests/moe/test_inkling2_oracle.py:360: POROS_INKLING_TINY_CHECKPOINT not set
+SKIPPED [1] tests/moe/test_keyed_rng.py:159: a CPU model (on CUDA: the tests below)
+SKIPPED [1] tests/moe/test_keyed_rng.py:249: the default is the reference compute here: its arm covers it
+4 failed, 135 passed, 4 skipped in 311.14s (0:05:11)
+MAXRSS_CHILDREN_KB 1562220

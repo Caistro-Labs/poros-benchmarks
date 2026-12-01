@@ -25,7 +25,12 @@ Unsloth (November 24, 2026) were measured at that commit; the Qwen2.5-72B compar
 November 18's, at 5d75e31a. The `display_fix/` folders under `int/4090/`, `int/4060l/` and
 `int/mac/` show runs with the six files changed ending at the certified adapters, and
 `int/display_fix/resolve/` shows every built-in recipe resolving to the same run at the pin and
-at the release. The earlier runs below say when they were measured.
+at the release. For 1.0.1, the certification commit is a2f7520893fc01f5d4a0b61499663be3a11b18f7
+(a2f752089); `scripts/certify/sources.toml` pins it for 1.0.1, as 1a8d7e912 is pinned for 1.0.0.
+All 19 certification runs of the 18 built-in recipes (10 on an RTX 4090, 8 on a 16 GB M4 Mac and
+1 on an RTX 4060 laptop) were made at a2f752089, with their folders under `recipes/`. Inkling 2
+Mini's family gate row was made on commit 58ca8ddbb534 (a 1.0.1 certification candidate) and
+repeated on an RTX 4090 at a2f752089. The Qwen3.8-27B linear-attention kernel runs were made at 24317f901, before the 1.0.1 certification commit a2f752089. Between those commits, the kernel module kept the same code apart from message text. Commit a2f752089 adds behavior around the kernel, not inside it: the `linear_attention` config setting beside `POROS_LINEAR_ATTENTION`, pre-load resume checks that keep the trained path and refuse one on the other side, a pre-run note suggesting the kernel at 2,048 tokens and up (it decides nothing), and `--path` for the config form. The earlier runs below say when they were measured.
 
 ## By machine
 
@@ -37,6 +42,8 @@ at the release. The earlier runs below say when they were measured.
 | [`int/4090/release-1a8d7e912/`](docs/validation/int/4090/release-1a8d7e912/README.md) | the release's checks on the RTX 4090: every supported family's paths and resume, the dropout-on checks, the GPU optimizer tests and the OLMoE optimizer study, `poros prove` on Qwen2.5-7B, the recipes' runs and their pre-run checks |
 | [`int/4090/optimizer_selftest/`](docs/validation/int/4090/optimizer_selftest/README.md) | the expert optimizer's self-test on the RTX 4090 |
 | [`h2h/4090-r2/`](docs/validation/h2h/4090-r2/README.md) | Poros and Unsloth 2026.11.10 on the RTX 4090, November 24, 2026: three interleaved runs an arm, with what differs from November 18 on Unsloth's side |
+| [`int/4090/inkling2/`](docs/validation/int/4090/inkling2/README.md) | Inkling 2 Mini (`inkling2_loop`, `inkling2_loop_text`): the evidence for its validated status |
+| [`int/4090/qwen38_27b/linear_attention_24317f901/`](docs/validation/int/4090/qwen38_27b/linear_attention_24317f901/README.md) | Qwen3.8-27B on the RTX 4090: the linear-attention switch (2026-11-29) |
 
 ### RTX 4060 Laptop GPU (8 GB)
 
@@ -52,6 +59,7 @@ at the release. The earlier runs below say when they were measured.
 | [`recipes/m4-16gb/`](docs/validation/recipes/m4-16gb/) | the certification runs of the built-in Mac recipes, one folder a recipe, each with the drive it read its model from |
 | [`int/mac/launch-144-int/`](docs/validation/int/mac/launch-144-int/README.md) | Qwen2.5-72B-Instruct for 144 steps on the Mac, read from its internal SSD |
 | [`int/mac/optimizer_selftest/`](docs/validation/int/mac/optimizer_selftest/README.md) | the expert optimizer's self-test on the Mac |
+| [`metal/m4_16gb/inkling2/`](docs/validation/metal/m4_16gb/inkling2/README.md) | Inkling 2 Mini on the 16 GB M4: the runs behind its row |
 
 ### Any machine
 

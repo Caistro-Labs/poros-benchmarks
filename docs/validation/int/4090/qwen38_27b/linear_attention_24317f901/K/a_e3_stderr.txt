@@ -1,0 +1,33 @@
+▛▜ poros v1.0.1
+
+● Checked a_e3_sequential.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/diskq_24317f901/runs/a_e
+  │ resume    ~/poros_rel/diskq_24317f901/runs/a_e/checkpoint-1
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 04s
+  │ dense · 64 layers · 16 blocks
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Resumed after step 2/3
+step 3/3  loss 1.4643  33.73 s/step  vram 10.9 GiB (peak 19.1)
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Saved checkpoint-2 (3 steps)  ~/poros_rel/diskq_24317f901/runs/a_e/checkpoint-2
+
+● Trained 1 step · classic  48s
+  │ final loss 1.4643  from 1.4643  ·  ↓ 0%
+  │
+  │ peak vram  ━━━━━━━━━━━━━───  19.1 GiB of 23.5 GiB
+  │ peak ram   ━━━━━───────────  19.7 GiB of 60 GiB
+  │ speed      243 tok/s
+  │
+  │ adapter    ~/poros_rel/diskq_24317f901/runs/a_e
+  │ receipt    ~/poros_rel/diskq_24317f901/runs/a_e/receipt.json
+
+Continue with: poros eval <home>/poros_rel/diskq_24317f901/rec/a_e3_sequential.yaml

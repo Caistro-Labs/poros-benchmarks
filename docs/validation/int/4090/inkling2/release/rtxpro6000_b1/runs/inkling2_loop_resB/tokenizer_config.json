@@ -1,0 +1,52 @@
+{
+  "backend": "tokenizers",
+  "clean_up_tokenization_spaces": false,
+  "eos_token": "<|content_model_end_sampling|>",
+  "fix_mistral_regex": false,
+  "is_local": true,
+  "local_files_only": true,
+  "model_max_length": 1048576,
+  "pad_token": "<|endoftext|>",
+  "response_template": {
+    "defaults": {
+      "role": "assistant"
+    },
+    "fields": {
+      "content": {
+        "close": "<|end_message|>",
+        "content": "text",
+        "content_args": {
+          "strip": false
+        },
+        "join": "",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_(?:text|tool_error|invoke_tool_text)\\|>",
+        "repeats": true
+      },
+      "reasoning_content": {
+        "close": "<|end_message|>",
+        "content": "text",
+        "content_args": {
+          "strip": false
+        },
+        "join": "",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_thinking\\|>",
+        "repeats": true
+      },
+      "tool_calls": {
+        "close": "<|end_message|>",
+        "content": "json",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_invoke_tool_json\\|>",
+        "repeats": true,
+        "transform": {
+          "function": {
+            "arguments": "{content.args}",
+            "name": "{content.name}"
+          },
+          "type": "function"
+        }
+      }
+    },
+    "start_anchor_pattern": "<\\|end_message\\|>|<\\|content_model_end_sampling\\|>"
+  },
+  "tokenizer_class": "TokenizersBackend"
+}

@@ -1,0 +1,31 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked e0_kernel.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/e/runs/e0_kernel
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 34s
+  │ dense · 64 layers · 16 blocks
+step 1/1  loss 1.1760  36.47 s/step  vram 11.2 GiB (peak 18.5)
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+● Trained 1 step · classic  47s
+  │ final loss 1.1760  from 1.1760  ·  ↓ 0%
+  │
+  │ peak vram  ━━━━━━━━━━━━━───  18.5 GiB of 23.5 GiB
+  │ peak ram   ━━━━━───────────  19.7 GiB of 60 GiB
+  │ speed      225 tok/s
+  │
+  │ adapter    ~/poros_rel/partD_24317f901/e/runs/e0_kernel
+  │ receipt    ~/poros_rel/partD_24317f901/e/runs/e0_kernel/receipt.json
+
+Continue with: poros eval <home>/poros_rel/partD_24317f901/e/rec/e0_kernel.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/partD_24317f901/e/runs/e0_kernel","events":"<home>/poros_rel/partD_24317f901/e/runs/e0_kernel/events.jsonl","metrics":{"device":"cuda:0","total_steps":1,"final_loss":1.1760079860687256,"loss_history":[1.1760079860687256],"grad_norm_history":[1.168675184249878],"eval_history":[],"total_time_s":36.471503276377916,"step_time_history":[36.471503276377916],"vram_alloc_history_mb":[12026.817024],"avg_vram_allocated_mb":12026.817024,"avg_step_time_ms":36471.503276377916,"steps_per_sec":0.02741866690884897,"tokens_processed":8192,"tokens_per_sec":224.61371931729076,"peak_vram_allocated_gb":19.83128832,"peak_vram_reserved_gb":22.825402368,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

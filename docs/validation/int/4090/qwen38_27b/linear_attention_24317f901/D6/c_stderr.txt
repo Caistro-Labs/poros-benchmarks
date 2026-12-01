@@ -1,0 +1,36 @@
+○ tables: host RAM
+  │ to leave GPU memory for training
+○ may not fit
+  │ it may not fit the GPU at these settings, and could stop at its first step
+▛▜ poros v1.0.1
+
+● Checked a.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/d6/runs/d6a
+  │ resume    ~/poros_rel/partD_24317f901/d6/runs/d6a/checkpoint-2
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 17s
+  │ dense · 64 layers · 16 blocks
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Resumed after step 3/4
+step 4/4  loss 1.7935  30.11 s/step  vram 1.7 GiB (peak 7.8)
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+● Trained 1 step · classic  43s
+  │ final loss 1.7935  from 1.7935  ·  ↓ 0%
+  │
+  │ peak vram  ━━━━━───────────  7.8 GiB of 23.5 GiB
+  │ peak ram   ━━━━━━──────────  21.8 GiB of 60 GiB
+  │ speed      272 tok/s
+  │
+  │ adapter    ~/poros_rel/partD_24317f901/d6/runs/d6a
+  │ receipt    ~/poros_rel/partD_24317f901/d6/runs/d6a/receipt.json
+
+Continue with: poros eval <home>/poros_rel/partD_24317f901/d6/rec/a.yaml

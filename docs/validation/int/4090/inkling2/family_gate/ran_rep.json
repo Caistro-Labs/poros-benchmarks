@@ -1,0 +1,46 @@
+{
+ "run": "inkling2_loop_rep",
+ "path": "sequential",
+ "ran_path": "sequential",
+ "path_reason": "a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk",
+ "offload_reason": null,
+ "offload": null,
+ "fused_compute": false,
+ "moe_expert_compute": "fused",
+ "compute_reason": null,
+ "moe_expert_cache_gib": 5.802,
+ "moe_expert_cache_reason": "sized to this GPU: 22.94 GiB this process may hold - 11.40 GiB reserved peak - 2.13 GiB for longer updates - 4.59 GiB margin",
+ "nf4_dequant_cache_mb": null,
+ "setup": {
+  "quantization": "nf4",
+  "block_size": null,
+  "steps": 8,
+  "path": "sequential",
+  "path_reason": "a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk",
+  "offload_embeddings_and_head": false,
+  "fused_compute": false,
+  "moe_expert_compute": "fused",
+  "expert_optimizer": {
+   "cuda:0": {
+    "path": "kernel"
+   }
+  },
+  "released_decoder": {
+   "path": "kernel",
+   "why": "the Triton decoder gives the torch decoder's bits on this card (checked over every code and scale byte)"
+  },
+  "torch_num_threads": 16
+ },
+ "support": null,
+ "model_type": null,
+ "schema": "poros.train.v1",
+ "spec": [
+  "ran=sequential",
+  "path_reason~a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk",
+  "offload=none",
+  "moe=fused",
+  "reason=none"
+ ],
+ "fails": [],
+ "pass": true
+}

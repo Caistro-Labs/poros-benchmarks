@@ -1,0 +1,1 @@
+REFUSED {"rc": 2, "code": "E_CONFIG", "message": "path: efficient trains block-major, which cannot give the sequential loop's update with a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk. Set path: sequential, or leave path unset.", "steps": 0, "fails": [], "pass": true}

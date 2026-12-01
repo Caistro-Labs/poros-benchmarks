@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "base": {
+    "fingerprint": "6cf74c87a4e7e6cd5029e8dac985c4db1b8fac5e8d1350fbf8f07a3cbc11138a",
+    "files": 1,
+    "bytes": 19526019168
+  },
+  "dataset": {
+    "sha256": "6c8609d5be3172802c5ebb0c8499e8e794ad1a448648e7110e45138a68539fb5",
+    "bytes": 5583113
+  }
+}

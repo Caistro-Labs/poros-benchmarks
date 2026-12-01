@@ -1,0 +1,9 @@
+REF <home>/poros_rel/partD_24317f901/e/runs/e0_unset: 496 lora_B tensors, 240 in linear_attn modules, 256 others; elements 62464000
+linear_attn module kinds: ['in_proj_a', 'in_proj_b', 'in_proj_qkv', 'in_proj_z', 'out_proj']
+other module kinds: ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj']
+<home>/poros_rel/partD_24317f901/e/runs/e0_windowed vs REF [all]: elements 62464000, both nonzero 62463999, same sign 59789323 (0.957181 of both-nonzero), zero in REF 0, zero in OTHER 1, cosine 0.916081, |REF| 0.158922, |OTHER| 0.158922
+<home>/poros_rel/partD_24317f901/e/runs/e0_windowed vs REF [gated-deltanet (linear_attn)]: elements 16588800, both nonzero 16588800, same sign 15845026 (0.955164 of both-nonzero), zero in REF 0, zero in OTHER 0, cosine 0.912299, |REF| 0.0817633, |OTHER| 0.0817642
+<home>/poros_rel/partD_24317f901/e/runs/e0_windowed vs REF [other modules]: elements 45875200, both nonzero 45875199, same sign 43944297 (0.957910 of both-nonzero), zero in REF 0, zero in OTHER 1, cosine 0.917447, |REF| 0.132497, |OTHER| 0.132497
+<home>/poros_rel/partD_24317f901/e/runs/e0_kernel vs REF [all]: elements 62464000, both nonzero 62464000, same sign 59079309 (0.945814 of both-nonzero), zero in REF 0, zero in OTHER 0, cosine 0.893403, |REF| 0.158922, |OTHER| 0.158909
+<home>/poros_rel/partD_24317f901/e/runs/e0_kernel vs REF [gated-deltanet (linear_attn)]: elements 16588800, both nonzero 16588800, same sign 15660326 (0.944030 of both-nonzero), zero in REF 0, zero in OTHER 0, cosine 0.890090, |REF| 0.0817633, |OTHER| 0.0817541
+<home>/poros_rel/partD_24317f901/e/runs/e0_kernel vs REF [other modules]: elements 45875200, both nonzero 45875200, same sign 43418983 (0.946459 of both-nonzero), zero in REF 0, zero in OTHER 0, cosine 0.894600, |REF| 0.132497, |OTHER| 0.132491

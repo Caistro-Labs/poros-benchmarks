@@ -1,0 +1,1 @@
+poros train thinkingmachines/Inkling-2-Mini --data <path> --recipe sft --rank 16 --block-size 1 lora_alpha=32 lora_dropout=0 per_device_batch_size=1 gradient_accumulation_steps=1 learning_rate=2e-5 --seq-len 128 --steps 16 --name lc101-pa2f752089-A --yes --json save_steps=8

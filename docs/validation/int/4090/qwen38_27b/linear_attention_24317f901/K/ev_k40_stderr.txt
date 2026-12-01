@@ -1,0 +1,15 @@
+▛▜ poros eval v1.0.1
+
+● Checked adapter
+  │ adapter   ~/poros_rel/diskq_24317f901/runs/k40
+  │ dataset   <home>/poros_rel/partD_24317f901/e/data/heldout32.jsonl
+
+path: sequential: the check turned down efficient: an estimate puts it past this GPU's memory
+Gated DeltaNet layers will use the kernel instead of the reference (kept from the checkpoint's run: kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 18s
+● Evaluated  50s
+  │ eval_loss            1.1845
+  │ eval_perplexity      3.2690
+  │ scored           every token of the held-out rows

@@ -1,23 +1,23 @@
-▛▜ poros v1.0.0 · Qwen/Qwen3-30B-A3B-Instruct-2507 · Apple M4 10-core GPU 16GB
+▛▜ poros v1.0.1 · Qwen/Qwen3-30B-A3B-Instruct-2507 · Apple M4 10-core GPU 16GB
 
-● Checked cert-mac-moe-resume  run 1124-0008-5c02
+● Checked cert-mac-moe-resume  run 1130-1607-3946
   │ rank 16 · 128 tokens
   │ SFT · answers only · lr 2e-5
   │ output
-  │ <home>/runs/1124-0008-5c02
+  │ <home>/runs/1130-1607-3946
   │ weights   <disk>/poros-metal/hf
 
-● Loaded Qwen3-30B-A3B-Instruct-2507  6.4s
+● Loaded Qwen3-30B-A3B-Instruct-2507  6.5s
   │ MoE · 48 layers · 128 experts
-step 1/16  loss 7.2955  31.60 s/step  memory 6.8 GiB (peak 9.1)  eta 7m 54s
-step 3/16  loss 7.1012  18.28 s/step  memory 6.9 GiB (peak 9.1)  eta 4m 55s
-step 5/16  loss 7.0703  18.32 s/step  memory 6.9 GiB (peak 9.2)  eta 3m 50s
-step 7/16  loss 6.9744  18.32 s/step  memory 6.9 GiB (peak 9.2)  eta 3m 02s
-step 9/16  loss 7.0038  18.58 s/step  memory 6.9 GiB (peak 9.2)  eta 2m 19s
+step 1/16  loss 7.2955  31.79 s/step  memory 6.8 GiB (peak 9.0)  eta 7m 57s
+step 3/16  loss 7.1012  18.47 s/step  memory 6.8 GiB (peak 9.1)  eta 4m 57s
+step 5/16  loss 7.0703  18.40 s/step  memory 6.8 GiB (peak 9.1)  eta 3m 52s
+step 7/16  loss 6.9744  18.46 s/step  memory 6.8 GiB (peak 9.1)  eta 3m 03s
+step 9/16  loss 7.0038  18.76 s/step  memory 6.8 GiB (peak 9.1)  eta 2m 20s
 ○ Stopped after 9 steps
   │ saved
-  │ <home>/runs/1124-0008-5c02/checkpoint-8
+  │ <home>/runs/1130-1607-3946/checkpoint-8
   │           it holds all 9 steps
 
-Continue with: poros runs continue 1124-0008-5c02
-{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1124-0008-5c02/checkpoint-8 holds the run so far","hint":"poros runs continue 1124-0008-5c02","docs":"poros docs training checkpoints and resume"}}
+Continue with: poros runs continue 1130-1607-3946
+{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1130-1607-3946/checkpoint-8 holds the run so far","hint":"poros runs continue 1130-1607-3946","docs":"poros docs training checkpoints and resume"}}

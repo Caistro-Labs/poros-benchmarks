@@ -1,0 +1,11 @@
+family_gate: tree <home>/poros_rel/ink_101/val_src_9d47f8e86 -> <home>/poros_rel/ink_101/val_fg3
+start 2026-11-26T18:12:07Z
+PASS  env                                sha 9d47f8e86f8a dirty=0 {"gpu": "NVIDIA GeForce RTX 4090", "capability": [8, 9], "vram_gib": 23.52, "driver": "580.173.02", "torch": "2.14.1+cu130", "cuda": "13.0", "transformers": "5.22.2", "peft": "0.20.0", "bitsandbytes": "0.50.2", "triton": "3.8.0", "python": "3.12.3", "poros": "
+PASS  data                               6c8609d5be317280 <home>/poros_rel/ink_101/val_fg_models/oasst_long2400.jsonl
+--- inkling2_loop (thinkingmachines/Inkling-2-Mini @ 7a67ae23 snapshot 0) 2026-11-26T18:12:14Z
+PASS  inkling2_loop:fetch                FETCH cached <home>/poros_rel/ink_101/val_fg_models/thinkingmachines_Inkling-2-Mini__snapshot0
+PASS  inkling2_loop:check                model_type=inkling2_loop status=validated
+PASS  inkling2_loop:moe-ref              reference experts, sequential twice bitwise, digest 5cc7236601832a3c
+FAIL  inkling2_loop:moe-gate             not run (tier full, FG_CHECKS moeref): a looped decoder's row needs streamed==resident on this hardware
+end 2026-11-26T18:19:02Z
+FAILS=1

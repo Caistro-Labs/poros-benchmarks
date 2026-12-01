@@ -1,14 +1,13 @@
-▛▜ poros v1.0.0 · Qwen/Qwen2.5-7B-Instruct · Apple M4 10-core GPU 16GB
+▛▜ poros v1.0.1 · Qwen/Qwen2.5-7B-Instruct · Apple M4 10-core GPU 16GB
 
-● Checked cert-mac-7b-resume  run 1124-0017-70e1
+● Checked cert-mac-7b-resume  run 1130-1530-60d4
   │ rank 16 · 256 tokens
   │ SFT · answers only · lr 2e-5
-  │ output
-  │ <home>/runs/1124-0017-70e1
+  │ output    <home>/runs/1130-1530-60d4
   │ weights   <disk>/poros-metal/hf
   │ eval      2 rows held out  scored at the start, each checkpoint and the end
 
-● Loaded Qwen2.5-7B-Instruct  1.8s
+● Loaded Qwen2.5-7B-Instruct  2.1s
   │ dense · 28 layers
 ● Scored the base  held out 6.9573 · ends its answers 0 of 0
 step 1/16  loss 6.9821  5.69 s/step  memory 2.2 GiB (peak 4.3)  eta 1m 25s
@@ -17,8 +16,8 @@ step 7/16  loss 7.0002  5.64 s/step  memory 2.3 GiB (peak 4.4)  eta 51s
   warnings.warn(
 ○ Stopped after 9 steps
   │ saved
-  │ <home>/runs/1124-0017-70e1/checkpoint-8
+  │ <home>/runs/1130-1530-60d4/checkpoint-8
   │           it holds all 9 steps
 
-Continue with: poros runs continue 1124-0017-70e1
-{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1124-0017-70e1/checkpoint-8 holds the run so far","hint":"poros runs continue 1124-0017-70e1","docs":"poros docs training checkpoints and resume"}}
+Continue with: poros runs continue 1130-1530-60d4
+{"schema":"poros.error.v1","error":{"code":"E_JOB_CANCELLED","exit_code":7,"message":"stopped after step 9; <home>/runs/1130-1530-60d4/checkpoint-8 holds the run so far","hint":"poros runs continue 1130-1530-60d4","docs":"poros docs training checkpoints and resume"}}

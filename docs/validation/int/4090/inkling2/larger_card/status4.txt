@@ -1,0 +1,8 @@
+2026-11-27T15:21:46Z DRIVE4 START; card: 0 MiB, compute apps: 0
+2026-11-27T15:21:46Z pass B: the refused attempt's out/ -> out_refused_1520
+2026-11-27T15:21:46Z PASS B steps start (run_steps_attn2.sh)
+2026-11-27T15:34:51Z PASS B steps rc=1: FAILS=3
+2026-11-27T15:34:51Z pass A: step5a's stopped records -> step5a_ebs_stopped.*; store folder -> /opt/dlami/nvme/poros_val_a_sss
+2026-11-27T15:34:51Z PASS A steps 5 start (run_steps_5.sh)
+2026-11-27T15:40:34Z PASS A steps 5 rc=1: FAILS=2
+2026-11-27T15:40:34Z DRIVE_DONE

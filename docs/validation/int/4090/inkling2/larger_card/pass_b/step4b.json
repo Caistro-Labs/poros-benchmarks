@@ -1,0 +1,96 @@
+{
+  "schema": "poros.moe.absolute_gate.v1",
+  "model_id": "<home>/poros_val_b/hf/hub/models--thinkingmachines--Inkling-2-Mini/snapshots/7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+  "model_type": "inkling2_loop",
+  "loader": "streamed",
+  "store": "ram",
+  "load_host_rss_high_water_bytes": 43723218944,
+  "arch": {
+    "hidden_size": 2304,
+    "moe_intermediate_size": 1152,
+    "num_hidden_layers": 24,
+    "num_experts": 128,
+    "num_experts_per_tok": 8
+  },
+  "rejected_today": {
+    "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+    "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+  },
+  "steps": 4,
+  "seq_len": 512,
+  "lr": 0.0002,
+  "lora_dropout": 0.05,
+  "seed": 1234,
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "12.0",
+    "total_memory_bytes": 102038896640,
+    "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887 MiB, 5, 16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2"
+  },
+  "one_layer_capacity_bytes": 525783040,
+  "parity": {
+    "losses_bitwise_equal": true,
+    "grad_norms_bitwise_equal": true,
+    "adapter_weights_bitwise_equal": true,
+    "max_abs_loss_diff": 0.0,
+    "passed": true
+  },
+  "speed": {
+    "streamed_sec_per_step": 4.091890078250003,
+    "resident_sec_per_step": 2.549669896250066,
+    "streamed_over_resident": 1.6048705302079151,
+    "streamed_peak_vram_bytes": 10617449984,
+    "resident_peak_vram_bytes": 24834707968
+  },
+  "quality": {
+    "eval_ce_streamed": 23.264284133911133,
+    "eval_ce_resident": 23.264284133911133,
+    "eval_ce_bitwise_equal": true,
+    "passed": true
+  },
+  "streamed": {
+    "report": {
+      "guarantee": "experimental_moe_streamed",
+      "streamed": true,
+      "dense_streamed": true,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": [
+        "This run is outside the validated poros.moe configuration (a validated MoE architecture loaded in bf16, the built-in NF4 store and residency, streamed, dense layers streamed on CUDA), so no validated_bitwise guarantee applies. Its parity claim is streamed-vs-resident bitwise equality (0.00e+00) as proven by poros.moe.gates on this run's configuration."
+      ]
+    },
+    "losses": [
+      23.08373260498047,
+      23.086040496826172,
+      23.083524703979492,
+      23.07964324951172
+    ],
+    "eval_loss": 23.264284133911133,
+    "sec_per_step": 4.091890078250003,
+    "peak_vram_bytes": 10617449984,
+    "capacity_bytes": 525783040
+  },
+  "resident": {
+    "report": {
+      "guarantee": "resident_reference",
+      "streamed": false,
+      "dense_streamed": false,
+      "experts_quantized": 3072,
+      "blocks_installed": 24,
+      "warnings": []
+    },
+    "losses": [
+      23.08373260498047,
+      23.086040496826172,
+      23.083524703979492,
+      23.07964324951172
+    ],
+    "eval_loss": 23.264284133911133,
+    "sec_per_step": 2.549669896250066,
+    "peak_vram_bytes": 24834707968,
+    "capacity_bytes": 0
+  },
+  "passed": true
+}

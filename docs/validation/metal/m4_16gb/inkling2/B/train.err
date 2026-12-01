@@ -1,0 +1,33 @@
+W1128 09:15:37.241000 88274 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+○ Note inkling2_loop runs on your own assertion
+  │ no parity guarantee applies to this run
+▛▜ poros v1.0.1 · thinkingmachines/Inkling-2-Mini · Apple M4 10-core GPU 16GB
+
+● Checked lc101-inkval-B  run 1128-0910-d714
+  │ rank 16 · 128 tokens
+  │ SFT · every token · lr 2e-5
+  │ output    <path>
+  │ weights   <path>
+  │ resume    <path>
+
+● Loaded Inkling-2-Mini  7.4s
+  │ MoE · 24 layers · 128 experts
+● Resumed after step 9/16
+step 10/16  loss 1.5282  39.78 s/step  memory 7.7 GiB (peak 9.5)  eta 3m 59s
+step 11/16  loss 1.4517  30.02 s/step  memory 7.7 GiB (peak 9.5)  eta 2m 55s
+step 12/16  loss 1.3947  30.40 s/step  memory 7.7 GiB (peak 9.5)  eta 2m 14s
+step 14/16  loss 1.3678  30.57 s/step  memory 7.7 GiB (peak 9.5)  eta 1m 04s
+step 16/16  loss 1.3209  30.26 s/step  memory 7.7 GiB (peak 9.5)
+
+● Trained 7 steps · SFT  3m 51s
+  │ final loss 1.3583
+  │
+  │ peak       ━━━━━━━━━───────  9.5 GiB of 16.0 GiB
+  │ speed      4 tok/s
+  │
+  │ adapter    <path>
+  │ receipt    <path>
+
+Continue with: poros export 1128-0910-d714
+No rows were held out: `poros eval 1128-0910-d714 --data FILE` scores a file of yours.
+Keep it as a recipe: poros recipes save last

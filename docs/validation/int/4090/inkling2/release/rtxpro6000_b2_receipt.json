@@ -1,0 +1,43 @@
+{
+  "arch": "MoE \u00b7 24 layers \u00b7 128 experts",
+  "config": {
+    "block_size": null,
+    "dataset": "<home>/poros_rc/data/chats_train.jsonl",
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_seq_length": 1024,
+    "max_steps": 200,
+    "per_device_batch_size": 1,
+    "quantization": "nf4"
+  },
+  "final_loss": 0.9645345062017441,
+  "finished_at": "2026-11-27T21:18:13+00:00",
+  "gpu": {
+    "name": "RTX PRO 6000 Blackwell Server Edition",
+    "total_gb": 102.04
+  },
+  "host_staging": {
+    "budget_basis": "no ceiling found",
+    "granted_bytes": 17448304640,
+    "mode": "pinned",
+    "pinned_budget_bytes": null,
+    "refusals": 0
+  },
+  "kind": "poros.train.receipt",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "output_dir": "<home>/poros_rc/home_q/runs/1127-2054-ba20",
+  "peak_host_ram_gb": 41.957,
+  "peak_vram_allocated_gb": 26.554,
+  "peak_vram_reserved_gb": 27.179,
+  "poros": "1.0.1",
+  "recipe": "SFT",
+  "run": "a23bf592",
+  "s_per_step": 5.5179,
+  "simulated": false,
+  "steps": 200,
+  "tokens_per_sec": 404.76,
+  "version": 1,
+  "wall_s": 1352.9
+}

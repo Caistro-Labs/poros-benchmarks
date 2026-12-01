@@ -1,0 +1,54 @@
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+○ path: sequential
+  │ a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk
+▛▜ poros v1.0.1 · thinkingmachines/Inkling-2-Mini · A10G 22.1 GiB
+
+● Checked inkling-2-mini-chats_train-1128  run 1128-0003-55ec
+  │ nf4 · rank 16 · seq 1024
+  │ SFT · answers only · lr 2e-4
+  │ output    <work>/home_32gb/runs/1128-0003-55ec
+
+[transformers] You are using a model of type `inkling2_loop` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+path: sequential: a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk
+422 checkpoint tensors are not in the model and left unread, as the standard load leaves them: 'model.visual.backbone.embeddings.class_embedding', 'model.visual.backbone.embeddings.cls_position_embedding', 'model.visual.backbone.embeddings.patch_embedding.weight', 'model.visual.backbone.embeddings.position_embedding', 'model.visual.backbone.layers.0.ln_1.bias', ...
+● Loaded Inkling-2-Mini  1m 33s
+  │ MoE · 24 layers · 128 experts
+○ placement
+  │ decided again after the download: with the model's tokenizer here, the data's rows are proven to reach max_seq_length, so the check placed the run for rows that long
+step 1/20  loss 1.9930  50.93 s/step  vram 5.5 GiB (peak 6.7)  eta 16m 08s
+step 2/20  loss 1.6115  41.27 s/step  vram 5.5 GiB (peak 9.1)  eta 13m 50s
+MoE expert cache 4.94 GiB, sized on update 2 (sized to this GPU: 21.56 GiB this process may hold - 10.82 GiB reserved peak - 2.48 GiB for longer updates - 4.31 GiB margin)
+step 4/20  loss 1.4415  28.48 s/step  vram 10.9 GiB (peak 14.5)  eta 10m 01s
+step 6/20  loss 1.1659  28.92 s/step  vram 10.9 GiB (peak 14.5)  eta 8m 05s
+step 8/20  loss 1.0864  29.08 s/step  vram 10.9 GiB (peak 14.5)  eta 6m 38s
+step 10/20  loss 0.9574  28.92 s/step  vram 10.9 GiB (peak 14.5)  eta 5m 24s
+step 12/20  loss 0.9481  28.63 s/step  vram 10.9 GiB (peak 14.5)  eta 4m 14s
+step 14/20  loss 1.1030  28.63 s/step  vram 10.9 GiB (peak 14.5)  eta 3m 08s
+step 16/20  loss 1.2243  28.82 s/step  vram 10.9 GiB (peak 14.5)  eta 2m 04s
+step 18/20  loss 1.2416  28.75 s/step  vram 10.9 GiB (peak 14.6)  eta 1m 02s
+step 20/20  loss 1.0341  28.96 s/step  vram 10.9 GiB (peak 14.6)
+
+  ╭─ Trained ───────────────────────────────────────────────────────── 20 steps · SFT · 10m 32s ─╮
+  │                                                                      final loss              │
+  │                                                                      0.8071  ↓ 60%           │
+  │    2 ▄                                                               from 1.9930             │
+  │      █▆                                                                                      │
+  │      ███▃▂▃▄▃▃▂▁        ▂▁              ▂▁    ▂▄▄▄▄▃▁ ▁▁▂▂           vram 14.6 GiB peak      │
+  │    1 ████████████▇▆▅▄▃▆███▆▂     ▁▃▃▃▃▅▇██▇▅▅██████████████▇▅▃▂      ram  29.4 GiB peak      │
+  │      ████████████████████████▇▅▅▇█████████████████████████████████▇                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │    0 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                              10                           20                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      75 tok/s
+  │
+  │ adapter    <work>/home_32gb/runs/1128-0003-55ec
+  │ receipt    <work>/home_32gb/runs/1128-0003-55ec/receipt.json
+
+Continue with: poros export 1128-0003-55ec
+No rows were held out: `poros eval 1128-0003-55ec --data FILE` scores a file of yours.
+Keep it as a recipe: poros recipes save last
+{"schema":"poros.train.v1","learned":null,"output_dir":"<work>/home_32gb/runs/1128-0003-55ec","events":"<work>/home_32gb/runs/1128-0003-55ec/events.jsonl","metrics":{"device":"cuda:0","total_steps":20,"final_loss":0.8070590607821941,"loss_history":[1.9930089861154556,1.229892261326313,1.3294327221810818,1.2134880013763905,1.0835256800055504,0.9733543060719967,1.2949652709066868,0.866449860855937,0.689616659656167,0.9626058042049408,0.9396693259477615,1.2823223359882832,0.9796743728220463,1.3509766608476639,1.3470054864883423,1.1615000665187836,1.2711167223751545,1.0773291438817978,0.8535068593919277,0.8070590607821941],"grad_norm_history":[2.3590712547302246,0.552829384803772,0.5526427626609802,0.7126699686050415,0.5427327752113342,0.3086743652820587,0.4344344139099121,0.33985552191734314,0.2709474563598633,0.6105144023895264,0.5057101845741272,0.6412317752838135,0.36238908767700195,0.451904296875,0.37023526430130005,0.42107075452804565,0.5339587926864624,0.33156922459602356,0.32641351222991943,0.4222160279750824],"eval_history":[],"total_time_s":611.9983181619999,"step_time_history":[50.92898875900005,41.268779096,29.45259016500006,28.481294778999995,28.862200877999953,28.920309039000017,28.542221664999943,29.077055417999986,29.340209623000078,28.917276943000047,28.70488980999994,28.627329076000024,28.79876905200001,28.630984821000084,28.64705833899984,28.824616145999926,29.168702821999887,28.747876597999948,29.1001713390001,28.956993794000027],"vram_alloc_history_mb":[5932.117504,5932.117504,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896,11736.144896],"avg_vram_allocated_mb":11155.742156799999,"avg_step_time_ms":30599.915908099996,"steps_per_sec":0.03267982836957057,"tokens_processed":45754,"tokens_per_sec":74.76164336106659,"peak_vram_allocated_gb":15.656644608,"peak_vram_reserved_gb":20.375928832,"torch_num_threads":4,"quantization":"nf4","block_size":null,"adapter_backend":"native","adapter_summary":null},"run":"1128-0003-55ec","command":"poros train thinkingmachines/Inkling-2-Mini --data <work><path> --steps 20 --seq-len 1024 --rank 16 --name inkling-2-mini-chats_train-1128 eval_split=0 logging_steps=1","next":[],"plan":null,"from":null,"support":null,"model_type":null}
+MAXRSS_CHILDREN_KB 30775424 MAJFLT_CHILDREN 26103

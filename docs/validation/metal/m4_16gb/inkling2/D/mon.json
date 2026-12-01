@@ -1,0 +1,1 @@
+{"rc": 0, "wall_s": 760, "swap_base_mb": 2119, "swap_peak_mb": 4701, "swap_growth_mb": 2582, "pressure_peak": 2, "pressure_critical_s": 0, "stopped": "", "timeout_s": 5400, "seq": 512, "steps_asked": 16, "extra": "--unvalidated", "env": "", "model": "thinkingmachines/Inkling-2-Mini", "commit": "58ca8ddbb5343a34c75a680e48877ee5d080b351"}

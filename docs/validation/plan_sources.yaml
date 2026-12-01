@@ -2142,3 +2142,242 @@
     peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
     peak_host_ram: {ptr: /peak_host_ram_gb, unit: GB}
     s_per_step: {ptr: /s_per_step, unit: s}
+
+- id: inkling-2-mini-rtx4090-chats-default
+  receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_receipt.json
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), the data's 1,024 tokens",
+         note: "the plain command on commit 58ca8ddbb534 (the 1.0.1 certification candidate; b2-cell, CELL_RUN=1), POROS_INKLING_ATTENTION unset: the card's check decided fused, path kernel (ran_compute.inkling_attention); 20 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    # peak_host_ram: what the run took from a machine with 32 GiB of RAM; the method is in the receipt it
+    # points at (a method on this field would reach poros.plan.make's other-GPU host figure, which sets its own)
+    peak_host_ram: {ptr: /taken_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/release/g5_q1_host.json}
+    s_per_step: {ptr: /median_s_updates_3_on, unit: s, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_summary.json,
+                 method: "the median of updates 3..20 (rtx4090_b2cell_summary.json, from rtx4090_b2cell_events.jsonl): updates 1 and 2 size the MoE expert cache"}
+    # The cache grew to what this card left free (poros.plan._grows_to_card): the VRAM the
+    # process could hold when it was sized, and the size it reached.
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB,
+                  receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB,
+                        receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2cell_config.resolved.json}
+
+- id: inkling-2-mini-rtx4090-chats-512
+  receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_receipt.json
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), --seq-len 512",
+         note: "the plain command on commit 58ca8ddbb534 (the 1.0.1 certification candidate; b2-512, --seq-len 512), POROS_INKLING_ATTENTION unset: the card's check decided fused, path kernel (ran_compute.inkling_attention); 20 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    # peak_host_ram: what the run took from a machine with 32 GiB of RAM; the method is in the receipt it
+    # points at (a method on this field would reach poros.plan.make's other-GPU host figure, which sets its own)
+    peak_host_ram: {ptr: /taken_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/release/g5_q2_host.json}
+    s_per_step: {ptr: /median_s_updates_3_on, unit: s, receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_summary.json,
+                 method: "the median of updates 3..20 (rtx4090_b2512_summary.json, from rtx4090_b2512_events.jsonl): updates 1 and 2 size the MoE expert cache"}
+    # The cache grew to what this card left free (poros.plan._grows_to_card): the VRAM the
+    # process could hold when it was sized, and the size it reached.
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB,
+                  receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB,
+                        receipt: docs/validation/int/4090/inkling2/release/rtx4090_b2512_config.resolved.json}
+# Inkling 2 Mini on an RTX 4090 with part of its memory held back by another process
+# (docs/validation/int/4090/inkling2/small_card/README.md): the same settings as the two cells
+# above, measured with less free. Each records the VRAM its run could hold (vram_budget) and the
+# expert cache it ended with; it plans only a card with at least that much free
+# (poros.plan.cells.HELD_BACK).
+- id: inkling-2-mini-rtx4090-chats-512-free14.81
+  receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_receipt.json
+  memory_held_back: true
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), --seq-len 512",
+         note: "an RTX 4090 with memory held back by another process, 15,902 MiB free (nvidia-smi); the command with --force on commit d0686f94a, POROS_INKLING_ATTENTION unset; 8 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s1_16g_512_config.resolved.json}
+- id: inkling-2-mini-rtx4090-chats-512-free10.81
+  receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_receipt.json
+  memory_held_back: true
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), --seq-len 512",
+         note: "an RTX 4090 with memory held back by another process, 11,806 MiB free (nvidia-smi); the command with --force on commit d0686f94a, POROS_INKLING_ATTENTION unset; 8 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s3_12g_512_config.resolved.json}
+- id: inkling-2-mini-rtx4090-chats-default-free14.81
+  receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_receipt.json
+  memory_held_back: true
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), --seq-len 1024",
+         note: "an RTX 4090 with memory held back by another process, 15,902 MiB free (nvidia-smi); the command with --force on commit d0686f94a, POROS_INKLING_ATTENTION unset; 8 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s2_16g_1024_config.resolved.json}
+- id: inkling-2-mini-rtx4090-chats-default-free10.81
+  receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_receipt.json
+  memory_held_back: true
+  key:
+    model: {ptr: /model}
+    quantization: {ptr: /config/quantization}
+    seq_len: {ptr: /config/max_seq_length}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    grad_accum: {ptr: /config/gradient_accumulation_steps}
+    lora_rank: {ptr: /config/lora_rank}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    fused_compute: false  # a MoE run: no dense fused compute
+    offload: false        # config.resolved.json: offload_embeddings_and_head unset, decided off (events.jsonl setup)
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    dequant_cache: null
+    host_inputs: {ptr: /offload_suffix_inputs_to_cpu, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+    attention: math       # the dense attention kernel field: a MoE run's key says math
+    loss: chunked         # a looped decoder's chunked soft-capped loss (ran_compute.softcap_loss)
+    head: full
+    pair: false           # one chat row a pass (the sft recipe)
+    looped_attention: {ptr: /ran_compute/inkling_attention/mode, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "the oasst1 chats of the 4090 kit (chats_train.jsonl), --seq-len 1024",
+         note: "an RTX 4090 with memory held back by another process, 11,806 MiB free (nvidia-smi); the command with --force on commit d0686f94a, POROS_INKLING_ATTENTION unset; 8 updates"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    vram_budget: {ptr: /ran_compute/moe_expert_cache_reason, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json,
+                  match: "([0-9.]+) GiB this process may hold"}
+    expert_cache_size: {ptr: /ran_compute/moe_expert_cache_gib, unit: GiB, receipt: docs/validation/int/4090/inkling2/small_card/s4_12g_1024_config.resolved.json}

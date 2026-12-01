@@ -1,0 +1,38 @@
+W1128 09:01:59.087000 77226 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+○ Note inkling2_loop runs on your own assertion
+  │ no parity guarantee applies to this run
+▛▜ poros v1.0.1 · thinkingmachines/Inkling-2-Mini · Apple M4 10-core GPU 16GB
+
+● Checked lc101-inkval-A  run 1128-0901-344e
+  │ rank 16 · 128 tokens
+  │ SFT · every token · lr 2e-5
+  │ output    <path>
+  │ weights   <path>
+
+● Loaded Inkling-2-Mini  7.1s
+  │ MoE · 24 layers · 128 experts
+step 1/16  loss 1.5070  38.70 s/step  memory 7.4 GiB (peak 9.1)  eta 9m 40s
+step 3/16  loss 1.3843  29.73 s/step  memory 7.5 GiB (peak 9.3)  eta 7m 06s
+step 4/16  loss 1.4648  30.15 s/step  memory 7.5 GiB (peak 9.3)  eta 6m 26s
+step 6/16  loss 1.3993  29.88 s/step  memory 7.5 GiB (peak 9.3)  eta 5m 13s
+step 7/16  loss 1.3895  30.17 s/step  memory 7.5 GiB (peak 9.3)  eta 4m 40s
+step 9/16  loss 1.3227  30.21 s/step  memory 7.5 GiB (peak 9.3)  eta 3m 36s
+● Saved checkpoint-8 (9 steps)  <path>
+step 10/16  loss 1.3777  31.12 s/step  memory 7.5 GiB (peak 10.4)  eta 3m 05s
+step 11/16  loss 1.3746  30.30 s/step  memory 7.5 GiB (peak 10.4)  eta 2m 34s
+step 12/16  loss 1.3774  30.47 s/step  memory 7.5 GiB (peak 10.4)  eta 2m 03s
+step 14/16  loss 1.3678  30.46 s/step  memory 7.5 GiB (peak 10.4)  eta 1m 01s
+step 16/16  loss 1.3209  30.15 s/step  memory 7.5 GiB (peak 10.4)
+
+● Trained 16 steps · SFT  8m 18s
+  │ final loss 1.3738
+  │
+  │ peak       ━━━━━━━━━━──────  10.4 GiB of 16.0 GiB
+  │ speed      4 tok/s
+  │
+  │ adapter    <path>
+  │ receipt    <path>
+
+Continue with: poros export 1128-0901-344e
+No rows were held out: `poros eval 1128-0901-344e --data FILE` scores a file of yours.
+Keep it as a recipe: poros recipes save last

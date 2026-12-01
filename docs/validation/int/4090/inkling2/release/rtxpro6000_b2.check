@@ -1,0 +1,9 @@
+ok   cuda_expandable_segments true: True
+ok   attention default: fused on the kernel: {'mode': 'fused', 'path': 'kernel', 'why': 'verified on cuda:0 (bfloat16, head_dim=128, block_d=128)', 'default': None}
+ok   moe_expert_format released: released
+ok   losses and grad norms finite: 200 step events
+ok   200 updates: {'receipt steps': 200, 'step events': 200}
+record expert cache line: MoE expert cache 14.59 GiB, sized on update 2 (every expert (14.59 GiB) is cached: 94.01 GiB this process may hold - 10.64 GiB reserved peak - 2.48 GiB for longer updates - 18.80 GiB margin)
+record s per update: median of updates 3.. 5.43 (first two [14.7, 10.8]); updates 200
+record peaks: allocated 26.554 GiB, reserved 27.179 GiB, host 41.957 GB; losses first 1.9592872932553291 last 0.9645345062017441
+VERDICT PASS

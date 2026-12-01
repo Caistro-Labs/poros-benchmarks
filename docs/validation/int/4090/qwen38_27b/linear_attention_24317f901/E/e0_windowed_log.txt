@@ -1,0 +1,30 @@
+○ estimate
+  │ no measured run matches efficient, block 4, tables on the GPU, saved inputs on the GPU, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked e0_windowed.yaml  config
+  │ nf4 · block 4 · rank 16 · seq 1024 · efficient path
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/partD_24317f901/e/runs/e0_windowed
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 10s
+  │ dense · 64 layers · 16 blocks
+step 1/1  loss 1.1765  42.68 s/step  vram 11.2 GiB (peak 18.5)
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+
+● Trained 1 step · classic  53s
+  │ final loss 1.1765  from 1.1765  ·  ↓ 0%
+  │
+  │ peak vram  ━━━━━━━━━━━━━───  18.5 GiB of 23.5 GiB
+  │ peak ram   ━━━━━───────────  19.7 GiB of 60 GiB
+  │ speed      192 tok/s
+  │
+  │ adapter    ~/poros_rel/partD_24317f901/e/runs/e0_windowed
+  │ receipt    ~/poros_rel/partD_24317f901/e/runs/e0_windowed/receipt.json
+
+Continue with: poros eval <home>/poros_rel/partD_24317f901/e/rec/e0_windowed.yaml
+{"schema":"poros.train.v1","learned":null,"output_dir":"<home>/poros_rel/partD_24317f901/e/runs/e0_windowed","events":"<home>/poros_rel/partD_24317f901/e/runs/e0_windowed/events.jsonl","metrics":{"device":"cuda:0","total_steps":1,"final_loss":1.1765018701553345,"loss_history":[1.1765018701553345],"grad_norm_history":[1.036464810371399],"eval_history":[],"total_time_s":42.68178968131542,"step_time_history":[42.68178968131542],"vram_alloc_history_mb":[12026.817024],"avg_vram_allocated_mb":12026.817024,"avg_step_time_ms":42681.78968131542,"steps_per_sec":0.023429195623391692,"tokens_processed":8192,"tokens_per_sec":191.93197054682474,"peak_vram_allocated_gb":19.83128832,"peak_vram_reserved_gb":22.825402368,"torch_num_threads":16,"quantization":"nf4","block_size":4,"adapter_backend":"peft","adapter_summary":{"backend":"peft","target_module_names":"all-linear","trainable_param_count":116727808,"total_param_count":14837448192}},"run":null,"command":null,"next":[],"plan":null,"from":null,"support":null,"model_type":null}

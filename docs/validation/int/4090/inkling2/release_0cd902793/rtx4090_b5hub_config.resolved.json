@@ -1,0 +1,188 @@
+{
+  "trained_with": "sft",
+  "data_shape": "chats",
+  "model_name_or_path": "thinkingmachines/Inkling-2-Mini",
+  "quantization": "nf4",
+  "torch_dtype": "bfloat16",
+  "block_size": null,
+  "freeze_embeddings": true,
+  "freeze_lm_head": true,
+  "preserve_rng_state": true,
+  "blockwise_arch_check": "error",
+  "startup_parity_selfcheck": "off",
+  "deterministic": true,
+  "fill_uninitialized_memory": false,
+  "group_by_length": false,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.0,
+  "lora_target_modules": null,
+  "lora_bias": "none",
+  "learning_rate": 0.0002,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-08,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "warmup_steps": 100,
+  "lr_scheduler": "cosine",
+  "num_epochs": 2,
+  "per_device_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "max_steps": 8,
+  "max_seq_length": 1024,
+  "seed": 42,
+  "resolved_base_model_path": null,
+  "model_revision": null,
+  "nf4_load_strategy": "auto",
+  "enable_prefetch": true,
+  "store": "ram",
+  "moe_expert_compute": null,
+  "moe_expert_grouping": null,
+  "moe_expert_format": "released",
+  "moe_expert_cache_gib": null,
+  "store_path": null,
+  "store_options": {},
+  "store_package": null,
+  "sss_ram": 4294967296,
+  "offload_suffix_inputs_to_cpu": false,
+  "dataset": "<home>/poros_rel/ink_101/frozen_data/chats_train.jsonl",
+  "recipe": "auto",
+  "loop": null,
+  "train_on": "answers",
+  "dpo_beta": 0.1,
+  "init_adapter": null,
+  "eval_dataset": null,
+  "eval_split": 0.0,
+  "eval_rows": 0,
+  "output_dir": "<home>/poros_rel/ink_P2/c_home_hub/runs/1129-0754-af35",
+  "save_steps": 500,
+  "eval_steps": 500,
+  "eval_checkpoints": true,
+  "logging_steps": 1,
+  "save_total_limit": 3,
+  "progress": true,
+  "push_to_hub": false,
+  "hub_model_id": null,
+  "adapter_backend": "native",
+  "adapter_runtime": "auto",
+  "bf16_forward_math_mode": "auto",
+  "path": "sequential",
+  "path_reason": "a decoder that reruns its middle layers once per loop pass (Inkling 2 Mini), whose layer visits block-major order does not walk",
+  "ran_path": "sequential",
+  "resident_blocks": 0,
+  "offload_embeddings_and_head": null,
+  "nf4_dequant_cache_mb": null,
+  "fused_compute": null,
+  "ran_compute": {
+    "moe_expert_compute": "fused",
+    "released_decoder": {
+      "path": "kernel",
+      "why": "the Triton decoder gives the torch decoder's bits on this card (checked over every code and scale byte)"
+    },
+    "fused_expert_check": {
+      "path": "fused",
+      "why": null,
+      "measured": {
+        "layer": {
+          "rel": {
+            "out": 0.004538984969258308,
+            "dx": 0.006333509460091591,
+            "dw": 0.003968988079577684,
+            "dA_gate_up": 0.005306846462190151,
+            "dB_gate_up": 0.005305209197103977,
+            "dA_down": 0.004547137301415205,
+            "dB_down": 0.00455150892958045
+          },
+          "row_max": {
+            "out": 0.0048843673430383205,
+            "dx": 0.006839466281235218,
+            "dw": 0.012549350969493389,
+            "dA_gate_up": 0.006817574147135019,
+            "dB_gate_up": 0.0059194709174335,
+            "dA_down": 0.00509247463196516,
+            "dB_down": 0.006286954041570425
+          },
+          "row_max_rms": {
+            "out": 0.005308386869728565,
+            "dx": 0.007900861091911793,
+            "dw": 0.006363948807120323,
+            "dA_gate_up": 0.01855413243174553,
+            "dB_gate_up": 0.018539678305387497,
+            "dA_down": 0.014872818253934383,
+            "dB_down": 0.014994723722338676
+          }
+        },
+        "one_expert": {
+          "rel": {
+            "out": 0.004542261362075806,
+            "dx": 0.006322972010821104,
+            "dw": 0.003796851262450218,
+            "dA_gate_up": 0.005324068944901228,
+            "dB_gate_up": 0.005267321597784758,
+            "dA_down": 0.004531418439000845,
+            "dB_down": 0.004537595435976982
+          },
+          "row_max": {
+            "out": 0.0048651546239852905,
+            "dx": 0.006819804199039936,
+            "dw": 0.012956351973116398,
+            "dA_gate_up": 0.005571430549025536,
+            "dB_gate_up": 0.0053467173129320145,
+            "dA_down": 0.004598942119628191,
+            "dB_down": 0.004631595220416784
+          },
+          "row_max_rms": {
+            "out": 0.005119706504046917,
+            "dx": 0.007978216744959354,
+            "dw": 0.006332323886454105,
+            "dA_gate_up": 0.006634857039898634,
+            "dB_gate_up": 0.006907310336828232,
+            "dA_down": 0.005583209451287985,
+            "dB_down": 0.005807692185044289
+          }
+        }
+      },
+      "bounds": {
+        "rel": 0.02,
+        "rel_fp64": 0.01,
+        "row_max": 0.05,
+        "row_floor": 0.1,
+        "row_floors": {}
+      },
+      "seconds": 0.428,
+      "decode_bytes_per_layer": 2038431744
+    },
+    "inkling_attention": {
+      "mode": "fused",
+      "mode_why": "inkling attention: fused by default because POROS_INKLING_ATTENTION is unset and the setup kernel check passed",
+      "path": "kernel",
+      "why": "verified on cuda:0 (bfloat16, head_dim=128, block_d=128)",
+      "device": "cuda:0",
+      "dtype": "bfloat16",
+      "head_dims": [
+        128
+      ]
+    },
+    "fused_compute": false,
+    "softcap_loss": true,
+    "softcap_loss_reason": "looped decoders use chunked soft-capped loss automatically on CUDA",
+    "moe_expert_cache_gib": 6.033,
+    "moe_expert_cache_reason": "sized to this GPU: 22.79 GiB this process may hold - 10.70 GiB reserved peak - 2.48 GiB for longer updates - 4.56 GiB margin",
+    "moe_visit_reuse": true,
+    "moe_visit_reuse_reason": "on: it holds 0.85 GiB through the run's full shape, within 7.11 GiB",
+    "expert_optimizer": {
+      "cuda:0": {
+        "path": "kernel"
+      }
+    }
+  },
+  "compute_reason": null,
+  "cuda_expandable_segments": true,
+  "packed_block_transfers": true,
+  "bf16_cuda_graph_blocks": false,
+  "debug_memory": false,
+  "trust_remote_code": false,
+  "attn_implementation": null,
+  "warmup_steps_effective": 1
+}

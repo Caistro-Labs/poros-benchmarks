@@ -1,0 +1,550 @@
+{
+ "what": "Long rows on a 16 GB M4 Mac with the chunked long-row paths, settings unset (the rule decides), the certified Mac shape: SFT, rank 16, alpha 32, dropout 0, one row a micro-batch, one micro-batch an update, block size 1, lr 2e-5, store ssd. Rows: 32 tatsu-lab/alpaca texts joined to more than 9,000 tokens, cut to the length; every update's tokens equal the length.",
+ "device_class": "apple-m4-10gpu-16gb",
+ "macos": "27.2.1",
+ "torch": "2.15.0",
+ "transformers": "5.20.2",
+ "rows_sha256": "d4e6e3f76f9ab8ed34909286794c26e047284cf9cf420b07dcff9a79f4c052d7",
+ "trained_means": "every update asked ran, and swap grew less than the watchdog's 2 GB stop",
+ "runs": [
+  {
+   "run": "d-g4-2048",
+   "model": "google/gemma-4-31B-it",
+   "seq": 2048,
+   "updates_asked": 3,
+   "updates_ran": 3,
+   "outcome": "trained",
+   "s_per_update": [
+    180.4,
+    180.84,
+    181.33
+   ],
+   "loss": [
+    2.7009,
+    2.4369,
+    2.8639
+   ],
+   "tokens": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "peak_vram_allocated_gb": 12.355,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 2048,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-g4-2176-force",
+   "model": "google/gemma-4-31B-it",
+   "seq": 2176,
+   "updates_asked": 2,
+   "updates_ran": 2,
+   "outcome": "trained",
+   "s_per_update": [
+    196.05,
+    192.45
+   ],
+   "loss": [
+    2.6626,
+    2.4347
+   ],
+   "tokens": [
+    2176.0,
+    2176.0
+   ],
+   "peak_vram_allocated_gb": 13.337,
+   "swap_growth_mb": 354,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 2048,
+   "error": null,
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-g4-2304-force",
+   "model": "google/gemma-4-31B-it",
+   "seq": 2304,
+   "updates_asked": 2,
+   "updates_ran": 2,
+   "outcome": "trained",
+   "s_per_update": [
+    206.59,
+    206.1
+   ],
+   "loss": [
+    2.6129,
+    2.4479
+   ],
+   "tokens": [
+    2304.0,
+    2304.0
+   ],
+   "peak_vram_allocated_gb": 13.468,
+   "swap_growth_mb": 997,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 2048,
+   "error": null,
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-g4-4096-force",
+   "model": "google/gemma-4-31B-it",
+   "seq": 4096,
+   "updates_asked": 2,
+   "updates_ran": 0,
+   "outcome": "did not train",
+   "s_per_update": [],
+   "loss": [],
+   "tokens": [],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 1270,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This length needs more than this Mac's GPU may hold at once at step 0."
+   },
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-1024-on",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 1024,
+   "updates_asked": 4,
+   "updates_ran": 4,
+   "outcome": "trained",
+   "s_per_update": [
+    84.22,
+    81.55,
+    82.3,
+    82.58
+   ],
+   "loss": [
+    1.4203,
+    1.4091,
+    1.2934,
+    1.1203
+   ],
+   "tokens": [
+    1024.0,
+    1024.0,
+    1024.0,
+    1024.0
+   ],
+   "peak_vram_allocated_gb": 9.846,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 1024,
+   "rows_per_chunk": 1024,
+   "error": null,
+   "forced": false,
+   "setting": "mac_long_rows=true",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-1024",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 1024,
+   "updates_asked": 4,
+   "updates_ran": 4,
+   "outcome": "trained",
+   "s_per_update": [
+    82.59,
+    80.6,
+    80.84,
+    80.93
+   ],
+   "loss": [
+    1.4203,
+    1.4091,
+    1.2934,
+    1.1203
+   ],
+   "tokens": [
+    1024.0,
+    1024.0,
+    1024.0,
+    1024.0
+   ],
+   "peak_vram_allocated_gb": 10.919,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "eager",
+   "loss_path": "chunked",
+   "queries_per_chunk": null,
+   "rows_per_chunk": 1024,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-2048",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 2048,
+   "updates_asked": 3,
+   "updates_ran": 3,
+   "outcome": "trained",
+   "s_per_update": [
+    168.07,
+    166.47,
+    167.04
+   ],
+   "loss": [
+    1.2466,
+    1.2562,
+    1.2025
+   ],
+   "tokens": [
+    2048.0,
+    2048.0,
+    2048.0
+   ],
+   "peak_vram_allocated_gb": 13.237,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 2048,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-3008",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 3008,
+   "updates_asked": 2,
+   "updates_ran": 1,
+   "outcome": "did not train",
+   "s_per_update": [
+    268.33
+   ],
+   "loss": [
+    1.3465
+   ],
+   "tokens": [
+    3008.0
+   ],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 653,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This Mac ran out of memory at step 0."
+   },
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-3072",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 3072,
+   "updates_asked": 2,
+   "updates_ran": 1,
+   "outcome": "did not train",
+   "s_per_update": [
+    277.05
+   ],
+   "loss": [
+    1.3639
+   ],
+   "tokens": [
+    3072.0
+   ],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 1798,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This length needs more than this Mac's GPU may hold at once at step 0."
+   },
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-4096-force",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 4096,
+   "updates_asked": 2,
+   "updates_ran": 0,
+   "outcome": "did not train",
+   "s_per_update": [],
+   "loss": [],
+   "tokens": [],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 1250,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This length needs more than this Mac's GPU may hold at once at step 0."
+   },
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q32-512-on",
+   "model": "Qwen/Qwen2.5-32B-Instruct",
+   "seq": 512,
+   "updates_asked": 4,
+   "updates_ran": 4,
+   "outcome": "trained",
+   "s_per_update": [
+    50.61,
+    42.04,
+    42.4,
+    42.33
+   ],
+   "loss": [
+    1.4036,
+    1.5538,
+    1.41,
+    1.3218
+   ],
+   "tokens": [
+    512.0,
+    512.0,
+    512.0,
+    512.0
+   ],
+   "peak_vram_allocated_gb": 8.698,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 512,
+   "error": null,
+   "forced": false,
+   "setting": "mac_long_rows=true",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-1024",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 1024,
+   "updates_asked": 4,
+   "updates_ran": 4,
+   "outcome": "trained",
+   "s_per_update": [
+    177.33,
+    172.76,
+    173.32,
+    175.58
+   ],
+   "loss": [
+    1.5259,
+    1.4685,
+    1.3944,
+    1.2414
+   ],
+   "tokens": [
+    1024.0,
+    1024.0,
+    1024.0,
+    1024.0
+   ],
+   "peak_vram_allocated_gb": 13.673,
+   "swap_growth_mb": 1287,
+   "past_watchdog_swap_stop": false,
+   "attention": "eager",
+   "loss_path": "chunked",
+   "queries_per_chunk": null,
+   "rows_per_chunk": 1024,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-128",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 128,
+   "updates_asked": 4,
+   "updates_ran": 4,
+   "outcome": "trained",
+   "s_per_update": [
+    69.59,
+    40.71,
+    40.93,
+    40.93
+   ],
+   "loss": [
+    1.911,
+    1.1528,
+    1.4133,
+    1.6055
+   ],
+   "tokens": [
+    128.0,
+    128.0,
+    128.0,
+    128.0
+   ],
+   "peak_vram_allocated_gb": 12.18,
+   "swap_growth_mb": 0,
+   "past_watchdog_swap_stop": false,
+   "attention": "eager",
+   "loss_path": "whole",
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-1472",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 1472,
+   "updates_asked": 2,
+   "updates_ran": 2,
+   "outcome": "trained",
+   "s_per_update": [
+    253.17,
+    251.4
+   ],
+   "loss": [
+    1.4282,
+    1.3186
+   ],
+   "tokens": [
+    1472.0,
+    1472.0
+   ],
+   "peak_vram_allocated_gb": 15.623,
+   "swap_growth_mb": 2301,
+   "past_watchdog_swap_stop": true,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 1024,
+   "error": null,
+   "forced": false,
+   "setting": "unset",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-1536-force",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 1536,
+   "updates_asked": 2,
+   "updates_ran": 2,
+   "outcome": "trained",
+   "s_per_update": [
+    266.75,
+    262.33
+   ],
+   "loss": [
+    1.4018,
+    1.3362
+   ],
+   "tokens": [
+    1536.0,
+    1536.0
+   ],
+   "peak_vram_allocated_gb": 14.322,
+   "swap_growth_mb": 1701,
+   "past_watchdog_swap_stop": false,
+   "attention": "chunked",
+   "loss_path": "chunked",
+   "queries_per_chunk": 512,
+   "rows_per_chunk": 1024,
+   "error": null,
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-2048-force",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 2048,
+   "updates_asked": 3,
+   "updates_ran": 0,
+   "outcome": "did not train",
+   "s_per_update": [],
+   "loss": [],
+   "tokens": [],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 852,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This length needs more than this Mac's GPU may hold at once at step 0."
+   },
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  },
+  {
+   "run": "d-q72-4096-force",
+   "model": "Qwen/Qwen2.5-72B-Instruct",
+   "seq": 4096,
+   "updates_asked": 2,
+   "updates_ran": 0,
+   "outcome": "did not train",
+   "s_per_update": [],
+   "loss": [],
+   "tokens": [],
+   "peak_vram_allocated_gb": null,
+   "swap_growth_mb": 1267,
+   "past_watchdog_swap_stop": false,
+   "attention": null,
+   "loss_path": null,
+   "queries_per_chunk": null,
+   "rows_per_chunk": null,
+   "error": {
+    "code": "E_OOM",
+    "message": "This length needs more than this Mac's GPU may hold at once at step 0."
+   },
+   "forced": true,
+   "setting": "--force",
+   "commit": "083b4a94ae4f96b07a1533af2f43db9d6557ffba"
+  }
+ ]
+}

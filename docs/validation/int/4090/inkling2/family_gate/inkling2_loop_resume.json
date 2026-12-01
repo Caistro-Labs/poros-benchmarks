@@ -1,0 +1,60 @@
+{
+ "full": "<home>/poros_rel/ink_101/val_fg2/runs/inkling2_loop_resA",
+ "resumed": "<home>/poros_rel/ink_101/val_fg2/runs/inkling2_loop_resB",
+ "from_step": 4,
+ "resumed_steps": [
+  5,
+  6,
+  7
+ ],
+ "full_steps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "steps_equal": true,
+ "last_step_equal": true,
+ "adapter_tensors": 288,
+ "adapter_keys_equal": true,
+ "adapter_unequal_n": 0,
+ "full_digest": "0bd50c1bff54095c144ef035e9699db689c8264011866dfd3691787015104e9c",
+ "resumed_digest": "0bd50c1bff54095c144ef035e9699db689c8264011866dfd3691787015104e9c",
+ "losses": {
+  "5": [
+   [
+    1.0258066654205322,
+    0.22756168246269226
+   ],
+   [
+    1.0258066654205322,
+    0.22756168246269226
+   ]
+  ],
+  "6": [
+   [
+    1.0414584875106812,
+    0.20762358605861664
+   ],
+   [
+    1.0414584875106812,
+    0.20762358605861664
+   ]
+  ],
+  "7": [
+   [
+    1.5801693201065063,
+    0.17533977329730988
+   ],
+   [
+    1.5801693201065063,
+    0.17533977329730988
+   ]
+  ]
+ },
+ "pass": true
+}

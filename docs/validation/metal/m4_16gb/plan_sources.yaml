@@ -734,3 +734,48 @@
       ptr: /s_per_step
       unit: s
       method: 6 steps
+- id: mac-inkling-2-mini-s128
+  receipt: docs/validation/metal/m4_16gb/receipts/inkling-2-mini-s128/receipt.json
+  key:
+    model:
+      ptr: /model
+    quantization:
+      ptr: /config/quantization
+    seq_len:
+      ptr: /config/max_seq_length
+    block_size: null
+    batch: 1
+    grad_accum:
+      ptr: /config/gradient_accumulation_steps
+    lora_rank:
+      ptr: /config/lora_rank
+    lora_dropout: 0.0
+    load_strategy: metal_ssd
+    selfcheck: false
+    entry: moe
+    gpu:
+      ptr: /gpu/name
+    loss: full
+    kept_layers:
+      ptr: /ran_compute/mac_kept_layers
+      receipt: docs/validation/metal/m4_16gb/receipts/inkling-2-mini-s128/config.resolved.json
+  fields:
+    peak_vram_allocated:
+      ptr: /peak_vram_allocated_gb
+      unit: GB
+      method: 100 steps
+    gpu_visible:
+      ptr: /data/vram_reserved_mb
+      unit: MB
+      receipt: docs/validation/metal/m4_16gb/receipts/inkling-2-mini-s128/events.jsonl
+      select:
+        event_type: step
+        step: 54
+      method: 100 steps
+    s_per_step:
+      ptr: /s_per_step
+      unit: s
+      method: 100 steps
+    load_time:
+      ptr: /load_s
+      unit: s

@@ -1,0 +1,51 @@
+○ path: sequential
+  │ the check turned down efficient: it is past this GPU's memory
+○ tables: host RAM
+  │ to leave GPU memory for training
+○ saved inputs: host RAM
+  │ keeping the sequential loop's saved block inputs on the GPU would leave under 2.4 GiB of GPU memory free, so they are kept in host RAM
+○ block_size: 2
+  │ with block_size 4, the run would either exceed GPU memory or leave under 2.4 GiB free, so Poros lowered it to 2
+○ estimate
+  │ no measured run matches sequential, block 2, tables in host RAM, saved inputs in host RAM, 1024 tokens, math attention; memory usage is a calibrated estimate
+▛▜ poros v1.0.1
+
+● Checked a_e3.yaml  config
+  │ nf4 · block 2 · rank 16 · seq 1024
+  │ classic · every token · lr 2e-5
+  │ output    ~/poros_rel/diskq_24317f901/runs/a_e
+  │ eval      none held out  this loop trains every row
+  │           to score held-out rows, give a file of them: eval_dataset, or --eval FILE; or recipe
+  │           sft (--recipe sft), which holds 5% of 40 rows or more out
+
+Gated DeltaNet layers will use the kernel instead of the reference (kernel: selected by POROS_LINEAR_ATTENTION), so this run will not be bitwise-equal to a reference run. The kernel is enabled when POROS_LINEAR_ATTENTION=kernel is set or when resuming or evaluating a kernel checkpoint.
+● Loaded 37561816e66b5b9153b1b64c10968c18c1e6f4a0  1m 03s
+  │ dense · 64 layers · 32 blocks
+step 1/3  loss 1.1760  37.92 s/step  vram 1.5 GiB (peak 7.3)  eta 1m 16s
+step 2/3  loss 1.1151  35.49 s/step  vram 1.5 GiB (peak 7.9)  eta 37s
+<home>/venv_poros/lib/python3.12/site-packages/peft/utils/save_and_load.py:438: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+● Saved checkpoint-1 (2 steps)  ~/poros_rel/diskq_24317f901/runs/a_e/checkpoint-1
+step 3/3  loss 1.2315  35.55 s/step  vram 1.5 GiB (peak 7.9)
+● Saved checkpoint-2 (3 steps)  ~/poros_rel/diskq_24317f901/runs/a_e/checkpoint-2
+
+  ╭─ Trained ─────────────────────────────────────────────────────── 3 steps · classic · 2m 07s ─╮
+  │                                                                      final loss              │
+  │                                                                  ▂▄  1.4643  ↑ 25%           │
+  │  1.4                                                        ▂▄▅▇███  from 1.1760             │
+  │                                                        ▂▄▅▇████████                          │
+  │                                                   ▂▄▅▇█████████████  vram 7.9 GiB peak       │
+  │  1.2 ▁▁                                      ▂▃▅▇██████████████████  ram  20.4 GiB peak      │
+  │      ████▇▇▆▆▅▅▄▄▃▃▂▂▁▁                 ▂▃▅▇███████████████████████                          │
+  │      █████████████████████▇▇▆▆▅▅▄▄▃▃▃▅▇████████████████████████████                          │
+  │  1.0 ██████████████████████████████████████████████████████████████                          │
+  │      ██████████████████████████████████████████████████████████████                          │
+  │      1                                                            3                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+
+  │ speed      226 tok/s
+  │
+  │ adapter    ~/poros_rel/diskq_24317f901/runs/a_e
+  │ receipt    ~/poros_rel/diskq_24317f901/runs/a_e/receipt.json
+
+Continue with: poros eval <home>/poros_rel/diskq_24317f901/rec/a_e3.yaml
