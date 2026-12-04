@@ -2464,3 +2464,32 @@
     peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
     peak_host_ram: {ptr: /peak_host_ram_gb, unit: GB}
     s_per_step: {ptr: /s_per_step, unit: s, receipt: docs/validation/int/4090/qwen4/plan/def4096/summary.json, method: the median of updates 2..N (the run's events.jsonl)}
+
+# Qwen4-35B-A3B-FP8 at 512 tokens, NF4 experts: the plain command on the RTX 4090 with another
+# process holding 7.6 GiB (15.5 GiB free, as a 16 GB card has), 4 updates at commit f6921efb0.
+# Memory only: four updates are mostly warm-up, so no step time is taken from it.
+- id: qwen4-35b-a3b-fp8-rtx4090-nf4-512
+  receipt: docs/validation/int/4090/qwen4/plan/def512/receipt.json
+  key:
+    model: {ptr: /model_name_or_path, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    quantization: {ptr: /quantization, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    seq_len: {ptr: /max_seq_length, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    grad_accum: {ptr: /gradient_accumulation_steps, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    lora_rank: {ptr: /lora_rank, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    offload: {ptr: /data/offload_embeddings_and_head, receipt: docs/validation/int/4090/qwen4/plan/def512/events.jsonl, select: {event_type: setup}}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/qwen4/plan/def512/config.resolved.json}
+  host: {os: Linux, harness: poros train, dataset: "32 oasst1 rows of about 14K tokens each, every row past the length",
+         note: "--seq-len 512; NF4 experts in RAM (the default); 15.5 GiB of the card free (another process held the rest)"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    peak_host_ram: {ptr: /peak_host_ram_gb, unit: GB}

@@ -1,0 +1,52 @@
+{
+  "arch": "MoE \u00b7 40 layers \u00b7 256 experts",
+  "block_inputs": {
+    "bytes_down": 2617245696,
+    "host_full": false,
+    "kept_on_device": 0,
+    "offloaded": 312,
+    "pageable_slabs": 0,
+    "slab_bytes": 2684354560,
+    "slabs": 10
+  },
+  "config": {
+    "block_size": null,
+    "dataset": "<home>/poros_rel/ink_101/data_long/oasst_long32.jsonl",
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-05,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_seq_length": 512,
+    "max_steps": 4,
+    "per_device_batch_size": 1,
+    "quantization": "nf4"
+  },
+  "final_loss": 1.882021188735962,
+  "finished_at": "2026-12-04T20:12:14+00:00",
+  "gpu": {
+    "name": "RTX 4090",
+    "total_gb": 25.25
+  },
+  "host_staging": {
+    "budget_basis": "no ceiling found",
+    "granted_bytes": 22548578304,
+    "mode": "pinned",
+    "pinned_budget_bytes": null,
+    "refusals": 0
+  },
+  "kind": "poros.train.receipt",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "output_dir": "<home>/poros_rel/q4cert/cap3/homes/c16_512/runs/1204-2008-fed1",
+  "peak_host_ram_gb": 35.457,
+  "peak_vram_allocated_gb": 15.485,
+  "peak_vram_reserved_gb": 16.05,
+  "poros": "1.0.2",
+  "recipe": "classic",
+  "run": "a4386727",
+  "s_per_step": 19.4348,
+  "simulated": false,
+  "steps": 4,
+  "tokens_per_sec": 210.76,
+  "version": 1,
+  "wall_s": 100.88
+}
