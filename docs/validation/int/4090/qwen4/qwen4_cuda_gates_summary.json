@@ -1,0 +1,320 @@
+{
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.14.1+cu130",
+  "tokenizer_no_remote_code": {
+    "class": "TokenizersBackend",
+    "vocab_size": 248077
+  },
+  "kernel_suite": "PASS (8/8)",
+  "moe_gate_4L_nf4": {
+    "schema": "poros.moe.absolute_gate.v1",
+    "model_id": "/tmp/q4_gates/qwen4_4L",
+    "model_type": "qwen4_moe",
+    "loader": "streamed",
+    "store": "ram",
+    "load_host_rss_high_water_bytes": 41913225216,
+    "arch": {
+      "hidden_size": 2048,
+      "moe_intermediate_size": 512,
+      "num_hidden_layers": 4,
+      "num_experts": 16,
+      "num_experts_per_tok": 8
+    },
+    "rejected_today": {
+      "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+      "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+    },
+    "steps": 4,
+    "seq_len": 64,
+    "expert_compute_asked": "default",
+    "expert_compute_requested": "auto",
+    "lr": 0.0002,
+    "lora_dropout": 0.05,
+    "seed": 1234,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 25250627584,
+      "nvidia_smi": "NVIDIA GeForce RTX 4090, 580.173.02, 24564 MiB, 1, 16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.2"
+    },
+    "one_layer_capacity_bytes": 25964672,
+    "parity": {
+      "losses_bitwise_equal": true,
+      "grad_norms_bitwise_equal": true,
+      "adapter_weights_bitwise_equal": true,
+      "max_abs_loss_diff": 0.0,
+      "passed": true
+    },
+    "speed": {
+      "streamed_sec_per_step": 1.6528957048431039,
+      "resident_sec_per_step": 0.06256858725100756,
+      "streamed_over_resident": 26.417340992727734,
+      "streamed_peak_vram_bytes": 3055576064,
+      "resident_peak_vram_bytes": 3670352384
+    },
+    "quality": {
+      "eval_ce_streamed": 13.352818489074707,
+      "eval_ce_resident": 13.352818489074707,
+      "eval_ce_bitwise_equal": true,
+      "passed": true
+    },
+    "trained": {
+      "streamed": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00011110305786132812,
+        "finite": true,
+        "trained": true
+      },
+      "resident": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00011110305786132812,
+        "finite": true,
+        "trained": true
+      },
+      "passed": true
+    },
+    "streamed": {
+      "adapters": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00011110305786132812,
+        "finite": true,
+        "trained": true
+      },
+      "attention": null,
+      "report": {
+        "expert_compute": "fused",
+        "expert_compute_reason": null,
+        "guarantee": "validated_bitwise",
+        "streamed": true,
+        "dense_streamed": true,
+        "experts_quantized": 64,
+        "blocks_installed": 4,
+        "warnings": []
+      },
+      "losses": [
+        13.28368091583252,
+        13.28608512878418,
+        13.284016609191895,
+        13.284797668457031
+      ],
+      "eval_loss": 13.352818489074707,
+      "sec_per_step": 1.6528957048431039,
+      "peak_vram_bytes": 3055576064,
+      "capacity_bytes": 25964672
+    },
+    "resident": {
+      "adapters": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00011110305786132812,
+        "finite": true,
+        "trained": true
+      },
+      "attention": null,
+      "report": {
+        "expert_compute": "fused",
+        "expert_compute_reason": null,
+        "guarantee": "resident_reference",
+        "streamed": false,
+        "dense_streamed": false,
+        "experts_quantized": 64,
+        "blocks_installed": 4,
+        "warnings": []
+      },
+      "losses": [
+        13.28368091583252,
+        13.28608512878418,
+        13.284016609191895,
+        13.284797668457031
+      ],
+      "eval_loss": 13.352818489074707,
+      "sec_per_step": 0.06256858725100756,
+      "peak_vram_bytes": 3670352384,
+      "capacity_bytes": 0
+    },
+    "passed": true
+  },
+  "moe_gate_4L_released": {
+    "schema": "poros.moe.absolute_gate.v1",
+    "model_id": "/tmp/q4_gates/qwen4_4L",
+    "model_type": "qwen4_moe",
+    "loader": "streamed",
+    "store": "ram",
+    "load_host_rss_high_water_bytes": 41919393792,
+    "arch": {
+      "hidden_size": 2048,
+      "moe_intermediate_size": 512,
+      "num_hidden_layers": 4,
+      "num_experts": 16,
+      "num_experts_per_tok": 8
+    },
+    "rejected_today": {
+      "Qwen/Qwen3.8-27B": "dense Gated DeltaNet + FFN, not qwen3_moe",
+      "Qwen/Qwen3.8-2.4T-A95B": "MoE but 2.4T, not a 48GB card"
+    },
+    "steps": 4,
+    "seq_len": 64,
+    "expert_compute_asked": "default",
+    "expert_compute_requested": "auto",
+    "lr": 0.0002,
+    "lora_dropout": 0.05,
+    "seed": 1234,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 4090",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 25250627584,
+      "nvidia_smi": "NVIDIA GeForce RTX 4090, 580.173.02, 24564 MiB, 4, 16",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.2"
+    },
+    "one_layer_capacity_bytes": 50343936,
+    "parity": {
+      "losses_bitwise_equal": true,
+      "grad_norms_bitwise_equal": true,
+      "adapter_weights_bitwise_equal": true,
+      "max_abs_loss_diff": 0.0,
+      "passed": true
+    },
+    "speed": {
+      "streamed_sec_per_step": 0.8589820587076247,
+      "resident_sec_per_step": 0.06101618241518736,
+      "streamed_over_resident": 14.077938420706865,
+      "streamed_peak_vram_bytes": 3073155584,
+      "resident_peak_vram_bytes": 3766869504
+    },
+    "quality": {
+      "eval_ce_streamed": 13.338091850280762,
+      "eval_ce_resident": 13.338091850280762,
+      "eval_ce_bitwise_equal": true,
+      "passed": true
+    },
+    "trained": {
+      "streamed": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00010633468627929688,
+        "finite": true,
+        "trained": true
+      },
+      "resident": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00010633468627929688,
+        "finite": true,
+        "trained": true
+      },
+      "passed": true
+    },
+    "streamed": {
+      "adapters": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00010633468627929688,
+        "finite": true,
+        "trained": true
+      },
+      "attention": null,
+      "report": {
+        "expert_compute": "fused",
+        "expert_compute_reason": null,
+        "guarantee": "validated_bitwise",
+        "streamed": true,
+        "dense_streamed": true,
+        "experts_quantized": 64,
+        "blocks_installed": 4,
+        "warnings": []
+      },
+      "losses": [
+        13.278453826904297,
+        13.27475357055664,
+        13.274868965148926,
+        13.275257110595703
+      ],
+      "eval_loss": 13.338091850280762,
+      "sec_per_step": 0.8589820587076247,
+      "peak_vram_bytes": 3073155584,
+      "capacity_bytes": 50343936
+    },
+    "resident": {
+      "adapters": {
+        "tensors": 16,
+        "moved": 12,
+        "max_abs_change": 0.00010633468627929688,
+        "finite": true,
+        "trained": true
+      },
+      "attention": null,
+      "report": {
+        "expert_compute": "fused",
+        "expert_compute_reason": null,
+        "guarantee": "resident_reference",
+        "streamed": false,
+        "dense_streamed": false,
+        "experts_quantized": 64,
+        "blocks_installed": 4,
+        "warnings": []
+      },
+      "losses": [
+        13.278453826904297,
+        13.27475357055664,
+        13.274868965148926,
+        13.275257110595703
+      ],
+      "eval_loss": 13.338091850280762,
+      "sec_per_step": 0.06101618241518736,
+      "peak_vram_bytes": 3766869504,
+      "capacity_bytes": 0
+    },
+    "passed": true
+  },
+  "whole_40L_parity": {
+    "sequential_eq_efficient_bitwise": true,
+    "repeat_bitwise": true,
+    "losses": [
+      11.693199157714844,
+      11.632097244262695
+    ],
+    "grad_norms": [
+      1.078125,
+      1.5390625
+    ],
+    "adapter_digest": "4b75d8c6b7f2ca64",
+    "adapter_tensors": 160,
+    "efficient_visits": {
+      "forward": 79,
+      "backward": 79
+    }
+  },
+  "offload_true_4L_parity": {
+    "bitwise": true,
+    "adapter_digest": "6a998175fc2cb6eb"
+  },
+  "resume_4L_parity": {
+    "bitwise": true,
+    "full_losses": [
+      12.694311141967773,
+      12.734590530395508,
+      12.70925235748291,
+      12.647942543029785
+    ],
+    "resumed_losses": [
+      12.70925235748291,
+      12.647942543029785
+    ],
+    "adapter_digest": "96ebb1a833482d86"
+  },
+  "export_merge_reload": {
+    "pass": true,
+    "reloaded_layers": 4,
+    "tokenizer_reloaded": "TokenizersBackend",
+    "finite_logits": true,
+    "logits_mean_abs": 0.39604222774505615
+  }
+}

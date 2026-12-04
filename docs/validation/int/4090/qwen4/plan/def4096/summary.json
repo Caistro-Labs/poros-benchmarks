@@ -1,0 +1,6 @@
+{
+ "source": "events.jsonl teardown step_time_history",
+ "method": "median of updates 2..N",
+ "updates": 12,
+ "s_per_step": 37.9973
+}

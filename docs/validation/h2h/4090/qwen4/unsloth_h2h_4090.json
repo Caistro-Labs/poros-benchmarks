@@ -1,0 +1,102 @@
+{
+  "env": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "vram_gb": 25.25,
+    "host_ram_gb": 64.0,
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "unsloth": "2026.12.3",
+    "unsloth_zoo": "2026.12.2",
+    "transformers": "5.26.0",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2",
+    "trl": "1.15.0"
+  },
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "attempts": [
+    {
+      "label": "unsloth_FastLanguageModel_4bit_s1024",
+      "status": "FAILED",
+      "elapsed_s": 4.53,
+      "error_type": "ValueError",
+      "error": "Unsloth: <home>/hf/qwen4_35b_fp8 does not fit in GPU memory (cuda:0 has 23.02 GB free), so transformers placed part of it on the CPU, which bitsandbytes cannot quantize. Pass `offload_layers = \"auto\"` to from_pretrained to keep the decoder layers the GPU cannot hold in host RAM and stream them in during training (slower, and it needs that much free system RAM), load a smaller model, or free GPU memory held by other programs.",
+      "peak_vram_alloc_gb": 0.017,
+      "peak_vram_res_gb": 0.023,
+      "peak_host_rss_gb": 1.86,
+      "traceback_tail": "sloth/models/gguf_packed.py\", line 1494, in wrapper\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader.py\", line 3831, in from_pretrained\n    model, tokenizer = FastBaseModel.from_pretrained(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth_zoo/temporary_patches/moe_grouped_modulelist.py\", line 1217, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 5870, in _wrapper\n    return finish(fn(*args, **kwargs))\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/vision.py\", line 5848, in from_pretrained\n    raise_if_bnb_cpu_spill(\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 563, in raise_if_bnb_cpu_spill\n    raise ValueError(\nValueError: Unsloth: <home>/hf/qwen4_35b_fp8 does not fit in GPU memory (cuda:0 has 23.02 GB free), so transformers placed part of it on the CPU, which bitsandbytes cannot quantize. Pass `offload_layers = \"auto\"` to from_pretrained to keep the decoder layers the GPU cannot hold in host RAM and stream them in during training (slower, and it needs that much free system RAM), load a smaller model, or free GPU memory held by other programs.\n"
+    },
+    {
+      "label": "unsloth_FastModel_4bit_s1024",
+      "status": "FAILED",
+      "elapsed_s": 2.14,
+      "error_type": "ValueError",
+      "error": "Unsloth: <home>/hf/qwen4_35b_fp8 does not fit in GPU memory (cuda:0 has 23.02 GB free), so transformers placed part of it on the CPU, which bitsandbytes cannot quantize. Pass `offload_layers = \"auto\"` to from_pretrained to keep the decoder layers the GPU cannot hold in host RAM and stream them in during training (slower, and it needs that much free system RAM), load a smaller model, or free GPU memory held by other programs.",
+      "peak_vram_alloc_gb": 0.017,
+      "peak_vram_res_gb": 0.023,
+      "peak_host_rss_gb": 1.86,
+      "traceback_tail": "sloth/models/gguf_packed.py\", line 1494, in wrapper\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader.py\", line 3831, in from_pretrained\n    model, tokenizer = FastBaseModel.from_pretrained(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth_zoo/temporary_patches/moe_grouped_modulelist.py\", line 1217, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 5870, in _wrapper\n    return finish(fn(*args, **kwargs))\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/vision.py\", line 5848, in from_pretrained\n    raise_if_bnb_cpu_spill(\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 563, in raise_if_bnb_cpu_spill\n    raise ValueError(\nValueError: Unsloth: <home>/hf/qwen4_35b_fp8 does not fit in GPU memory (cuda:0 has 23.02 GB free), so transformers placed part of it on the CPU, which bitsandbytes cannot quantize. Pass `offload_layers = \"auto\"` to from_pretrained to keep the decoder layers the GPU cannot hold in host RAM and stream them in during training (slower, and it needs that much free system RAM), load a smaller model, or free GPU memory held by other programs.\n"
+    },
+    {
+      "label": "unsloth_FastModel_fp8_s1024",
+      "status": "FAILED",
+      "elapsed_s": 226.4,
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 9.69 MiB is free. Including non-PyTorch memory, this process has 0 bytes memory in use. Of the allocated memory 22.94 GiB is allocated by PyTorch, and 91.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+      "peak_vram_alloc_gb": 24.642,
+      "peak_vram_res_gb": 24.73,
+      "peak_host_rss_gb": 29.69,
+      "traceback_tail": "t_config.task_type](\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/peft/peft_model.py\", line 2387, in __init__\n    super().__init__(model, peft_config, adapter_name, **kwargs)\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/peft/peft_model.py\", line 239, in __init__\n    self.base_model._cast_adapter_dtype(\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/peft/tuners/tuners_utils.py\", line 680, in _cast_adapter_dtype\n    cast_adapter_dtype(self.model, adapter_name=adapter_name, autocast_adapter_dtype=autocast_adapter_dtype)\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/peft/tuners/tuners_utils.py\", line 2913, in cast_adapter_dtype\n    nn.Parameter(param.data.to(torch.float32), requires_grad=param.requires_grad),\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 9.69 MiB is free. Including non-PyTorch memory, this process has 0 bytes memory in use. Of the allocated memory 22.94 GiB is allocated by PyTorch, and 91.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"
+    },
+    {
+      "label": "hf_transformers_526_bnb_4bit",
+      "status": "FAILED",
+      "elapsed_s": 0.01,
+      "error_type": "ValueError",
+      "error": "The model is quantized with FineGrainedFP8Config but you are passing a BitsAndBytesConfig config. Please make sure to pass the same quantization config class to `from_pretrained` with different loading attributes.",
+      "peak_vram_alloc_gb": 0.017,
+      "peak_vram_res_gb": 0.021,
+      "peak_host_rss_gb": 2.49,
+      "traceback_tail": "Traceback (most recent call last):\n  File \"/tmp/run_unsloth_h2h_v2.py\", line 24, in run_test\n    res = fn()\n          ^^^^\n  File \"/tmp/run_unsloth_h2h_v2.py\", line 111, in try_hf_526\n    m = AutoModelForCausalLM.from_pretrained(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py\", line 471, in from_pretrained\n    return model_class.from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader.py\", line 1258, in wrapped\n    output = original(cls, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/transformers/modeling_utils.py\", line 4364, in from_pretrained\n    hf_quantizer, config, device_map = get_hf_quantizer(\n                                       ^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/transformers/quantizers/auto.py\", line 359, in get_hf_quantizer\n    config.quantization_config = AutoHfQuantizer.merge_quantization_configs(\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 26, in merge_quantization_configs\nValueError: The model is quantized with FineGrainedFP8Config but you are passing a BitsAndBytesConfig config. Please make sure to pass the same quantization config class to `from_pretrained` with different loading attributes.\n"
+    },
+    {
+      "label": "unsloth_FastLanguageModel_4bit_offload_auto_adamw_s1024",
+      "status": "FAILED",
+      "load_s": 365.7,
+      "error_type": "OutOfMemoryError",
+      "error": "CUDA out of memory. Tried to allocate 1024.00 MiB (21.88 GiB allocated, block_swap grew slot pool)"
+    },
+    {
+      "label": "unsloth_SFTTrainer_adamw8bit_offload_auto_s1024",
+      "status": "FAILED",
+      "elapsed_s": 592.34,
+      "error_type": "CheckpointError",
+      "error": "torch.utils.checkpoint: Recomputed values for the following tensors have different metadata than during the forward pass.\ntensor at position 18:\nsaved metadata: {'shape': torch.Size([512, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1, 1024, 4, 1]), 'dtype': torch.float32, 'device': device(type='cuda', index=0)}\ntensor at position 19:\nsaved metadata: {'shape': torch.Size([16, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1024, 256]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 20:\nsaved metadata: {'shape': torch.Size([512, 16]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata",
+      "peak_vram_alloc_gb": 14.196,
+      "peak_vram_res_gb": 15.152,
+      "peak_host_rss_gb": 18.53,
+      "traceback_tail": "'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 82:\nsaved metadata: {'shape': torch.Size([8192]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1024, 1]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 83:\nsaved metadata: {'shape': torch.Size([1024, 8]), 'dtype': torch.float32, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1, 1024, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\n.\n\nTip: To see a more detailed error message, either pass `debug=True` to\n`torch.utils.checkpoint.checkpoint(...)` or wrap the code block\nwith `with torch.utils.checkpoint.set_checkpoint_debug_enabled(True):` to\nenable checkpoint\u2011debug mode globally.\n\nIf this error occurs under torch.compile with automatic_dynamic_shapes enabled,\nit may be because the recomputation selected a different compiled graph than the\nforward pass (e.g., a dynamic graph instead of the original static graph).\nTo fix this, either:\n  - Use torch._dynamo.mark_dynamic() to explicitly mark varying dimensions as\n    dynamic upfront, avoiding the static-to-dynamic transition.\n  - Call torch._C._dynamo.eval_frame._set_lru_cache(False) to disable LRU cache\n    reordering, which can change which graph is checked first between forward\n    and recompute.\nSee https://github.com/pytorch/pytorch/issues/166926 for more details and\nworkaround examples.\n\n"
+    },
+    {
+      "label": "unsloth_first_import_SFT_adamw8bit_offload_auto_gc_unsloth_s1024",
+      "status": "FAILED",
+      "elapsed_s": 653.3,
+      "error_type": "CheckpointError",
+      "error": "torch.utils.checkpoint: Recomputed values for the following tensors have different metadata than during the forward pass.\ntensor at position 19:\nsaved metadata: {'shape': torch.Size([512, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1, 1024, 4, 1]), 'dtype': torch.float32, 'device': device(type='cuda', index=0)}\ntensor at position 20:\nsaved metadata: {'shape': torch.Size([512, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1024, 256]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 21:\nsaved metadata: {'shape': torch.Size([2048, 512]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metad",
+      "peak_vram_alloc_gb": 16.181,
+      "peak_vram_res_gb": 17.102,
+      "peak_host_rss_gb": 18.7,
+      "traceback_tail": " torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 87:\nsaved metadata: {'shape': torch.Size([512, 16]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1024, 1]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\ntensor at position 88:\nsaved metadata: {'shape': torch.Size([16, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\nrecomputed metadata: {'shape': torch.Size([1, 1024, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}\n.\n\nTip: To see a more detailed error message, either pass `debug=True` to\n`torch.utils.checkpoint.checkpoint(...)` or wrap the code block\nwith `with torch.utils.checkpoint.set_checkpoint_debug_enabled(True):` to\nenable checkpoint\u2011debug mode globally.\n\nIf this error occurs under torch.compile with automatic_dynamic_shapes enabled,\nit may be because the recomputation selected a different compiled graph than the\nforward pass (e.g., a dynamic graph instead of the original static graph).\nTo fix this, either:\n  - Use torch._dynamo.mark_dynamic() to explicitly mark varying dimensions as\n    dynamic upfront, avoiding the static-to-dynamic transition.\n  - Call torch._C._dynamo.eval_frame._set_lru_cache(False) to disable LRU cache\n    reordering, which can change which graph is checked first between forward\n    and recompute.\nSee https://github.com/pytorch/pytorch/issues/166926 for more details and\nworkaround examples.\n\n"
+    },
+    {
+      "label": "unsloth_first_import_SFT_adamw8bit_offload_auto_gc_True_s1024",
+      "status": "FAILED",
+      "elapsed_s": 336.36,
+      "error_type": "DeviceMapInfeasible",
+      "error": "Even with 39 of 40 decoder layers in host RAM the model does not fit while keeping 11.27 GiB free for training (LoRA rank 16 with adamw_8bit) on cuda:0 (7.47 GiB free). Lower max_seq_length or the batch size, or add a GPU.",
+      "peak_vram_alloc_gb": 15.102,
+      "peak_vram_res_gb": 15.938,
+      "peak_host_rss_gb": 18.68,
+      "traceback_tail": "python3.12/site-packages/unsloth/models/loader.py\", line 3831, in from_pretrained\n    model, tokenizer = FastBaseModel.from_pretrained(\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth_zoo/temporary_patches/moe_grouped_modulelist.py\", line 1217, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 5870, in _wrapper\n    return finish(fn(*args, **kwargs))\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/vision.py\", line 5214, in from_pretrained\n    _offload_layers, device_map, _embedding_needed = resolve_auto_block_swap(\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth/models/loader_utils.py\", line 1257, in resolve_auto_block_swap\n    plan = plan_block_swap(\n           ^^^^^^^^^^^^^^^^\n  File \"<home>/venv_unsloth/lib/python3.12/site-packages/unsloth_zoo/device_map_planner.py\", line 3086, in plan_block_swap\n    raise DeviceMapInfeasible(\nunsloth_zoo.device_map_planner.DeviceMapInfeasible: Even with 39 of 40 decoder layers in host RAM the model does not fit while keeping 11.27 GiB free for training (LoRA rank 16 with adamw_8bit) on cuda:0 (7.47 GiB free). Lower max_seq_length or the batch size, or add a GPU.\n"
+    }
+  ]
+}

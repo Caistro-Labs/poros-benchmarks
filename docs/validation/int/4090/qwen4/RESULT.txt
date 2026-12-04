@@ -1,0 +1,18 @@
+qwen4_gate: NVIDIA GeForce RTX 4090 (24564 MiB), torch 2.14.1+cu130, transformers 5.22.2, triton 3.8.0
+--- qwen4_moe (Qwen/Qwen4-35B-A3B-FP8 @ 4d35041fcd017a5608bd83bb65388757919d029c trunc 4)
+PASS  qwen4_moe:check                       validated (entry=moe, tokenizer=TokenizersBackend no remote code)
+PASS  qwen4_moe:kernels                     tests/gpu/test_qwen4_kernels.py 8/8 PASS (FP8/HC/GDN-v2/QSA/Q4-MoE)
+PASS  qwen4_moe:moe-gate-nf4                streamed==resident bitwise 0.00e+00 (guarantee=validated_bitwise, expert_compute=fused)
+PASS  qwen4_moe:moe-gate-released           streamed==resident bitwise 0.00e+00 (guarantee=validated_bitwise, expert_compute=fused)
+PASS  qwen4_moe:resume                      4 steps vs 2+2 bitwise 0.00e+00 (adapter=96ebb1a833482d86, dropout=0.05)
+PASS  qwen4_moe:offload-head-parity         sequential==efficient bitwise 0.00e+00 (adapter=6a998175fc2cb6eb, dropout=0.05)
+PASS  qwen4_moe:export-merge-reload         FP8->BF16 3-D stacked merge + reload + finite logits PASS
+--- qwen4_moe (Qwen/Qwen4-35B-A3B-FP8 @ 4d35041fcd017a5608bd83bb65388757919d029c snapshot 0)
+PASS  qwen4_moe:whole-40L-seq-eq-eff        sequential==efficient bitwise 0.00e+00 (160/160 tensors, digest=4b75d8c6b7f2ca64, visits=79/79, dropout=0.05)
+PASS  qwen4_moe:whole-40L-repeat            efficient repeat bitwise 0.00e+00 (160/160 tensors, digest=4b75d8c6b7f2ca64, dropout=0.05)
+PASS  qwen4_moe:whole-40L-s1024-cell        20 updates real text, median 7.970 s/upd (1027.8 tok/s), 17.055 GiB alloc / 18.906 GiB res, loss 1.0355->0.1775
+PASS  qwen4_moe:whole-40L-s2048             10 updates real text, median 9.242 s/upd (1772.8 tok/s), 17.823 GiB alloc / 19.818 GiB res, loss 0.5161->0.2271
+PASS  qwen4_moe:whole-40L-s4096             5 updates real text (sequential), median 35.798 s/upd (915.3 tok/s), 22.585 GiB alloc / 24.616 GiB res, loss 0.2544->0.1804
+PASS  qwen4_moe:whole-40L-ssd               5 updates real text (--store ssd), median 17.019 s/upd (481.4 tok/s), 17.055 GiB alloc, 17.45 GB RSS, loss 1.0137->0.7199
+end 2026-12-04
+FAILS=0
