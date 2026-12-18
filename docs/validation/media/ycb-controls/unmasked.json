@@ -1,0 +1,348 @@
+{
+  "encoder": "openai/clip-vit-base-patch32@3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "method": "Real training-recording queries compared against fixed validation reference bank of 9 positive carton crops and 3 val distractor crops. A positive cosine margin counts as same SKU. All queries come from different recordings than every reference. Negative crops can contain some background carton and reflect relevant contextual confusion.",
+  "threshold": 0,
+  "num_positive": 36,
+  "num_negative": 12,
+  "true_positive": 36,
+  "false_positive": 9,
+  "pairwise_auroc": 0.7592592592592593,
+  "rows": [
+    {
+      "scene": "0001",
+      "frame": 112,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.02976125478744507
+    },
+    {
+      "scene": "0001",
+      "frame": 256,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.017863869667053223
+    },
+    {
+      "scene": "0001",
+      "frame": 334,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.03503960371017456
+    },
+    {
+      "scene": "0001",
+      "frame": 445,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.041036009788513184
+    },
+    {
+      "scene": "0001",
+      "frame": 567,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.07561707496643066
+    },
+    {
+      "scene": "0001",
+      "frame": 723,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.07202649116516113
+    },
+    {
+      "scene": "0001",
+      "frame": 800,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.05456233024597168
+    },
+    {
+      "scene": "0001",
+      "frame": 956,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.0327380895614624
+    },
+    {
+      "scene": "0001",
+      "frame": 1000,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.051372230052948
+    },
+    {
+      "scene": "0004",
+      "frame": 218,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.00898134708404541
+    },
+    {
+      "scene": "0004",
+      "frame": 500,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.028345882892608643
+    },
+    {
+      "scene": "0004",
+      "frame": 652,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.011502325534820557
+    },
+    {
+      "scene": "0004",
+      "frame": 869,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.013227641582489014
+    },
+    {
+      "scene": "0004",
+      "frame": 1108,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.002973020076751709
+    },
+    {
+      "scene": "0004",
+      "frame": 1412,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.013910353183746338
+    },
+    {
+      "scene": "0004",
+      "frame": 1564,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.016203582286834717
+    },
+    {
+      "scene": "0004",
+      "frame": 1868,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.024964094161987305
+    },
+    {
+      "scene": "0004",
+      "frame": 1954,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.029638350009918213
+    },
+    {
+      "scene": "0007",
+      "frame": 202,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.06427150964736938
+    },
+    {
+      "scene": "0007",
+      "frame": 464,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.06353628635406494
+    },
+    {
+      "scene": "0007",
+      "frame": 606,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.0712960958480835
+    },
+    {
+      "scene": "0007",
+      "frame": 807,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.031093716621398926
+    },
+    {
+      "scene": "0007",
+      "frame": 1029,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.018041133880615234
+    },
+    {
+      "scene": "0007",
+      "frame": 1312,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.071724534034729
+    },
+    {
+      "scene": "0007",
+      "frame": 1453,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.03136831521987915
+    },
+    {
+      "scene": "0007",
+      "frame": 1735,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.01667863130569458
+    },
+    {
+      "scene": "0007",
+      "frame": 1816,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.010890483856201172
+    },
+    {
+      "scene": "0050",
+      "frame": 192,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.028483033180236816
+    },
+    {
+      "scene": "0050",
+      "frame": 441,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.03999871015548706
+    },
+    {
+      "scene": "0050",
+      "frame": 575,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.04672044515609741
+    },
+    {
+      "scene": "0050",
+      "frame": 767,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.038721323013305664
+    },
+    {
+      "scene": "0050",
+      "frame": 978,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.03568267822265625
+    },
+    {
+      "scene": "0050",
+      "frame": 1246,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.04120975732803345
+    },
+    {
+      "scene": "0050",
+      "frame": 1380,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.04802894592285156
+    },
+    {
+      "scene": "0050",
+      "frame": 1648,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.04804104566574097
+    },
+    {
+      "scene": "0050",
+      "frame": 1725,
+      "object": "003_cracker_box",
+      "same_sku": true,
+      "cosine_margin": 0.04092752933502197
+    },
+    {
+      "scene": "0001",
+      "frame": 567,
+      "object": "master_chef_can",
+      "same_sku": false,
+      "cosine_margin": -0.0030249953269958496
+    },
+    {
+      "scene": "0001",
+      "frame": 567,
+      "object": "sugar_box",
+      "same_sku": false,
+      "cosine_margin": 0.04361087083816528
+    },
+    {
+      "scene": "0001",
+      "frame": 567,
+      "object": "mustard_bottle",
+      "same_sku": false,
+      "cosine_margin": 0.05857211351394653
+    },
+    {
+      "scene": "0004",
+      "frame": 1108,
+      "object": "wood_block",
+      "same_sku": false,
+      "cosine_margin": 0.00797724723815918
+    },
+    {
+      "scene": "0004",
+      "frame": 1108,
+      "object": "pudding_box",
+      "same_sku": false,
+      "cosine_margin": -0.007302582263946533
+    },
+    {
+      "scene": "0004",
+      "frame": 1108,
+      "object": "scissors",
+      "same_sku": false,
+      "cosine_margin": 0.03319430351257324
+    },
+    {
+      "scene": "0007",
+      "frame": 1029,
+      "object": "bleach_cleanser",
+      "same_sku": false,
+      "cosine_margin": -0.021927177906036377
+    },
+    {
+      "scene": "0007",
+      "frame": 1029,
+      "object": "bowl",
+      "same_sku": false,
+      "cosine_margin": 0.005685329437255859
+    },
+    {
+      "scene": "0007",
+      "frame": 1029,
+      "object": "mug",
+      "same_sku": false,
+      "cosine_margin": 0.005205512046813965
+    },
+    {
+      "scene": "0050",
+      "frame": 978,
+      "object": "power_drill",
+      "same_sku": false,
+      "cosine_margin": 0.0016024112701416016
+    },
+    {
+      "scene": "0050",
+      "frame": 978,
+      "object": "mustard_bottle",
+      "same_sku": false,
+      "cosine_margin": 0.02667415142059326
+    },
+    {
+      "scene": "0050",
+      "frame": 978,
+      "object": "banana",
+      "same_sku": false,
+      "cosine_margin": 0.03189748525619507
+    }
+  ]
+}

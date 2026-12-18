@@ -1,0 +1,963 @@
+{
+  "fixture": "flexthink/ljspeech@7367bcc33648be329bbef057cc97d0b83cadee11",
+  "recording_split": "Four training excerpts, one enrollment excerpt, two held-out lines. Book/file prefixes disjoint. Recording session independence and base pretraining overlap unknown.",
+  "ming": {
+    "ming-run": {
+      "trainable": 22528,
+      "delta_l2": 0.1225356183401189,
+      "heldout_before": [
+        0.5734847784042358,
+        0.5750400424003601
+      ],
+      "heldout_after": [
+        0.5729302167892456,
+        0.5750359296798706
+      ],
+      "losses": [
+        0.6101828813552856,
+        0.5444679856300354,
+        0.6796096563339233,
+        0.5945122241973877,
+        0.5916852951049805,
+        0.6480906009674072,
+        0.6305666565895081,
+        0.7145102620124817
+      ],
+      "acoustic_blocks": {},
+      "adapter_safetensors_sha256": "da8b312bd6031f61672b9945a883c93bac926f188e340fcafd1934563b90c757"
+    },
+    "ming-streamed": {
+      "trainable": 22528,
+      "delta_l2": 0.1225356183401189,
+      "heldout_before": [
+        0.5734847784042358,
+        0.5750400424003601
+      ],
+      "heldout_after": [
+        0.5729302167892456,
+        0.5750359296798706
+      ],
+      "losses": [
+        0.6101828813552856,
+        0.5444679856300354,
+        0.6796096563339233,
+        0.5945122241973877,
+        0.5916852951049805,
+        0.6480906009674072,
+        0.6305666565895081,
+        0.7145102620124817
+      ],
+      "acoustic_blocks": {
+        "audio_aggregator": 8,
+        "flow_dit": 8
+      },
+      "adapter_safetensors_sha256": "da8b312bd6031f61672b9945a883c93bac926f188e340fcafd1934563b90c757"
+    }
+  },
+  "ming_quality": {
+    "asr": [
+      "openai/whisper-tiny.en",
+      "87c7102498dcde7456f24cfd30239ca606ed9063"
+    ],
+    "speaker_encoder": [
+      "microsoft/wavlm-base-plus-sv",
+      "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+    ],
+    "reference": "LJ008-0100.wav",
+    "rows": [
+      {
+        "id": "<id>",
+        "arm": "human",
+        "file": "LJ040-0098.wav",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ectal.",
+        "speaker_cosine": 0.9341376423835754,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "base",
+        "file": "base-LJ040-0098.wav",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Iqdall.",
+        "speaker_cosine": 0.959618091583252,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "adapted",
+        "file": "adapted-LJ040-0098.wav",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ictal.",
+        "speaker_cosine": 0.967483639717102,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "human",
+        "file": "LJ015-0016.wav",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "transcription": "The failure and subsequent sentence of the banker's measures stray hand, Paul and Bates.",
+        "speaker_cosine": 0.9509294033050537,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 2,
+        "words": 13
+      },
+      {
+        "id": "<id>",
+        "arm": "base",
+        "file": "base-LJ015-0016.wav",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "transcription": "The failure and subsequent sentence of the banker's missus, Trahan, Paul, and Bates",
+        "speaker_cosine": 0.9435840845108032,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "words": 13
+      },
+      {
+        "id": "<id>",
+        "arm": "adapted",
+        "file": "adapted-LJ015-0016.wav",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "transcription": "The failure and subsequent sentence of the banker's missor's Strahan, Paul, and Bates",
+        "speaker_cosine": 0.9418393969535828,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 2,
+        "words": 13
+      }
+    ],
+    "summary": {
+      "adapted": {
+        "corpus_wer": 0.20833333333333334,
+        "speaker_cosine_mean": 0.9546615183353424
+      },
+      "base": {
+        "corpus_wer": 0.20833333333333334,
+        "speaker_cosine_mean": 0.9516010880470276
+      },
+      "human": {
+        "corpus_wer": 0.25,
+        "speaker_cosine_mean": 0.9425335228443146
+      }
+    },
+    "delivery": {
+      "method": "Praat autocorrelation, 70\u2013500 Hz, 10 ms step, no silence trimming",
+      "praat_parselmouth": "0.4.7",
+      "rows": [
+        {
+          "id": "<id>",
+          "measurements": {
+            "human": {
+              "duration_seconds": 5.150340136054422,
+              "voiced_fraction": 0.6868884540117417,
+              "pitch_median_semitones_re_A4": -11.291870560064469,
+              "pitch_range_p90_p10_semitones": 10.657986398851197
+            },
+            "base": {
+              "duration_seconds": 4.96,
+              "voiced_fraction": 0.6016260162601627,
+              "pitch_median_semitones_re_A4": -14.824496838965498,
+              "pitch_range_p90_p10_semitones": 6.816089521122212
+            },
+            "adapted": {
+              "duration_seconds": 4.96,
+              "voiced_fraction": 0.5853658536585366,
+              "pitch_median_semitones_re_A4": -15.079139348646281,
+              "pitch_range_p90_p10_semitones": 6.5656666541444615
+            }
+          },
+          "absolute_error": {
+            "base": {
+              "duration_seconds": 0.1903401360544219,
+              "voiced_fraction": 0.08526243775157905,
+              "pitch_median_semitones_re_A4": 3.532626278901029,
+              "pitch_range_p90_p10_semitones": 3.841896877728985
+            },
+            "adapted": {
+              "duration_seconds": 0.1903401360544219,
+              "voiced_fraction": 0.10152260035320515,
+              "pitch_median_semitones_re_A4": 3.7872687885818124,
+              "pitch_range_p90_p10_semitones": 4.092319744706735
+            }
+          }
+        },
+        {
+          "id": "<id>",
+          "measurements": {
+            "human": {
+              "duration_seconds": 5.974648526077098,
+              "voiced_fraction": 0.5488215488215489,
+              "pitch_median_semitones_re_A4": -11.945958951628,
+              "pitch_range_p90_p10_semitones": 9.264484446869615
+            },
+            "base": {
+              "duration_seconds": 5.28,
+              "voiced_fraction": 0.566793893129771,
+              "pitch_median_semitones_re_A4": -15.396574741562453,
+              "pitch_range_p90_p10_semitones": 11.471391751726307
+            },
+            "adapted": {
+              "duration_seconds": 5.28,
+              "voiced_fraction": 0.5687022900763359,
+              "pitch_median_semitones_re_A4": -15.44766209062826,
+              "pitch_range_p90_p10_semitones": 11.480656406720833
+            }
+          },
+          "absolute_error": {
+            "base": {
+              "duration_seconds": 0.6946485260770974,
+              "voiced_fraction": 0.017972344308222143,
+              "pitch_median_semitones_re_A4": 3.450615789934453,
+              "pitch_range_p90_p10_semitones": 2.206907304856692
+            },
+            "adapted": {
+              "duration_seconds": 0.6946485260770974,
+              "voiced_fraction": 0.019880741254787004,
+              "pitch_median_semitones_re_A4": 3.5017031390002593,
+              "pitch_range_p90_p10_semitones": 2.216171959851218
+            }
+          }
+        }
+      ],
+      "mean_absolute_error": {
+        "base": {
+          "duration_seconds": 0.44249433106575964,
+          "voiced_fraction": 0.051617391029900594,
+          "pitch_median_semitones_re_A4": 3.491621034417741,
+          "pitch_range_p90_p10_semitones": 3.0244020912928384
+        },
+        "adapted": {
+          "duration_seconds": 0.44249433106575964,
+          "voiced_fraction": 0.06070167080399608,
+          "pitch_median_semitones_re_A4": 3.644485963791036,
+          "pitch_range_p90_p10_semitones": 3.1542458522789767
+        }
+      }
+    }
+  },
+  "ming_samples": {
+    "base": [
+      {
+        "id": "<id>",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "generated_patches": 62,
+        "predicted_stop": true,
+        "wav": "base-LJ040-0098.wav",
+        "sample_rate": 44100,
+        "seconds": 4.96,
+        "sha256": "4c07be60860842d9101a8477939b5becf7f5a87378fef7d9b9026ee97d22888c"
+      },
+      {
+        "id": "<id>",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "generated_patches": 66,
+        "predicted_stop": true,
+        "wav": "base-LJ015-0016.wav",
+        "sample_rate": 44100,
+        "seconds": 5.28,
+        "sha256": "6fecd40908ed3ff29e6db0fafbffed81f3240dba921aefab3bd16790ddd94221"
+      }
+    ],
+    "adapted": [
+      {
+        "id": "<id>",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "generated_patches": 62,
+        "predicted_stop": true,
+        "wav": "adapted-LJ040-0098.wav",
+        "sample_rate": 44100,
+        "seconds": 4.96,
+        "sha256": "f860af32f8014fb1fd944a3fad868c4285e34c1400fbceabc7083a7be3bc3150"
+      },
+      {
+        "id": "<id>",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "generated_patches": 66,
+        "predicted_stop": true,
+        "wav": "adapted-LJ015-0016.wav",
+        "sample_rate": 44100,
+        "seconds": 5.28,
+        "sha256": "0b727cc189352be0c35f24342a9b5b71e07c0988caedd14d1fb1784b7fa6d326"
+      }
+    ]
+  },
+  "ming_loop_benchmark": {
+    "model": "inclusionAI/Ming-3.0-tts-0.5B",
+    "revision": "ffd36ab5764c39c7e5565dfed66a3aeeced58ab9",
+    "source_revision": "c88c023ea6ccc08fd1e7a1d289cb6246c21deff1",
+    "threads": 2,
+    "torch": "2.10.0+cpu",
+    "device": "cpu",
+    "autocast": "bfloat16",
+    "steps_per_trial": 8,
+    "train_ids": [
+      "<id>",
+      "<id>",
+      "<id>",
+      "<id>"
+    ],
+    "cache_prepare_seconds": 3.3658495979998406,
+    "median_training_seconds": {
+      "online": 23.14706736000153,
+      "cached": 11.743075214000783,
+      "cached_streamed": 12.822043197000312
+    },
+    "runs": [
+      {
+        "trial": 0,
+        "method": "online",
+        "training_seconds": 15.67779845000041,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 0,
+        "method": "cached",
+        "training_seconds": 5.32515886299916,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 0,
+        "method": "cached_streamed",
+        "training_seconds": 9.74027928599935,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 1,
+        "method": "online",
+        "training_seconds": 22.239527768999324,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 1,
+        "method": "cached",
+        "training_seconds": 9.60348724099822,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 1,
+        "method": "cached_streamed",
+        "training_seconds": 12.822043197000312,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 2,
+        "method": "cached",
+        "training_seconds": 16.13344167500145,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 2,
+        "method": "cached_streamed",
+        "training_seconds": 14.153243740000107,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 2,
+        "method": "online",
+        "training_seconds": 23.14706736000153,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 3,
+        "method": "cached_streamed",
+        "training_seconds": 11.915080623999529,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 3,
+        "method": "online",
+        "training_seconds": 23.237965792000978,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      },
+      {
+        "trial": 3,
+        "method": "cached",
+        "training_seconds": 11.743075214000783,
+        "adapter_tensors_sha256": "8ceac4af03388fd6220436956b6f54891c9597844959ff8373e63d6f344184ce",
+        "losses": [
+          0.6101828813552856,
+          0.5444679856300354,
+          0.6796096563339233,
+          0.5945122241973877,
+          0.5916852951049805,
+          0.6480906009674072,
+          0.6305666565895081,
+          0.7145102620124817
+        ]
+      }
+    ],
+    "scope": "Timers include target I/O, forward, backward and the optimizer. Model load, enrollment and cache construction are outside the timers. Trial zero warms all methods.",
+    "all_updates_equal": true
+  },
+  "voxcpm2_classifier_free_acoustic": {
+    "scope": "VoxCPM2 acoustic decoder classifier-free branch only; no text synthesis",
+    "weights_revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "source_revision": "300e4260b509066151d623dc9c0aa922cf82232b",
+    "device": "cpu",
+    "torch": "2.10.0+cpu",
+    "threads": 2,
+    "autocast": "bf16",
+    "trainable": 4352,
+    "adapter_delta_l2": 0.018265529905804857,
+    "steps": [
+      {
+        "step": 1,
+        "clip": "<id>",
+        "loss": 1.0302551984786987,
+        "gradient_norm": 0.0702795535326004
+      },
+      {
+        "step": 2,
+        "clip": "<id>",
+        "loss": 0.918962299823761,
+        "gradient_norm": 0.059796836227178574
+      },
+      {
+        "step": 3,
+        "clip": "<id>",
+        "loss": 1.0012233257293701,
+        "gradient_norm": 0.05841561034321785
+      },
+      {
+        "step": 4,
+        "clip": "<id>",
+        "loss": 1.0304802656173706,
+        "gradient_norm": 0.06971222907304764
+      },
+      {
+        "step": 5,
+        "clip": "<id>",
+        "loss": 1.0153298377990723,
+        "gradient_norm": 0.0727369636297226
+      },
+      {
+        "step": 6,
+        "clip": "<id>",
+        "loss": 0.9485714435577393,
+        "gradient_norm": 0.06666483730077744
+      },
+      {
+        "step": 7,
+        "clip": "<id>",
+        "loss": 0.9936032891273499,
+        "gradient_norm": 0.05996303632855415
+      },
+      {
+        "step": 8,
+        "clip": "<id>",
+        "loss": 1.0001227855682373,
+        "gradient_norm": 0.07813411206007004
+      }
+    ],
+    "heldout_ids": [
+      "<id>",
+      "<id>"
+    ],
+    "heldout_before": [
+      0.9589462876319885,
+      0.9787158966064453
+    ],
+    "heldout_after": [
+      0.9589625597000122,
+      0.9786893129348755
+    ],
+    "heldout_reloaded": [
+      0.9589625597000122,
+      0.9786893129348755
+    ]
+  },
+  "voxcpm2_frontend": {
+    "scope": "frozen VoxCPM2 16 kHz AudioVAE frontend only",
+    "threads": 2,
+    "torch": "2.10.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "audio_files": [
+      "LJ039-0170.wav",
+      "LJ009-0207.wav",
+      "LJ021-0105.wav",
+      "LJ045-0172.wav"
+    ],
+    "audio_sha256": [
+      "bc888b45778e5d51cccd6e97f88be0cfbfc0b1a927294667017bd94bcadac2b0",
+      "439a348e744f1471aff60e177c8b2400ecf676af511857d799af88b7c49d5cbb",
+      "51981514d8dd31b9cab9bb788800e6c6c33d6ab8ef6e52610a3e2b6d86df3cdb",
+      "b2b97019c7c62f849792cec81dfd2c3377924bb9cf046200eb990dc603fa2b02"
+    ],
+    "audio_seconds": 13.078095238095237,
+    "codec_sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+    "repetitions": 5,
+    "uncached_seconds": [
+      6.409627893001016,
+      4.694246008999471,
+      4.528090988000258,
+      3.625692503999744,
+      3.6493667790000472
+    ],
+    "cold_seconds": [
+      4.136826375000965,
+      5.403525851001177,
+      4.730211996000435,
+      4.321885274999659,
+      3.946149288000015
+    ],
+    "warm_seconds": [
+      0.0018301050004083663,
+      0.0013978539991512662,
+      0.0038831199999549426,
+      0.0011607209999056067,
+      0.0017196829994645668
+    ],
+    "warm_median_speedup": 2633.096326131098,
+    "bit_equal": true,
+    "filesystem": "local ext4 with warm OS page cache"
+  },
+  "voxcpm2": {
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "source_revision": "300e4260b509066151d623dc9c0aa922cf82232b",
+    "trainer": "upstream VoxCPM2Model native diffusion and stop losses",
+    "scope": "LoRA on both LM-to-DiT projections",
+    "cache": {
+      "hits": 6,
+      "misses": 6
+    },
+    "dtype": "bfloat16",
+    "poros_streamed_blocks": {
+      "base_lm": 28,
+      "residual_lm": 8,
+      "audio_encoder": 12,
+      "flow_dit": 12
+    },
+    "device": "cpu",
+    "peak_allocated_bytes": null,
+    "trainable": 49152,
+    "adapter_delta_l2": 0.07502522283456017,
+    "heldout_before": [
+      0.8468798995018005,
+      0.8971254825592041
+    ],
+    "heldout_after": [
+      0.8469908833503723,
+      0.8966633677482605
+    ],
+    "heldout_ids": [
+      "<id>",
+      "<id>"
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "id": "<id>",
+        "loss": 0.9395945072174072,
+        "grad_norm": 0.013762375339865685,
+        "seconds": 11.421101809000902
+      },
+      {
+        "step": 2,
+        "id": "<id>",
+        "loss": 0.9387627840042114,
+        "grad_norm": 0.010141866281628609,
+        "seconds": 12.995743544001016
+      },
+      {
+        "step": 3,
+        "id": "<id>",
+        "loss": 0.8486328721046448,
+        "grad_norm": 0.011355181224644184,
+        "seconds": 14.187918986999648
+      },
+      {
+        "step": 4,
+        "id": "<id>",
+        "loss": 0.9578979015350342,
+        "grad_norm": 0.02976311929523945,
+        "seconds": 11.218292596999163
+      },
+      {
+        "step": 5,
+        "id": "<id>",
+        "loss": 1.0154186487197876,
+        "grad_norm": 0.01506828423589468,
+        "seconds": 8.146767051999632
+      },
+      {
+        "step": 6,
+        "id": "<id>",
+        "loss": 0.8490495681762695,
+        "grad_norm": 0.03306656703352928,
+        "seconds": 6.926077549000183
+      },
+      {
+        "step": 7,
+        "id": "<id>",
+        "loss": 0.8882221579551697,
+        "grad_norm": 0.017909878864884377,
+        "seconds": 7.679178333000891
+      },
+      {
+        "step": 8,
+        "id": "<id>",
+        "loss": 0.8268139958381653,
+        "grad_norm": 0.024678196758031845,
+        "seconds": 8.115836753000622
+      }
+    ],
+    "training_wall_seconds": 80.69133506199978,
+    "threads": 2,
+    "torch": "2.10.0+cpu",
+    "adapter_sha256": "73a6bb740f9d24cf07355031cbd643a72485670f82a260482baad01109ad9b89"
+  },
+  "voxcpm2_quality": {
+    "asr": [
+      "openai/whisper-tiny.en",
+      "87c7102498dcde7456f24cfd30239ca606ed9063"
+    ],
+    "speaker_encoder": [
+      "microsoft/wavlm-base-plus-sv",
+      "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+    ],
+    "reference": "../recordings/LJ008-0100.wav",
+    "rows": [
+      {
+        "id": "<id>",
+        "arm": "human",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "file": "../recordings/LJ040-0098.wav",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ectal.",
+        "speaker_cosine": 0.9341376423835754,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "base",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "file": "../synthesis/base-LJ040-0098.wav",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ectal.",
+        "speaker_cosine": 0.9559162259101868,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "adapted",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "file": "../synthesis/adapted-LJ040-0098.wav",
+        "transcription": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ectol.",
+        "speaker_cosine": 0.9614613652229309,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 11
+      },
+      {
+        "id": "<id>",
+        "arm": "human",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "file": "../recordings/LJ015-0016.wav",
+        "transcription": "The failure and subsequent sentence of the banker's measures stray hand, Paul and Bates.",
+        "speaker_cosine": 0.9509294033050537,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 2,
+        "words": 13
+      },
+      {
+        "id": "<id>",
+        "arm": "base",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "file": "../synthesis/base-LJ015-0016.wav",
+        "transcription": "the failure and subsequent sentence of the bankers.",
+        "speaker_cosine": 0.9768521189689636,
+        "substitutions": 0,
+        "deletions": 5,
+        "insertions": 0,
+        "words": 13
+      },
+      {
+        "id": "<id>",
+        "arm": "adapted",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "file": "../synthesis/adapted-LJ015-0016.wav",
+        "transcription": "the failure and subsequent sentence of the bankers.",
+        "speaker_cosine": 0.9759358167648315,
+        "substitutions": 0,
+        "deletions": 5,
+        "insertions": 0,
+        "words": 13
+      }
+    ],
+    "summary": {
+      "adapted": {
+        "corpus_wer": 0.25,
+        "speaker_cosine_mean": 0.9686985909938812
+      },
+      "base": {
+        "corpus_wer": 0.25,
+        "speaker_cosine_mean": 0.9663841724395752
+      },
+      "human": {
+        "corpus_wer": 0.25,
+        "speaker_cosine_mean": 0.9425335228443146
+      }
+    },
+    "delivery": {
+      "method": "Praat autocorrelation, 70\u2013500 Hz, 10 ms step, no silence trimming",
+      "praat_parselmouth": "0.4.7",
+      "rows": [
+        {
+          "id": "<id>",
+          "measurements": {
+            "human": {
+              "duration_seconds": 5.150340136054422,
+              "voiced_fraction": 0.6868884540117417,
+              "pitch_median_semitones_re_A4": -11.291870560064469,
+              "pitch_range_p90_p10_semitones": 10.657986398851197
+            },
+            "base": {
+              "duration_seconds": 5.12,
+              "voiced_fraction": 0.5767716535433071,
+              "pitch_median_semitones_re_A4": -15.128102250865357,
+              "pitch_range_p90_p10_semitones": 9.565536811773416
+            },
+            "adapted": {
+              "duration_seconds": 4.8,
+              "voiced_fraction": 0.6029411764705882,
+              "pitch_median_semitones_re_A4": -14.253917922436283,
+              "pitch_range_p90_p10_semitones": 11.989268915823569
+            }
+          },
+          "absolute_error": {
+            "base": {
+              "duration_seconds": 0.030340136054421762,
+              "voiced_fraction": 0.11011680046843464,
+              "pitch_median_semitones_re_A4": 3.836231690800888,
+              "pitch_range_p90_p10_semitones": 1.0924495870777804
+            },
+            "adapted": {
+              "duration_seconds": 0.35034013605442205,
+              "voiced_fraction": 0.0839472775411535,
+              "pitch_median_semitones_re_A4": 2.9620473623718144,
+              "pitch_range_p90_p10_semitones": 1.3312825169723723
+            }
+          }
+        },
+        {
+          "id": "<id>",
+          "measurements": {
+            "human": {
+              "duration_seconds": 5.974648526077098,
+              "voiced_fraction": 0.5488215488215489,
+              "pitch_median_semitones_re_A4": -11.945958951628,
+              "pitch_range_p90_p10_semitones": 9.264484446869615
+            },
+            "base": {
+              "duration_seconds": 5.6,
+              "voiced_fraction": 0.45143884892086333,
+              "pitch_median_semitones_re_A4": -12.9682105216923,
+              "pitch_range_p90_p10_semitones": 7.746445259035966
+            },
+            "adapted": {
+              "duration_seconds": 5.6,
+              "voiced_fraction": 0.4262589928057554,
+              "pitch_median_semitones_re_A4": -12.971210410226025,
+              "pitch_range_p90_p10_semitones": 7.9845555651726965
+            }
+          },
+          "absolute_error": {
+            "base": {
+              "duration_seconds": 0.374648526077098,
+              "voiced_fraction": 0.09738269990068554,
+              "pitch_median_semitones_re_A4": 1.0222515700642987,
+              "pitch_range_p90_p10_semitones": 1.518039187833649
+            },
+            "adapted": {
+              "duration_seconds": 0.374648526077098,
+              "voiced_fraction": 0.12256255601579347,
+              "pitch_median_semitones_re_A4": 1.0252514585980244,
+              "pitch_range_p90_p10_semitones": 1.279928881696918
+            }
+          }
+        }
+      ],
+      "mean_absolute_error": {
+        "base": {
+          "duration_seconds": 0.20249433106575987,
+          "voiced_fraction": 0.10374975018456009,
+          "pitch_median_semitones_re_A4": 2.4292416304325934,
+          "pitch_range_p90_p10_semitones": 1.3052443874557147
+        },
+        "adapted": {
+          "duration_seconds": 0.36249433106576,
+          "voiced_fraction": 0.10325491677847348,
+          "pitch_median_semitones_re_A4": 1.9936494104849194,
+          "pitch_range_p90_p10_semitones": 1.3056056993346452
+        }
+      }
+    }
+  },
+  "voxcpm2_samples": {
+    "base": [
+      {
+        "id": "<id>",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "wav": "base-LJ040-0098.wav",
+        "seconds": 5.12,
+        "sample_rate": 48000,
+        "sha256": "ccdaa6b0e1ad2a5dfaf57df32d33669c47999ba878339d712c90cb6abfda5e31"
+      },
+      {
+        "id": "<id>",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "wav": "base-LJ015-0016.wav",
+        "seconds": 5.6,
+        "sample_rate": 48000,
+        "sha256": "5e7317c541a6c97aebfc2cbfd49a4d95eabc36fcee37d444b3b452f63353f95b"
+      }
+    ],
+    "adapted": [
+      {
+        "id": "<id>",
+        "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+        "wav": "adapted-LJ040-0098.wav",
+        "seconds": 4.8,
+        "sample_rate": 48000,
+        "sha256": "9a145cf641fd888a40ed074726cf78c2ea6f376a08f5dced717e33439c9d1d53"
+      },
+      {
+        "id": "<id>",
+        "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+        "wav": "adapted-LJ015-0016.wav",
+        "seconds": 5.6,
+        "sample_rate": 48000,
+        "sha256": "0f80115bd94b0c5241afdec11ed45cab85a4b256526db547f2c90be7e08ef37c"
+      }
+    ]
+  }
+}

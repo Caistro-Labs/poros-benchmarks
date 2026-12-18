@@ -1,0 +1,209 @@
+{
+  "schema": "poros.validation.voice-feature-cache.v1",
+  "code_revision": "1de9dfefed40e87d576f44c77db18f0bb2daeeac",
+  "recorded": "2026-12-08",
+  "device": "AMD EPYC 9V74, CPU, six PyTorch threads",
+  "versions": {
+    "torch": "2.10.0+cpu",
+    "torchaudio": "2.10.0+cpu",
+    "soundfile": "0.14.0",
+    "safetensors": "0.8.0"
+  },
+  "storage": "Linux ext4 workspace volume. OS page cache was left enabled. Physical storage medium and hardware bandwidth were not identified.",
+  "system_load": "Shared host; concurrent unrelated-to-this-arm validation work could affect short-run elapsed times.",
+  "inputs": {
+    "dataset": "LJSpeech",
+    "train_records": 60,
+    "eval_records": 6,
+    "train_manifest_fingerprint": "02bdaceea54d5bed75c807e1eb14a71000f8f81923424790ec878f11309caf38",
+    "eval_manifest_fingerprint": "da7b91e3655c360df257c28988d7aa9f2b4902289cce806fb9fae391e3f25d90",
+    "fingerprint_method": "Ordered per-row lowercase audio SHA-256, ASCII space, exact UTF-8 transcript, newline."
+  },
+  "config": {
+    "media": "voice",
+    "model": "SWivid/F5-TTS",
+    "model_revision": "84e5a410d9cead4de2f847e7c9369a6440bdfaca",
+    "model_file": "F5TTS_v1_Base/model_1250000.safetensors",
+    "device": "cpu",
+    "execution": "resident",
+    "train_dtype": "bf16",
+    "kernel": "reference",
+    "rank": 16,
+    "steps": 4,
+    "learning_rate": 3.5e-05,
+    "gradient_accumulation": 1,
+    "seed": 82
+  },
+  "protocol": {
+    "feature_preparation": "A fresh process per arm, with a native F5 MelSpec. Timed prepare_mels only. Input hashing, integrity checks and writes included as applicable. Compared concatenated mel tensor bytes after timing. Each cold arm started with a missing feature directory. Each warm arm reused the first populated directory. default uses fresh temporary features. OS page cache was not flushed.",
+    "training": "One three-arm sequential comparison via poros agents diffusion train <recipe>. Fresh process and output directory per arm. Inputs and optimizer settings matched. CLI wall time includes startup, model loading, preprocessing, training, validation and adapter export. Ordered default, cold, warm. One triplet is insufficient to establish a whole-job speedup.",
+    "io": "block_read_bytes / block_write_bytes are deltas of Linux /proc/self/io read_bytes and write_bytes across prepare_mels."
+  },
+  "prepared_artifacts": 66,
+  "prepared_artifact_file_bytes": 16106848,
+  "feature_median_seconds": {
+    "default": 0.8234905200006324,
+    "cold": 1.4894600420011557,
+    "warm": 0.05561950999981491
+  },
+  "feature_preparation": [
+    {
+      "rep": 1,
+      "arm": "default",
+      "seconds": 0.8234905200006324,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 401408,
+      "block_write_bytes": 16224256
+    },
+    {
+      "rep": 1,
+      "arm": "cold",
+      "seconds": 0.9570786009990115,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 16240640
+    },
+    {
+      "rep": 1,
+      "arm": "warm",
+      "seconds": 0.08212359000026481,
+      "hits": 66,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 4206592,
+      "block_write_bytes": 0
+    },
+    {
+      "rep": 2,
+      "arm": "warm",
+      "seconds": 0.05149393899955612,
+      "hits": 66,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 0
+    },
+    {
+      "rep": 2,
+      "arm": "default",
+      "seconds": 3.9394073340008617,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 16224256
+    },
+    {
+      "rep": 2,
+      "arm": "cold",
+      "seconds": 2.7295252479998453,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 3145728,
+      "block_write_bytes": 16240640
+    },
+    {
+      "rep": 3,
+      "arm": "cold",
+      "seconds": 1.4894600420011557,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 16240640
+    },
+    {
+      "rep": 3,
+      "arm": "warm",
+      "seconds": 0.05561950999981491,
+      "hits": 66,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 0
+    },
+    {
+      "rep": 3,
+      "arm": "default",
+      "seconds": 0.42661396599942236,
+      "hits": 0,
+      "count": 66,
+      "digest": "555237da90d6dcfc06dea413e273d061d256a48f5e50cd4c4a0ae36fa4efbb57",
+      "block_read_bytes": 0,
+      "block_write_bytes": 16224256
+    }
+  ],
+  "training": [
+    {
+      "repetition": 1,
+      "arm": "default",
+      "wall_seconds": 56.840565274000255,
+      "unequal_adapter_values": 0,
+      "adapter_values": 2883584,
+      "voice_feature_cache_enabled": false,
+      "voice_feature_cache_hits": 0,
+      "voice_feature_cache_misses": 66,
+      "voice_feature_prepare_seconds": 0.687898165999286,
+      "total_seconds": 21.560746307000954,
+      "steps": 4,
+      "loss": 0.5014448761940002,
+      "held_out_loss_before": 0.685764213403066,
+      "held_out_loss_after": 0.6856331527233124,
+      "train_recordings": 60,
+      "validation_recordings": 6,
+      "adapter_tensor_sha256": "b91d998bf381e25bc359039b3852f65053d809cd423dabc2c671c85bda3cf100",
+      "host_peak_rss_bytes": 3384053760,
+      "training_seconds": 8.948383637998631,
+      "trainable_parameters": 2883584
+    },
+    {
+      "repetition": 1,
+      "arm": "cold",
+      "wall_seconds": 70.73547235600017,
+      "unequal_adapter_values": 0,
+      "adapter_values": 2883584,
+      "voice_feature_cache_enabled": true,
+      "voice_feature_cache_hits": 0,
+      "voice_feature_cache_misses": 66,
+      "voice_feature_prepare_seconds": 0.4862989649991505,
+      "total_seconds": 23.630618821998723,
+      "steps": 4,
+      "loss": 0.5014448761940002,
+      "held_out_loss_before": 0.685764213403066,
+      "held_out_loss_after": 0.6856331527233124,
+      "train_recordings": 60,
+      "validation_recordings": 6,
+      "adapter_tensor_sha256": "b91d998bf381e25bc359039b3852f65053d809cd423dabc2c671c85bda3cf100",
+      "host_peak_rss_bytes": 3466489856,
+      "training_seconds": 10.606083135000517,
+      "trainable_parameters": 2883584
+    },
+    {
+      "repetition": 1,
+      "arm": "warm",
+      "wall_seconds": 37.463227453999934,
+      "unequal_adapter_values": 0,
+      "adapter_values": 2883584,
+      "voice_feature_cache_enabled": true,
+      "voice_feature_cache_hits": 66,
+      "voice_feature_cache_misses": 0,
+      "voice_feature_prepare_seconds": 0.07615651400010393,
+      "total_seconds": 24.87414015200011,
+      "steps": 4,
+      "loss": 0.5014448761940002,
+      "held_out_loss_before": 0.685764213403066,
+      "held_out_loss_after": 0.6856331527233124,
+      "train_recordings": 60,
+      "validation_recordings": 6,
+      "adapter_tensor_sha256": "b91d998bf381e25bc359039b3852f65053d809cd423dabc2c671c85bda3cf100",
+      "host_peak_rss_bytes": 3390480384,
+      "training_seconds": 11.441446023998651,
+      "trainable_parameters": 2883584
+    }
+  ]
+}

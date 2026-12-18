@@ -2465,6 +2465,109 @@
     peak_host_ram: {ptr: /peak_host_ram_gb, unit: GB}
     s_per_step: {ptr: /s_per_step, unit: s, receipt: docs/validation/int/4090/qwen4/plan/def4096/summary.json, method: the median of updates 2..N (the run's events.jsonl)}
 
+# Qwen4-35B-A3B-FP8 at 2,048 tokens, one row a micro-batch, four a step, no dropout, NF4 experts: the
+# certified 2k row's config (120 agent-trace rows cut at 2,048 tokens) with path efficient named, 30
+# updates on the RTX 4090 at 74ce147f8. Its adapter is the sequential loop's bit for bit (10f857721589a871,
+# the certified run's), at 5.4 s an update against the sequential loop's 10.4.
+# No peak_host_ram: the receipt's is ru_maxrss, which counts the checkpoint's and the PLE table's memory-mapped
+# file pages (reclaimable page cache); the sequential loop's run of the same rows read 42.7 GiB on the same box.
+- id: qwen4-35b-a3b-fp8-rtx4090-nf4-2048-1x4
+  receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/receipt.json
+  key:
+    model: {ptr: /model_name_or_path, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    quantization: {ptr: /quantization, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    seq_len: {ptr: /max_seq_length, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    grad_accum: {ptr: /gradient_accumulation_steps, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    lora_rank: {ptr: /lora_rank, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    offload: {ptr: /data/offload_embeddings_and_head, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/events.jsonl, select: {event_type: setup}}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/config.resolved.json}
+    targets: default     # lora_target_modules unset: the adapters beside the experts trained too (poros.plan.make._with_its_adapters)
+  host: {os: Linux, harness: poros agents train, dataset: "120 agent-trace rows, every one cut at 2,048 tokens or shorter",
+         note: "--seq-len 2048 path=efficient, 1 row x 4 micro-batches, lora_dropout 0; NF4 experts held in RAM (the default)"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    s_per_step: {ptr: /s_per_step, unit: s, receipt: docs/validation/int/4090/qwen4/plan/eff2048x4/summary.json, method: the median of updates 2..N (the run's events.jsonl)}
+
+# Qwen4-35B-A3B-FP8 at 1,024 tokens, 1 row a micro-batch, 4 a step, no dropout, NF4 experts, on the RTX 4090
+# with its allocator capped at 12 GiB (torch.cuda.set_per_process_memory_fraction): the certified 1x4 row's config
+# and tokens at its defaults, 30 updates at f836a6caa. The expert adapters' optimizer state went to host RAM before
+# update 1's step (poros.train.compute._state_before_first_step; its config.resolved.json's
+# ran_compute.optimizer_state), so the cell is keyed state: host and plans only a run the plan puts there
+# (poros.plan.make._state_to_host_plan). Its adapter is the certified run's bit for bit. No peak_host_ram: the
+# receipt's is ru_maxrss, which counts memory-mapped file pages.
+- id: qwen4-35b-a3b-fp8-rtx4090-nf4-1024-1x4-host-state
+  receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/receipt.json
+  key:
+    model: {ptr: /model_name_or_path, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    quantization: {ptr: /quantization, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    seq_len: {ptr: /max_seq_length, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    grad_accum: {ptr: /gradient_accumulation_steps, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    lora_rank: {ptr: /lora_rank, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    offload: {ptr: /data/offload_embeddings_and_head, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/events.jsonl, select: {event_type: setup}}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/config.resolved.json}
+    targets: default     # lora_target_modules unset: the adapters beside the experts trained too
+    state: host          # ran_compute.optimizer_state: host (the expert optimizer state in host RAM)
+  host: {os: Linux, harness: poros agents train, dataset: "120 agent-trace rows, every one cut at 1,024 tokens or shorter",
+         note: "--seq-len 1024, 1 x 4, lora_dropout 0, defaults; the allocator capped at 12 GiB (set_per_process_memory_fraction)"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    s_per_step: {ptr: /s_per_step, unit: s, receipt: docs/validation/int/4090/qwen4/plan/host1x4c12/summary.json, method: the median of updates 2..N (the run's events.jsonl)}
+
+# Qwen4-35B-A3B-FP8 at 1,024 tokens, 4 rows a micro-batch, 1 a step, no dropout, NF4 experts, on the RTX 4090
+# with its allocator capped at 12 GiB (torch.cuda.set_per_process_memory_fraction): the certified 4x1 row's config
+# and tokens at its defaults, 30 updates at f836a6caa. The expert adapters' optimizer state went to host RAM before
+# update 1's step (poros.train.compute._state_before_first_step; its config.resolved.json's
+# ran_compute.optimizer_state), so the cell is keyed state: host and plans only a run the plan puts there
+# (poros.plan.make._state_to_host_plan). Its adapter is the certified run's bit for bit. No peak_host_ram: the
+# receipt's is ru_maxrss, which counts memory-mapped file pages.
+- id: qwen4-35b-a3b-fp8-rtx4090-nf4-1024-4x1-host-state
+  receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/receipt.json
+  key:
+    model: {ptr: /model_name_or_path, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    quantization: {ptr: /quantization, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    seq_len: {ptr: /max_seq_length, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    block_size: null     # poros.moe streams per expert; block_size does not apply
+    batch: {ptr: /per_device_batch_size, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    grad_accum: {ptr: /gradient_accumulation_steps, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    lora_rank: {ptr: /lora_rank, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    lora_dropout: {ptr: /lora_dropout, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    load_strategy: null  # poros.moe has its own streamed loader
+    selfcheck: false     # config.resolved.json: startup_parity_selfcheck off
+    entry: moe
+    gpu: {ptr: /gpu/name}
+    path: {ptr: /path, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    offload: {ptr: /data/offload_embeddings_and_head, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/events.jsonl, select: {event_type: setup}}
+    moe_compute: {ptr: /ran_compute/moe_expert_compute, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    expert_cache: {ptr: /moe_expert_cache_gib, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/config.resolved.json}
+    targets: default     # lora_target_modules unset: the adapters beside the experts trained too
+    state: host          # ran_compute.optimizer_state: host (the expert optimizer state in host RAM)
+  host: {os: Linux, harness: poros agents train, dataset: "120 agent-trace rows, every one cut at 1,024 tokens or shorter",
+         note: "--seq-len 1024, 4 x 1, lora_dropout 0, defaults; the allocator capped at 12 GiB (set_per_process_memory_fraction)"}
+  fields:
+    peak_vram_allocated: {ptr: /peak_vram_allocated_gb, unit: GB}
+    peak_vram_reserved: {ptr: /peak_vram_reserved_gb, unit: GB}
+    s_per_step: {ptr: /s_per_step, unit: s, receipt: docs/validation/int/4090/qwen4/plan/host4x1c12/summary.json, method: the median of updates 2..N (the run's events.jsonl)}
+
 # Qwen4-35B-A3B-FP8 at 512 tokens, NF4 experts: the plain command on the RTX 4090 with another
 # process holding 7.6 GiB (15.5 GiB free, as a 16 GB card has), 4 updates at commit f6921efb0.
 # Memory only: four updates are mostly warm-up, so no step time is taken from it.

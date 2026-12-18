@@ -1,0 +1,190 @@
+{
+  "model": {
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "base": null
+  },
+  "verified_checkpoint_files": {
+    "audiovae.pth": {
+      "bytes": 376951122,
+      "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1"
+    },
+    "config.json": {
+      "bytes": 4336,
+      "git-blob-sha1": "792f1c223ed607f9e508c0a0deb15dd9532483be"
+    },
+    "model.safetensors": {
+      "bytes": 4580080592,
+      "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d"
+    },
+    "special_tokens_map.json": {
+      "bytes": 1632,
+      "git-blob-sha1": "8619dda6f3eb6d60d0a1bb274820054e46f41699"
+    },
+    "tokenizer.json": {
+      "bytes": 3676772,
+      "git-blob-sha1": "41a5c2a8dba4058dd1ad73fb898abf5e4f64f0f9"
+    },
+    "tokenizer_config.json": {
+      "bytes": 5059,
+      "git-blob-sha1": "fecf4cdae73b57053cac2ad34c67febbe4e4f08b"
+    }
+  },
+  "runtime": {
+    "upstream": "voxcpm==2.0.3",
+    "torch": "2.11.0+cpu",
+    "transformers": "4.57.6",
+    "device": "cpu",
+    "threads": 2
+  },
+  "data": {
+    "dataset": "LJSpeech 1.1",
+    "source": "https://keithito.com/LJ-Speech-Dataset/",
+    "train_clip": "<id>",
+    "reference_clip": "<id>",
+    "train_sha256": "bc888b45778e5d51cccd6e97f88be0cfbfc0b1a927294667017bd94bcadac2b0",
+    "reference_sha256": "632c456653614aa3a9663a74fc5c7239fea46d4a7c3de6ce30d271a70fa195d6"
+  },
+  "recipe": {
+    "steps": 2,
+    "lr": 0.0001,
+    "rank": 8,
+    "max_length": 256,
+    "seed": 42,
+    "target_projections": [
+      "lm_to_dit_proj",
+      "res_to_dit_proj"
+    ]
+  },
+  "cpu_training_comparison": {
+    "resident": {
+      "execution": "resident",
+      "cache_enabled": false,
+      "cache_observations": null,
+      "steps": [
+        {
+          "step": 1,
+          "id": "train-1",
+          "loss": 0.9407453536987305,
+          "grad_norm": 0.013990487903356552,
+          "seconds": 17.858683303998987
+        },
+        {
+          "step": 2,
+          "id": "train-1",
+          "loss": 0.9433037638664246,
+          "grad_norm": 0.011095957830548286,
+          "seconds": 19.56452212699878
+        }
+      ],
+      "training_wall_seconds": 37.4259153389994,
+      "trainable_parameters": 49152,
+      "adapter_delta_l2": 0.024072896523698394,
+      "streamed_blocks": {},
+      "adapter_sha256": "2182b19894ab7ada59b36d5b1786dc55d655e22021cd165aeaa79f4b76bf38ac"
+    },
+    "streamed": {
+      "execution": "streamed",
+      "cache_enabled": true,
+      "cache_observations": {
+        "hits": 1,
+        "misses": 1
+      },
+      "steps": [
+        {
+          "step": 1,
+          "id": "train-1",
+          "loss": 0.9407453536987305,
+          "grad_norm": 0.013990487903356552,
+          "seconds": 18.38526908499989
+        },
+        {
+          "step": 2,
+          "id": "train-1",
+          "loss": 0.9433037638664246,
+          "grad_norm": 0.011095957830548286,
+          "seconds": 13.01227663499958
+        }
+      ],
+      "training_wall_seconds": 31.40182249100144,
+      "trainable_parameters": 49152,
+      "adapter_delta_l2": 0.024072896523698394,
+      "streamed_blocks": {
+        "base_lm": 28,
+        "residual_lm": 8,
+        "audio_encoder": 12,
+        "flow_dit": 12
+      },
+      "adapter_sha256": "2182b19894ab7ada59b36d5b1786dc55d655e22021cd165aeaa79f4b76bf38ac"
+    }
+  },
+  "sampling": {
+    "script": "Good morning.",
+    "direction": "warmly",
+    "seed": 42,
+    "diffusion_steps": 10,
+    "samples": {
+      "base": {
+        "file": "base-good-morning.wav",
+        "frames": 53760,
+        "sample_rate": 48000,
+        "duration_seconds": 1.12,
+        "sha256": "be957b8adcafb65851686c8f610645140bae8a4b128dc17c55960657f332222f"
+      },
+      "adapted": {
+        "file": "adapted-good-morning.wav",
+        "frames": 46080,
+        "sample_rate": 48000,
+        "duration_seconds": 0.96,
+        "sha256": "6b4f752e11472c52fc51764d11f4fdf5958413b3a211979d75399848f3b74316"
+      }
+    },
+    "portable_adapted_replay_byte_equal": true
+  },
+  "quality": {
+    "asr": [
+      "openai/whisper-tiny.en",
+      "87c7102498dcde7456f24cfd30239ca606ed9063"
+    ],
+    "speaker_encoder": [
+      "microsoft/wavlm-base-plus-sv",
+      "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+    ],
+    "reference": "reference.wav",
+    "rows": [
+      {
+        "arm": "base",
+        "text": "Good morning.",
+        "file": "base-good-morning.wav",
+        "transcription": "Good morning!",
+        "speaker_cosine": 0.9137414693832397,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 2
+      },
+      {
+        "arm": "adapted",
+        "text": "Good morning.",
+        "file": "adapted-good-morning.wav",
+        "transcription": "Good morning!",
+        "speaker_cosine": 0.8798774480819702,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "words": 2
+      }
+    ],
+    "summary": {
+      "adapted": {
+        "corpus_wer": 0.0,
+        "speaker_cosine_mean": 0.8798774480819702
+      },
+      "base": {
+        "corpus_wer": 0.0,
+        "speaker_cosine_mean": 0.9137414693832397
+      }
+    }
+  },
+  "scope": "One narrator, one held-out two-word script, one two-step run per cache/placement arm on CPU."
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "Timing scorer calibration on original camera and microphone recordings. No model generated these samples. Two wood strikes come from the same recording.",
+  "source": "Greatest Hits, Owens et al., Visually Indicated Sounds (2016).",
+  "project": "https://andrewowens.com/vis/index.html",
+  "fps": "30000/1001",
+  "max_offset_ms": 42,
+  "protocol": "Contact frames and crop windows were selected by stepping through muted video before scoring audio. Contact is the first frame with tip contact on wood or visibly displaced gravel. Source motion blur and frame exposure limit visual precision. Audio offset is relative to the annotated video frame PTS, with positive meaning sound arrives late. Controls remux the same streams with a 120 ms delay on one track.",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sources": {
+    "wood0": {
+      "filename": "2015-10-03-13-39-43-132_denoised_thumb.mp4",
+      "url": "https://andrewowens.com/vis/vis-data/2015-10-03-13-39-43-132_denoised_thumb.mp4",
+      "sha256": "62526301b5271c2b68bf6cd90676ad3db5b1007bb34b4e7d18912b3237a34ae8"
+    },
+    "gravel0": {
+      "filename": "2015-09-29-15-02-39-1_denoised_thumb.mp4",
+      "url": "https://andrewowens.com/vis/vis-data/2015-09-29-15-02-39-1_denoised_thumb.mp4",
+      "sha256": "caddeda4a878ab8ddb68554ebf35ec6e1f5ec01b88fe5097f7f88d168a53f6d1"
+    }
+  },
+  "events": [
+    {
+      "source": "wood0",
+      "start_frame": 36,
+      "end_frame_exclusive": 53,
+      "contact_frame": 44,
+      "results": [
+        {
+          "injected_offset_ms": 0,
+          "passed": true,
+          "offset_ms": 15.291666666666666
+        },
+        {
+          "injected_offset_ms": -120,
+          "passed": false,
+          "offset_ms": -104.70833333333333
+        },
+        {
+          "injected_offset_ms": 120,
+          "passed": false,
+          "offset_ms": 135.29166666666666
+        }
+      ]
+    },
+    {
+      "source": "wood0",
+      "start_frame": 53,
+      "end_frame_exclusive": 70,
+      "contact_frame": 61,
+      "results": [
+        {
+          "injected_offset_ms": 0,
+          "passed": true,
+          "offset_ms": 17.385416666666668
+        },
+        {
+          "injected_offset_ms": -120,
+          "passed": false,
+          "offset_ms": -102.61458333333333
+        },
+        {
+          "injected_offset_ms": 120,
+          "passed": false,
+          "offset_ms": 137.38541666666666
+        }
+      ]
+    },
+    {
+      "source": "gravel0",
+      "start_frame": 10,
+      "end_frame_exclusive": 29,
+      "contact_frame": 19,
+      "results": [
+        {
+          "injected_offset_ms": 0,
+          "passed": true,
+          "offset_ms": -19.09375
+        },
+        {
+          "injected_offset_ms": -120,
+          "passed": false,
+          "offset_ms": -139.09375
+        },
+        {
+          "injected_offset_ms": 120,
+          "passed": false,
+          "offset_ms": 100.90625
+        }
+      ]
+    }
+  ],
+  "reduced_ltx_training": {
+    "scope": "Reduced native LTX-2 training-path check using recorded inputs. This small random checkpoint and limited vocabulary cannot establish semantic output quality or full-weight GPU performance.",
+    "checkpoint_fixture": "tests/diffusion/test_direct_ltx.py::_local_pipeline",
+    "checkpoint_component_sha256": {
+      "audio_vae/diffusion_pytorch_model.safetensors": "3c50e6d099b8aceb418947c62a0d276775ef58f6bf2fb892f55540916c8ed1bd",
+      "connectors/diffusion_pytorch_model.safetensors": "e67336eb058060c889a8cf3c412663042dc116de9e1584f044266f3f6f10dda9",
+      "text_encoder/model.safetensors": "4ecf37f0825c8e83c2eeab7f0ddc08e5be6695f2a56b0b231de35328fd6487d8",
+      "transformer/diffusion_pytorch_model.safetensors": "fb166dcd29b143e8f9b67eba4d5e86c582cc6ff12dce64011abc0ad6d73620dc",
+      "vae/diffusion_pytorch_model.safetensors": "e23be4754d4efbb83e8e1d61587fd14de8f5fa285008be92ed1edb9368d4d279",
+      "vocoder/diffusion_pytorch_model.safetensors": "064caeaae139e90b0334db9e783d3050992bc2b99a3f64706ca94915389b9221"
+    },
+    "train_events": [
+      "wood0 contact frame 44",
+      "wood0 contact frame 61"
+    ],
+    "held_out_events": [
+      "gravel0 contact frame 19"
+    ],
+    "train_caption": "A drumstick hits the top of a wooden cabinet.",
+    "held_out_caption": "A drumstick strikes gravel and sends debris outward.",
+    "device": "cpu",
+    "training": {
+      "steps": 8,
+      "rank": 2,
+      "seed": 42,
+      "fps": 24,
+      "frames": 9,
+      "width": 32,
+      "height": 32,
+      "max_sequence_length": 8,
+      "learning_rate": 0.0001,
+      "execution": "streamed",
+      "train_dtype": "fp32"
+    },
+    "metrics": {
+      "joint": {
+        "held_out_video_loss_before": 1.794533133506775,
+        "held_out_loss_before": 2.8401546478271484,
+        "held_out_audio_loss_before": 1.045621395111084,
+        "held_out_video_loss_after": 1.7915741205215454,
+        "held_out_loss_after": 2.836782932281494,
+        "held_out_audio_loss_after": 1.0452086925506592,
+        "train_clips": 2,
+        "validation_rows": 1,
+        "trainable_parameters": 1088
+      },
+      "audio-to-video": {
+        "held_out_video_loss_before": 1.7507390975952148,
+        "held_out_loss_before": 1.7507390975952148,
+        "held_out_video_loss_after": 1.7452043294906616,
+        "held_out_loss_after": 1.7452043294906616,
+        "train_clips": 2,
+        "validation_rows": 1,
+        "trainable_parameters": 1088
+      }
+    }
+  }
+}

@@ -1,0 +1,3905 @@
+{
+  "date": "2026-12-08",
+  "runs": {
+    "wan_cuda_block": {
+      "device": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "model": "wan",
+      "depth": 1,
+      "text_condition": "zero",
+      "source": {
+        "source_revision": "b8fff7315c768468a5333511427288870b2e9635",
+        "tensors": 42,
+        "source_bytes": 1014973184,
+        "native_parameters_loaded": 253743296
+      },
+      "rank": 4,
+      "seed": 27,
+      "max_abs_adapter_difference": 0.0,
+      "arms": {
+        "resident": {
+          "heldout_before": 1.9164289236068726,
+          "heldout_after": 1.9133085012435913,
+          "peak_vram_bytes": 539433984,
+          "h2d_bytes": 0,
+          "step_seconds": [
+            0.5459706010000218,
+            0.04543695300003492,
+            0.03643905600006292,
+            0.032948039999951106
+          ]
+        },
+        "streamed": {
+          "heldout_before": 1.9164289236068726,
+          "heldout_after": 1.9133085012435913,
+          "peak_vram_bytes": 539433984,
+          "h2d_bytes": 3273134080,
+          "step_seconds": [
+            0.21996598800001266,
+            0.39757000999998127,
+            0.5659532529999751,
+            0.6043742030000203
+          ]
+        }
+      },
+      "receipt_sha256": "8d626435d2bb87cd4904e3e75d54e6fd9cccb1d604cddbde8e65182d22ef1374"
+    },
+    "flux_cuda_block": {
+      "device": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "model": "flux",
+      "depth": 1,
+      "text_condition": "zero",
+      "source": {
+        "source_revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "tensors": 25,
+        "source_bytes": 880804864,
+        "native_parameters_loaded": 440402432
+      },
+      "rank": 4,
+      "seed": 27,
+      "max_abs_adapter_difference": 2.2992026060819626e-08,
+      "arms": {
+        "resident": {
+          "heldout_before": 1291.0589599609375,
+          "heldout_after": 1258.2760009765625,
+          "peak_vram_bytes": 914818560,
+          "h2d_bytes": 0,
+          "step_seconds": [
+            0.4949921229999745,
+            0.02497699300010936,
+            0.02643872199996622,
+            0.02233886000021812
+          ]
+        },
+        "streamed": {
+          "heldout_before": 1291.0589599609375,
+          "heldout_after": 1258.2760009765625,
+          "peak_vram_bytes": 913901056,
+          "h2d_bytes": 4907345920,
+          "step_seconds": [
+            0.25872944799994,
+            0.27828772100019705,
+            0.2726066569998693,
+            0.2597224659998574
+          ]
+        }
+      },
+      "receipt_sha256": "98ada9cd4516c7ec5d9ae1b4153d1ab9acb20c74046bc56b4f4cfe40a4d9bca8"
+    },
+    "ming_cpu_cached": {
+      "cache_prepare_seconds": 3.3658495979998406,
+      "median_training_seconds": {
+        "online": 23.14706736000153,
+        "cached": 11.743075214000783,
+        "cached_streamed": 12.822043197000312
+      },
+      "threads": 2
+    },
+    "directions": {
+      "timing": {
+        "ming": {
+          "base": {
+            "lines": {
+              "LJ040-0098": {
+                "seed": 2026,
+                "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+                "slow": 5.12,
+                "fast": 5.2,
+                "slow_minus_fast_seconds": -0.08
+              },
+              "LJ015-0016": {
+                "seed": 2027,
+                "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+                "slow": 5.36,
+                "fast": 5.04,
+                "slow_minus_fast_seconds": 0.32
+              }
+            },
+            "correct": 1,
+            "total": 2
+          },
+          "adapted": {
+            "lines": {
+              "LJ040-0098": {
+                "seed": 2026,
+                "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+                "slow": 5.28,
+                "fast": 5.2,
+                "slow_minus_fast_seconds": 0.08
+              },
+              "LJ015-0016": {
+                "seed": 2027,
+                "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+                "slow": 5.36,
+                "fast": 5.6,
+                "slow_minus_fast_seconds": -0.24
+              }
+            },
+            "correct": 1,
+            "total": 2
+          }
+        },
+        "vox": {
+          "base": {
+            "lines": {
+              "LJ040-0098": {
+                "seed": 2026,
+                "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+                "slow": 5.12,
+                "fast": 4.48,
+                "slow_minus_fast_seconds": 0.64
+              },
+              "LJ015-0016": {
+                "seed": 2027,
+                "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+                "slow": 6.08,
+                "fast": 4.96,
+                "slow_minus_fast_seconds": 1.12
+              }
+            },
+            "correct": 2,
+            "total": 2
+          },
+          "adapted": {
+            "lines": {
+              "LJ040-0098": {
+                "seed": 2026,
+                "text": "Marguerite Oswald worked in miscellaneous jobs after her divorce from Ekdahl.",
+                "slow": 4.8,
+                "fast": 4.16,
+                "slow_minus_fast_seconds": 0.64
+              },
+              "LJ015-0016": {
+                "seed": 2027,
+                "text": "the failure and subsequent sentence of the bankers Messrs. Strahan, Paul, and Bates,",
+                "slow": 5.92,
+                "fast": 5.28,
+                "slow_minus_fast_seconds": 0.64
+              }
+            },
+            "correct": 2,
+            "total": 2
+          }
+        }
+      },
+      "word_errors": {
+        "ming_base_slow": {
+          "errors": 5,
+          "words": 24,
+          "deletions": 0
+        },
+        "ming_base_fast": {
+          "errors": 5,
+          "words": 24,
+          "deletions": 0
+        },
+        "ming_adapted_slow": {
+          "errors": 4,
+          "words": 24,
+          "deletions": 0
+        },
+        "ming_adapted_fast": {
+          "errors": 7,
+          "words": 24,
+          "deletions": 0
+        },
+        "vox_base_slow": {
+          "errors": 2,
+          "words": 24,
+          "deletions": 0
+        },
+        "vox_base_fast": {
+          "errors": 6,
+          "words": 24,
+          "deletions": 0
+        },
+        "vox_adapted_slow": {
+          "errors": 2,
+          "words": 24,
+          "deletions": 0
+        },
+        "vox_adapted_fast": {
+          "errors": 3,
+          "words": 24,
+          "deletions": 0
+        }
+      },
+      "asr": "openai/whisper-tiny.en@87c7102498dcde7456f24cfd30239ca606ed9063"
+    },
+    "sana_scratch": {
+      "model": "Efficient-Large-Model/Sana_600M_512px_diffusers",
+      "reference_revision": "83d7a190bfd1fd070570a793d2dab5c7a3231b9d",
+      "trainable_parameters": 591747872,
+      "train_rows": 4,
+      "held_out_rows": 2,
+      "end_step": 4,
+      "held_out_mse_before": {
+        "mean": 2.4383383989334106,
+        "per_draw": [
+          2.6368820667266846,
+          2.6067588329315186,
+          2.2704100608825684,
+          2.239302635192871
+        ]
+      },
+      "held_out_mse_after": {
+        "mean": 1.8835442066192627,
+        "per_draw": [
+          1.983992099761963,
+          1.9561526775360107,
+          1.7876278162002563,
+          1.8064042329788208
+        ]
+      },
+      "reload_max_abs_delta": 0.0,
+      "host_rss_peak_through_training_bytes": 3174731776
+    },
+    "ace_sung": {
+      "asr": [
+        "openai/whisper-tiny.en",
+        "87c7102498dcde7456f24cfd30239ca606ed9063"
+      ],
+      "lyrics": "Silent night, holy night.",
+      "click_controls": [
+        {
+          "reference_bpm": 84,
+          "beats_seconds": [
+            0.22,
+            0.93,
+            1.64,
+            2.36,
+            3.07,
+            3.79,
+            4.5,
+            5.22,
+            5.93,
+            6.64,
+            7.36
+          ],
+          "bpm": 84.50704225352113
+        },
+        {
+          "reference_bpm": 126,
+          "beats_seconds": [
+            0.21,
+            0.69,
+            1.17,
+            1.64,
+            2.12,
+            2.59,
+            3.07,
+            3.55,
+            4.02,
+            4.5,
+            4.98,
+            5.45,
+            5.93,
+            6.4,
+            6.88,
+            7.36,
+            7.83
+          ],
+          "bpm": 125.0
+        }
+      ],
+      "scope": "Short a cappella recording. The beat tracker can select another metrical level. Check the recorded control before interpreting generated tempo.",
+      "title": "Silent Night",
+      "score_rows": [
+        {
+          "arm": "recorded",
+          "requested_bpm": 84,
+          "transcript": "Silent night, Oooolly night",
+          "wer": 0.25,
+          "hits": 3,
+          "deletions": 0,
+          "insertions": 0,
+          "substitutions": 1,
+          "beat_tracker_bpm": 139.53488372093022
+        },
+        {
+          "arm": "base",
+          "requested_bpm": 84,
+          "transcript": "you",
+          "wer": 1.0,
+          "hits": 0,
+          "deletions": 3,
+          "insertions": 0,
+          "substitutions": 1,
+          "beat_tracker_bpm": 136.36363636363637
+        },
+        {
+          "arm": "adapted",
+          "requested_bpm": 84,
+          "transcript": "you",
+          "wer": 1.0,
+          "hits": 0,
+          "deletions": 3,
+          "insertions": 0,
+          "substitutions": 1,
+          "beat_tracker_bpm": 136.36363636363637
+        },
+        {
+          "arm": "adapted_tempo",
+          "requested_bpm": 126,
+          "transcript": "you",
+          "wer": 1.0,
+          "hits": 0,
+          "deletions": 3,
+          "insertions": 0,
+          "substitutions": 1,
+          "beat_tracker_bpm": 136.36363636363637
+        }
+      ]
+    },
+    "wan_camera_controls": {
+      "0070": {
+        "replay": {
+          "status": "measured",
+          "trajectory_cosine": 1.0000000000000002,
+          "motion_amplitude_ratio": 1.0,
+          "relative_trajectory_rmse": 0.0
+        },
+        "frozen": {
+          "status": "near_static",
+          "motion_amplitude_ratio": 0.0
+        },
+        "flicker": {
+          "status": "near_static",
+          "motion_amplitude_ratio": 0.0
+        },
+        "reversed": {
+          "status": "measured",
+          "trajectory_cosine": -0.042201360170864,
+          "motion_amplitude_ratio": 1.1028267056897323,
+          "relative_trajectory_rmse": 1.5196408512567
+        }
+      },
+      "0082": {
+        "replay": {
+          "status": "measured",
+          "trajectory_cosine": 1.0000000000000002,
+          "motion_amplitude_ratio": 1.0,
+          "relative_trajectory_rmse": 0.0
+        },
+        "frozen": {
+          "status": "near_static",
+          "motion_amplitude_ratio": 0.0
+        },
+        "flicker": {
+          "status": "near_static",
+          "motion_amplitude_ratio": 0.0
+        },
+        "reversed": {
+          "status": "measured",
+          "trajectory_cosine": -0.8904407743707411,
+          "motion_amplitude_ratio": 1.02971340087148,
+          "relative_trajectory_rmse": 1.9733492554634542
+        }
+      }
+    },
+    "flux_full_cpu": {
+      "source": {
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "sha256": "e109674697ffa1a3983126e32512f5428a9442bd8df59f9c95566ee90a473bb6",
+        "tensors": 169,
+        "native_parameters_loaded": 3875544576,
+        "dual_blocks": 5,
+        "single_blocks": 20
+      },
+      "model": "black-forest-labs/FLUX.2-klein-base-4B",
+      "rank": 4,
+      "max_abs_adapter_difference": 0.0,
+      "parity_passed": true,
+      "arms": {
+        "resident": {
+          "base_test_mse": [
+            0.9031765460968018,
+            1.0913149118423462,
+            0.6071823835372925,
+            0.6482065320014954
+          ],
+          "adapter_test_mse": [
+            0.903204619884491,
+            1.0912309885025024,
+            0.606940507888794,
+            0.647914469242096
+          ],
+          "reload_val_mse": [
+            0.9173848628997803,
+            1.1201115846633911,
+            0.7501794695854187,
+            0.7856062054634094
+          ],
+          "adapter_params": 4177920
+        },
+        "streamed": {
+          "base_test_mse": [
+            0.9031765460968018,
+            1.0913149118423462,
+            0.6071823835372925,
+            0.6482065320014954
+          ],
+          "adapter_test_mse": [
+            0.903204619884491,
+            1.0912309885025024,
+            0.606940507888794,
+            0.647914469242096
+          ],
+          "reload_val_mse": [
+            0.9173848628997803,
+            1.1201115846633911,
+            0.7501794695854187,
+            0.7856062054634094
+          ],
+          "adapter_params": 4177920
+        }
+      },
+      "receipt_sha256": "28bc94407a2b590ac9a3c7c34366aa0486b9b38139195ef4b858362c5e7f8d2d"
+    },
+    "flux-native": {
+      "resident": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3879722496,
+        "adapter_parameters": 4177920,
+        "rank": 4,
+        "seed": 27,
+        "steps": 8,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 4,
+        "val_rows": 4,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+        "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+        "held_out_base_mse": [
+          1.1511385440826416,
+          0.7489476203918457,
+          0.8063629865646362,
+          1.0821563005447388
+        ],
+        "held_out_adapter_mse": [
+          1.1487126350402832,
+          0.7399883270263672,
+          0.791211724281311,
+          1.0794956684112549
+        ],
+        "held_out_reload_mse": [
+          1.1487126350402832,
+          0.7399883270263672,
+          0.791211724281311,
+          1.0794956684112549
+        ],
+        "adapter_sha256": "5f96f8c1bb35035cee3e47c3fa60eea42db166988543e4211967edd3c8ee9738",
+        "model_build_seconds": 10.071239916000195,
+        "peak_allocated_bytes": 7950796800,
+        "peak_reserved_bytes": 8019509248,
+        "process_peak_rss_bytes": 5386670080,
+        "receipt_sha256": "17bb19bd18245b26e77fd7264d93a4d67c8c8c9533c79d5f204b2b4892cf6908",
+        "step_times_seconds": [
+          1.0500597929999458,
+          0.47359805899986895,
+          0.47551791800015053,
+          0.4763981520000016,
+          0.45861827199996696,
+          0.4598040040000342,
+          0.45893351099994106,
+          1.2269333999997798
+        ]
+      },
+      "streamed": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3879722496,
+        "adapter_parameters": 4177920,
+        "rank": 4,
+        "seed": 27,
+        "steps": 8,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 4,
+        "val_rows": 4,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+        "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+        "held_out_base_mse": [
+          1.1511385440826416,
+          0.7489476203918457,
+          0.8063629865646362,
+          1.0821563005447388
+        ],
+        "held_out_adapter_mse": [
+          1.1486517190933228,
+          0.7401800155639648,
+          0.7913525104522705,
+          1.0794897079467773
+        ],
+        "held_out_reload_mse": [
+          1.1486517190933228,
+          0.7401800155639648,
+          0.7913525104522705,
+          1.0794897079467773
+        ],
+        "adapter_sha256": "49375cf8df99a11f70f4749b3e4c962870fa77c02cf383d08e098e174ba32f9e",
+        "model_build_seconds": 6.693678200999784,
+        "peak_allocated_bytes": 1034254336,
+        "peak_reserved_bytes": 1461714944,
+        "host_to_device_bytes": 176664453120,
+        "process_peak_rss_bytes": 9696575488,
+        "receipt_sha256": "3386cc8e9251d7edc8661846372edfa57deb32bc035c043783db1b4313081e88",
+        "step_times_seconds": [
+          41.933919277000314,
+          20.30587077400014,
+          4.2040376840000135,
+          3.993385535000016,
+          3.7925694249997832,
+          3.8020128319999458,
+          4.0783487409999,
+          3.7546574549996876
+        ]
+      },
+      "comparison": {
+        "resident_over_streamed_training_time": 0.05916118138125268,
+        "streamed_over_resident_peak_allocated": 0.13008184739421336,
+        "max_abs_adapter_difference": 0.0010325572220608592,
+        "max_abs_held_out_mse_difference": 0.00019168853759765625,
+        "parity_tolerances": {
+          "adapter_max_abs": 1e-06,
+          "held_out_mse_max_abs": 0.0001
+        },
+        "max_abs_base_mse_difference": 0.0,
+        "parity_passed": false
+      }
+    },
+    "wan-native": {
+      "resident": {
+        "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+        "revision": "b8fff7315c768468a5333511427288870b2e9635",
+        "parameters": 5080396992,
+        "adapter_parameters": 80609280,
+        "rank": 32,
+        "seed": 27,
+        "steps": 1,
+        "gpu": "Tesla T4",
+        "height": 480,
+        "width": 832,
+        "frames": 49,
+        "train_rows": 1,
+        "val_rows": 1,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "9669d009cbf1d970df47992295d0b048942213dbdb46608876cb5cc3a3ab58c3",
+        "features_sha256": "3e8d076b4c6fa669c9ca8148a0d72be2d855f9284ceaa478c51266b6a9d2c0fc",
+        "held_out_base_mse": [
+          0.7082529664039612
+        ],
+        "held_out_adapter_mse": [
+          0.7065008282661438
+        ],
+        "held_out_reload_mse": [
+          0.7065008282661438
+        ],
+        "adapter_sha256": "0e0bd91a5e762959f1cc4f2ada66b2cc99ec4dac3395af4acf8db7c5ae3f0982",
+        "model_build_seconds": 6.732093762000659,
+        "peak_allocated_bytes": 13764837376,
+        "peak_reserved_bytes": 15135145984,
+        "process_peak_rss_bytes": 4086968320,
+        "receipt_sha256": "cd63ec579089d5da5c632f5846068995f7d6d5d41334f194de7a4fd58fb3b79b",
+        "step_times_seconds": [
+          16.648469099000067
+        ]
+      },
+      "streamed": {
+        "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+        "revision": "b8fff7315c768468a5333511427288870b2e9635",
+        "parameters": 5080396992,
+        "adapter_parameters": 80609280,
+        "rank": 32,
+        "seed": 27,
+        "steps": 1,
+        "gpu": "Tesla T4",
+        "height": 480,
+        "width": 832,
+        "frames": 49,
+        "train_rows": 1,
+        "val_rows": 1,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "9669d009cbf1d970df47992295d0b048942213dbdb46608876cb5cc3a3ab58c3",
+        "features_sha256": "3e8d076b4c6fa669c9ca8148a0d72be2d855f9284ceaa478c51266b6a9d2c0fc",
+        "held_out_base_mse": [
+          0.7082529664039612
+        ],
+        "held_out_adapter_mse": [
+          0.7064907550811768
+        ],
+        "held_out_reload_mse": [
+          0.7064907550811768
+        ],
+        "adapter_sha256": "659a7e04e99c4b06eecf9f9b067b23c75d80932b92a4400a297b848077033bd7",
+        "model_build_seconds": 7.814740959000119,
+        "peak_allocated_bytes": 4272132096,
+        "peak_reserved_bytes": 5379194880,
+        "host_to_device_bytes": 78543421440,
+        "process_peak_rss_bytes": 9595244544,
+        "receipt_sha256": "ddf23e17b3ea8bd45a7d2c4243801062b5ad497dec913bcd0eb0d452bd75b9d4",
+        "step_times_seconds": [
+          165.19421330000023
+        ]
+      },
+      "comparison": {
+        "resident_over_streamed_training_time": 0.10078118819310994,
+        "streamed_over_resident_peak_allocated": 0.3103656061675508,
+        "max_abs_adapter_difference": 0.00019974494352936745,
+        "max_abs_held_out_mse_difference": 1.0073184967041016e-05,
+        "parity_tolerances": {
+          "adapter_max_abs": 1e-06,
+          "held_out_mse_max_abs": 0.0001
+        },
+        "max_abs_base_mse_difference": 0.0,
+        "parity_passed": false
+      }
+    },
+    "qwen-native-cache": {
+      "streamed": {
+        "model": "Qwen/Qwen-Image-2512",
+        "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+        "parameter_count": 20431875648,
+        "trainable_parameters": 1474560,
+        "rank": 2,
+        "seed": 129,
+        "steps": [
+          {
+            "step": 1,
+            "loss": 0.20837679505348206,
+            "grad_norm": 0.0023896165657788515,
+            "seconds": 311.8822895379999
+          }
+        ],
+        "compute_dtype": "torch.float32",
+        "device": "Tesla T4",
+        "train_rows": 2,
+        "val_rows": 1,
+        "held_out_base_mse": [
+          0.360443115234375
+        ],
+        "held_out_adapter_mse": [
+          0.36044198274612427
+        ],
+        "held_out_reload_mse": [
+          0.36044198274612427
+        ],
+        "adapter_sha256": "5938e4c5fc8d72d954549a21e72388564d177c0c30c239fdc4d781cca2171b01",
+        "peak_allocated_bytes": 1832265728,
+        "peak_reserved_bytes": 1929379840,
+        "host_to_device_bytes": 163119022080,
+        "process_peak_rss_bytes": 9789501440,
+        "receipt_sha256": "b9454f499a9da6cc9a582bfff639aefa72a8acff745c819f084bdb43248fcdad"
+      }
+    },
+    "qwen-2512": {
+      "streamed": {
+        "model": "Qwen/Qwen-Image-2512",
+        "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+        "parameter_count": 20431875648,
+        "trainable_parameters": 1474560,
+        "rank": 2,
+        "seed": 129,
+        "steps": [
+          {
+            "step": 1,
+            "loss": 0.20839866995811462,
+            "grad_norm": 0.003049466758966446,
+            "seconds": 329.74207317199944
+          }
+        ],
+        "compute_dtype": "torch.float32",
+        "device": "Tesla T4",
+        "train_rows": 2,
+        "val_rows": 1,
+        "held_out_base_mse": [
+          0.3611968755722046
+        ],
+        "held_out_adapter_mse": [
+          0.361031711101532
+        ],
+        "held_out_reload_mse": [
+          0.361031711101532
+        ],
+        "adapter_sha256": "1d688330fd924f3af8f378f8d1c722b06756024fe954fd19c7395875d58b49be",
+        "peak_allocated_bytes": 1832265728,
+        "peak_reserved_bytes": 1929379840,
+        "host_to_device_bytes": 163119022080,
+        "process_peak_rss_bytes": 6966689792,
+        "receipt_sha256": "2ab2c22b2b97d91bb3f589d424b98244a225453a81c07555717f56f34a79ce15"
+      }
+    },
+    "flux-36view": {
+      "resident": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3892256256,
+        "adapter_parameters": 16711680,
+        "rank": 16,
+        "seed": 27,
+        "steps": 128,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 36,
+        "val_rows": 9,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "be05a2c3d7691710af51f522caceccc11d5a8cbf96fc4fd5e527b7a3501ccf9f",
+        "features_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+        "held_out_base_mse": [
+          1.1511385440826416,
+          0.7755892872810364,
+          0.7995491027832031,
+          1.0544533729553223,
+          0.7328442931175232,
+          0.8505716323852539,
+          1.0971593856811523,
+          0.7705813050270081,
+          0.8459558486938477
+        ],
+        "held_out_adapter_mse": [
+          1.1462652683258057,
+          0.7607705593109131,
+          0.7835144400596619,
+          1.0455522537231445,
+          0.7183592915534973,
+          0.8381665945053101,
+          1.0965580940246582,
+          0.7495839595794678,
+          0.8298385143280029
+        ],
+        "held_out_reload_mse": [
+          1.1462652683258057,
+          0.7607705593109131,
+          0.7835144400596619,
+          1.0455522537231445,
+          0.7183592915534973,
+          0.8381665945053101,
+          1.0965580940246582,
+          0.7495839595794678,
+          0.8298385143280029
+        ],
+        "adapter_sha256": "87db34e13ef8523ab741d2a728aa4cf0f9cf172dcca77a00f6e6284bccf396ba",
+        "model_build_seconds": 9.324496333999832,
+        "peak_allocated_bytes": 8131658752,
+        "peak_reserved_bytes": 8210350080,
+        "process_peak_rss_bytes": 6405660672,
+        "receipt_sha256": "45147fce6e1628453e7a69e4c40551c24218d6e35e831547bb9129acd61f0038",
+        "step_times_seconds": [
+          0.901132435999898,
+          1.0970915249999962,
+          0.5754499509998823,
+          0.5798171890000958,
+          0.5760567580000497,
+          0.5952785210001821,
+          0.5838358609998977,
+          0.5828602560000036,
+          0.5913966029997937,
+          0.5893558950001534,
+          0.5928615130001162,
+          0.5925111239998841,
+          0.5951838199998747,
+          0.6050619630000256,
+          0.6027614930003438,
+          0.6106786760001341,
+          0.6180591369998183,
+          0.6144143299998177,
+          0.6197602079996614,
+          0.6201471529998344,
+          0.6296110240000417,
+          0.6277661559997796,
+          0.6271990559998812,
+          0.6419468940002844,
+          0.6339271550000376,
+          0.646572644999651,
+          0.6423622020001858,
+          0.6416250709999076,
+          0.6436481989999265,
+          0.6515889029997197,
+          0.6576018199998543,
+          0.6629464279999411,
+          0.6625680439997268,
+          0.6534876509999776,
+          0.6707720009999321,
+          0.6711615609997352,
+          0.6750218339998355,
+          0.6711701360000006,
+          0.6877326409999114,
+          0.6848017880001862,
+          0.6854101020003327,
+          0.6885166580000259,
+          0.6898239460001605,
+          0.6848306500000945,
+          0.6878978510003435,
+          0.6857123720001255,
+          0.6853347930000382,
+          0.6848032519997105,
+          0.68562923699983,
+          0.6702306990000579,
+          0.6670807179998519,
+          0.6618176040001345,
+          0.6659169819999988,
+          0.6538537210003597,
+          0.6559887720000006,
+          0.6490478770001573,
+          0.6460021269999743,
+          0.6435878779998347,
+          0.6353701560001355,
+          0.6348668890000226,
+          0.6305180680001286,
+          0.6257895569997345,
+          0.6193823230000817,
+          0.6260332739998375,
+          0.6108736650003266,
+          0.61593450700002,
+          0.6163319300003423,
+          0.6082171349999044,
+          0.5908449650000875,
+          0.6063483399998404,
+          0.5958026789999167,
+          0.5881440799998927,
+          0.5893242090000967,
+          0.5941353729999719,
+          0.5933496200000263,
+          0.5918026059998738,
+          0.5882744620002995,
+          0.5899650110000039,
+          0.5881388819998392,
+          0.5899003249996895,
+          0.5888544899999033,
+          0.5849092910002582,
+          0.5777051760001086,
+          0.5754738760001601,
+          0.5728301870003634,
+          0.5876918260000821,
+          0.576529034000032,
+          0.5752291519997925,
+          0.5651828860000023,
+          0.5783842999999251,
+          0.5717198429997552,
+          0.5646689870000046,
+          0.5668824879999192,
+          0.5685869670001011,
+          0.5666313709998576,
+          0.5629201649999231,
+          0.565550169999824,
+          0.5698532280002837,
+          0.5702262029999474,
+          0.5647385280003618,
+          0.5639162480001687,
+          0.5631287060000432,
+          0.5691504199999144,
+          0.5654822530000274,
+          0.5656174470000224,
+          0.5599040209999657,
+          0.5654143890001251,
+          0.55960921399992,
+          0.5672541339999952,
+          0.5672059120001904,
+          0.5616473649997715,
+          0.5722808329996951,
+          0.5650913360000231,
+          0.5661070959999961,
+          0.5640404549999403,
+          0.5668131839997841,
+          0.5676336590004212,
+          0.5672125589999268,
+          0.5671793499996056,
+          0.5697388739999951,
+          0.5698897290003515,
+          0.5667331839999861,
+          0.5710325269997156,
+          0.5677893219999532,
+          0.5731709740002771,
+          0.5695603989997835,
+          0.5664209350002238,
+          0.5628644789999271
+        ]
+      }
+    },
+    "flux-determinism": {
+      "resident": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3879722496,
+        "adapter_parameters": 4177920,
+        "rank": 4,
+        "seed": 27,
+        "steps": 2,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 4,
+        "val_rows": 4,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+        "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+        "held_out_base_mse": [
+          1.1511380672454834,
+          0.7489527463912964,
+          0.8064008951187134,
+          1.082155704498291
+        ],
+        "held_out_adapter_mse": [
+          1.1501927375793457,
+          0.7469253540039062,
+          0.801884651184082,
+          1.0808889865875244
+        ],
+        "held_out_reload_mse": [
+          1.1501927375793457,
+          0.7469253540039062,
+          0.801884651184082,
+          1.0808889865875244
+        ],
+        "adapter_sha256": "704d39e7b218b051078c981dbef14ee16fcbb51dbeaab739cb608779f6f24dae",
+        "model_build_seconds": 15.592568210000536,
+        "peak_allocated_bytes": 8013420544,
+        "peak_reserved_bytes": 8090812416,
+        "process_peak_rss_bytes": 6408101888,
+        "receipt_sha256": "f4bff9fc87187dfbbeabf73866597d64530d58ad5861719c4c56c9b07d8c815a",
+        "step_times_seconds": [
+          1.002663782000127,
+          0.6978007110001272
+        ]
+      },
+      "streamed": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3879722496,
+        "adapter_parameters": 4177920,
+        "rank": 4,
+        "seed": 27,
+        "steps": 2,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 4,
+        "val_rows": 4,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+        "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+        "held_out_base_mse": [
+          1.1511380672454834,
+          0.7489527463912964,
+          0.8064008951187134,
+          1.082155704498291
+        ],
+        "held_out_adapter_mse": [
+          1.1501927375793457,
+          0.7469253540039062,
+          0.801884651184082,
+          1.0808889865875244
+        ],
+        "held_out_reload_mse": [
+          1.1501927375793457,
+          0.7469253540039062,
+          0.801884651184082,
+          1.0808889865875244
+        ],
+        "adapter_sha256": "704d39e7b218b051078c981dbef14ee16fcbb51dbeaab739cb608779f6f24dae",
+        "model_build_seconds": 11.414831607999986,
+        "peak_allocated_bytes": 1095908864,
+        "peak_reserved_bytes": 1476395008,
+        "host_to_device_bytes": 88332226560,
+        "process_peak_rss_bytes": 8092909568,
+        "receipt_sha256": "751dcb1a03fd608d63d173bf1d54aa96315d6e5882bb3f1aeb6431ab35d15f48",
+        "step_times_seconds": [
+          34.25487248100035,
+          39.6043329160002
+        ]
+      },
+      "comparison": {
+        "resident_over_streamed_training_time": 0.023023054253834562,
+        "streamed_over_resident_peak_allocated": 0.13675918516725732,
+        "max_abs_adapter_difference": 0.0,
+        "max_abs_held_out_mse_difference": 0.0,
+        "parity_tolerances": {
+          "adapter_max_abs": 1e-06,
+          "held_out_mse_max_abs": 0.0001
+        },
+        "max_abs_base_mse_difference": 0.0,
+        "parity_passed": true
+      }
+    },
+    "flux-keep12": {
+      "streamed": {
+        "model": "black-forest-labs/FLUX.2-klein-base-4B",
+        "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+        "parameters": 3879722496,
+        "adapter_parameters": 4177920,
+        "rank": 4,
+        "seed": 27,
+        "steps": 8,
+        "gpu": "Tesla T4",
+        "height": 256,
+        "width": 256,
+        "frames": 1,
+        "train_rows": 4,
+        "val_rows": 4,
+        "weight_loading": "cast on transfer from published mmap",
+        "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+        "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+        "held_out_base_mse": [
+          1.1511385440826416,
+          0.7489476203918457,
+          0.8063629865646362,
+          1.0821563005447388
+        ],
+        "held_out_adapter_mse": [
+          1.1486432552337646,
+          0.7400984764099121,
+          0.7913188934326172,
+          1.0795232057571411
+        ],
+        "held_out_reload_mse": [
+          1.1486432552337646,
+          0.7400984764099121,
+          0.7913188934326172,
+          1.0795232057571411
+        ],
+        "adapter_sha256": "9b8d5377beda76e25cf9c464a3800fbe35bf97ae0b9f9ba1882b621cd00098af",
+        "model_build_seconds": 10.487671947999843,
+        "peak_allocated_bytes": 4470452224,
+        "peak_reserved_bytes": 5010096128,
+        "host_to_device_bytes": 97656183808,
+        "process_peak_rss_bytes": 8318693376,
+        "receipt_sha256": "fddfa220bb1494134539425dee91aa693375655091f3fcb2793418a38e7ee906",
+        "step_times_seconds": [
+          2.8549433579992183,
+          2.274656366999807,
+          2.2644382139997106,
+          2.465475561999483,
+          2.35482581100041,
+          2.2465501349997794,
+          2.2395048309999765,
+          2.2468086740000217
+        ]
+      },
+      "comparison": {
+        "resident_over_streamed_training_time": 0.26810622770385767,
+        "streamed_over_resident_peak_allocated": 0.5622646806921289,
+        "max_abs_adapter_difference": 0.0010496836621314287,
+        "max_abs_held_out_mse_difference": 0.00011014938354492188,
+        "parity_tolerances": {
+          "adapter_max_abs": 1e-06,
+          "held_out_mse_max_abs": 0.0001
+        },
+        "max_abs_base_mse_difference": 0.0,
+        "parity_passed": false
+      }
+    },
+    "isolated_cuda_kernels": {
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "dtype": "float32",
+      "calls_per_trial": 100,
+      "seed": 2468,
+      "cases": {
+        "f5_speech": {
+          "shape": [
+            4,
+            1024,
+            100
+          ],
+          "trials_us_per_call": {
+            "eager": [
+              113.27520370483398,
+              112.97183990478516,
+              112.97696113586426,
+              113.09247970581055,
+              112.86527633666992,
+              113.19616317749023
+            ],
+            "poros": [
+              60.73440074920654,
+              61.37824058532715,
+              69.52928066253662,
+              63.430399894714355,
+              62.443838119506836,
+              63.79487991333008
+            ]
+          },
+          "median_us_per_call": {
+            "eager": 113.0347204208374,
+            "poros": 62.937119007110596
+          },
+          "speedup": 1.7959945133183934,
+          "max_absolute_differences": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ddpm_image": {
+          "shape": [
+            8,
+            4,
+            64,
+            64
+          ],
+          "trials_us_per_call": {
+            "eager": [
+              355.95584869384766,
+              265.52703857421875,
+              252.46400833129883,
+              262.12255477905273,
+              264.682559967041,
+              257.6678466796875
+            ],
+            "poros": [
+              61.74560070037842,
+              64.18015956878662,
+              59.03071880340576,
+              59.44479942321777,
+              63.87712001800537,
+              60.40832042694092
+            ]
+          },
+          "median_us_per_call": {
+            "eager": 263.4025573730469,
+            "poros": 61.07696056365967
+          },
+          "speedup": 4.312633682851753,
+          "max_absolute_differences": [
+            2.384185791015625e-07,
+            2.384185791015625e-07
+          ]
+        },
+        "ddpm_video": {
+          "shape": [
+            1,
+            4,
+            49,
+            60,
+            104
+          ],
+          "trials_us_per_call": {
+            "eager": [
+              356.6012954711914,
+              357.60128021240234,
+              342.8553771972656,
+              337.11326599121094,
+              336.0563278198242,
+              336.8239974975586
+            ],
+            "poros": [
+              86.37375831604004,
+              84.41280364990234,
+              85.41376113891602,
+              84.25472259521484,
+              85.46624183654785,
+              84.29120063781738
+            ]
+          },
+          "median_us_per_call": {
+            "eager": 339.9843215942383,
+            "poros": 84.91328239440918
+          },
+          "speedup": 4.003900355836714,
+          "max_absolute_differences": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "qwen_t4_block": {
+      "adapter_bitwise_equal": true,
+      "unclipped_gradients_bitwise_equal": true,
+      "held_out_mse_bitwise_equal": true
+    },
+    "mixed_flux_wan_processes": {
+      "status": "passed",
+      "method": "Two OS processes, different frozen checkpoints, first optimizer step aligned after each base validation.",
+      "source_sha256": "1d6af6ed4d23f4fb79d4dfc4df5961fe07f3e1fd337d299a1a3c700772bc41ed",
+      "instrumented_source_sha256": "cdc4ae56957a1ea978d18d31ecebe4497580f8e2cee065abadfe854df043f3e3",
+      "stream_implementation_sha256": "a3ccbb4c7216c479c7ac8c6ecc2955dd52ca5f370d59c3999b283609155087ce",
+      "hardware": [
+        "Tesla T4",
+        "<id>",
+        "15360"
+      ],
+      "memory_scope": "nvidia-smi whole-device sampled peak includes contexts and other allocations; sampled per-PID usage where exposed.",
+      "time_scope": "Monotonic host intervals around each synchronized CUDA training iteration. Overlap does not imply simultaneous hardware kernels.",
+      "origin_unix_seconds": 1796780922.914294,
+      "origin_monotonic_ns": 10640782224523,
+      "jobs": {
+        "flux": {
+          "pid": 48927,
+          "process_started_ns": 10640783095842,
+          "sampled_pid_peak_mib": 7796,
+          "process_end_observed_ns": 10790067569631,
+          "exit_code": 0,
+          "source": "black-forest-labs/FLUX.2-klein-base-4B",
+          "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+          "gpu": "Tesla T4",
+          "seed": 27,
+          "steps": 8,
+          "initial_adapter_sha256": "a265651c376f1970bb642e8c471866d28a4c843d601deece43c5eab282620ab2",
+          "features_sha256": "1fd7c7f2623b0a194a63d581f6c0cffe610b93ea33e9676ad62b0fa34d2050ea",
+          "receipt_sha256": "7ec48f424476067fa565c69a9a074e264a34d5e869001353d92f61c40c7ff77e",
+          "solo_receipt_sha256": "17bb19bd18245b26e77fd7264d93a4d67c8c8c9533c79d5f204b2b4892cf6908",
+          "peak_torch_allocated_bytes": 7950796800,
+          "peak_torch_reserved_bytes": 8019509248,
+          "peak_host_rss_bytes": 5956014080,
+          "paired_adapter_sha256": "0b788e442668b651a9847057ed6721b831387cbf5d2333169fda82692273ac2a",
+          "solo_adapter_sha256": "5f96f8c1bb35035cee3e47c3fa60eea42db166988543e4211967edd3c8ee9738",
+          "paired_vs_solo_max_abs_adapter_difference": 0.0010767698986455798,
+          "paired_vs_solo_max_abs_validation_difference": 0.00019657611846923828,
+          "held_out_after": [
+            1.1487023830413818,
+            0.7398741245269775,
+            0.7910151481628418,
+            1.0795271396636963
+          ],
+          "reloaded_mse_exact": true,
+          "solo_training_step_seconds": [
+            1.0500597929999458,
+            0.47359805899986895,
+            0.47551791800015053,
+            0.4763981520000016,
+            0.45861827199996696,
+            0.4598040040000342,
+            0.45893351099994106,
+            1.2269333999997798
+          ],
+          "paired_training_step_seconds": [
+            1.0059614129986585,
+            0.5286696920011309,
+            0.5289783749994967,
+            0.5080035899991344,
+            0.5242642949997389,
+            0.6971582830010448,
+            0.5326711199995771,
+            0.5444623590010451
+          ],
+          "synchronized_steps_monotonic_ns": [
+            [
+              1,
+              10779361681867,
+              10780367188199
+            ],
+            [
+              2,
+              10780369016410,
+              10780897284153
+            ],
+            [
+              3,
+              10780897810176,
+              10781426460386
+            ],
+            [
+              4,
+              10781426906416,
+              10781934558224
+            ],
+            [
+              5,
+              10781935008835,
+              10782458948694
+            ],
+            [
+              6,
+              10782459420243,
+              10783156301468
+            ],
+            [
+              7,
+              10783156691810,
+              10783689039280
+            ],
+            [
+              8,
+              10783689453690,
+              10784233580204
+            ]
+          ]
+        },
+        "wan": {
+          "pid": 48928,
+          "process_started_ns": 10640785260061,
+          "sampled_pid_peak_mib": 5270,
+          "process_end_observed_ns": 11112475317664,
+          "exit_code": 0,
+          "source": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+          "revision": "b8fff7315c768468a5333511427288870b2e9635",
+          "gpu": "Tesla T4",
+          "seed": 27,
+          "steps": 1,
+          "initial_adapter_sha256": "9669d009cbf1d970df47992295d0b048942213dbdb46608876cb5cc3a3ab58c3",
+          "features_sha256": "3e8d076b4c6fa669c9ca8148a0d72be2d855f9284ceaa478c51266b6a9d2c0fc",
+          "receipt_sha256": "b3e9e1e106498a220b095efbef43cc2b23dda87ca5b073da3fc14c5bb95de74c",
+          "solo_receipt_sha256": "ddf23e17b3ea8bd45a7d2c4243801062b5ad497dec913bcd0eb0d452bd75b9d4",
+          "peak_torch_allocated_bytes": 4272132096,
+          "peak_torch_reserved_bytes": 5379194880,
+          "peak_host_rss_bytes": 7801786368,
+          "paired_adapter_sha256": "dd1b7b0f74eb9d46b993c92cccef5998b9fdbe1bfd43ff86397c7382122f3fac",
+          "solo_adapter_sha256": "659a7e04e99c4b06eecf9f9b067b23c75d80932b92a4400a297b848077033bd7",
+          "paired_vs_solo_max_abs_adapter_difference": 0.0001998824009206146,
+          "paired_vs_solo_max_abs_validation_difference": 5.066394805908203e-06,
+          "held_out_after": [
+            0.7064958214759827
+          ],
+          "reloaded_mse_exact": true,
+          "solo_training_step_seconds": [
+            165.19421330000023
+          ],
+          "paired_training_step_seconds": [
+            173.7856569100004
+          ],
+          "synchronized_steps_monotonic_ns": [
+            [
+              1,
+              10779391135635,
+              10953176291957
+            ]
+          ]
+        }
+      },
+      "telemetry_errors": [],
+      "sampled_whole_device_peak_mib": 11035,
+      "both_pids_observed_simultaneously": true,
+      "rendezvous_released_ns": 10779345190687,
+      "process_lifetime_overlap_seconds": 149.28230957,
+      "synchronized_training_window_overlap_seconds": 4.837917393,
+      "end_unix_seconds": 1796781400.7482204
+    },
+    "measured_adapter_capacity": {
+      "device": "Tesla T4",
+      "resolution": [
+        256,
+        256
+      ],
+      "memory": "peak PyTorch allocation",
+      "time": "GPU-synchronized training rounds, including first round; excludes loading, validation and export",
+      "rows": [
+        {
+          "trial": "parallel-qwen20b-2",
+          "model": "Qwen-Image-2512 20.43B",
+          "placement": "streamed",
+          "jobs": 2,
+          "batch_width": 2,
+          "updates_per_job": 1,
+          "total_updates": 2,
+          "serial_seconds": 572.1315681490005,
+          "packed_seconds": 310.39718891400025,
+          "throughput_ratio": 1.843224064466374,
+          "serial_peak_gib": 6.790613651275635,
+          "packed_peak_gib": 7.031357288360596,
+          "serial_h2d_bytes": 152244420608,
+          "packed_h2d_bytes": 76122210304,
+          "max_cross_arm_validation_drift": 1.7881393432617188e-07,
+          "exact_reloads_per_arm": 2,
+          "source_receipt_sha256": "b8ed968309a198994dde1340318ffe39925752403128f343ddbf4d08f3808db4",
+          "routing": "peft"
+        },
+        {
+          "trial": "parallel-2-resident",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 2,
+          "batch_width": 2,
+          "updates_per_job": 5,
+          "total_updates": 10,
+          "serial_seconds": 8.712033148001865,
+          "packed_seconds": 7.052186788001563,
+          "throughput_ratio": 1.2353661934797768,
+          "serial_peak_gib": 7.500788688659668,
+          "packed_peak_gib": 7.589673042297363,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 6.783008575439453e-05,
+          "exact_reloads_per_arm": 2,
+          "source_receipt_sha256": "dd753226957057ae89ea2f2992f807aad56fb634ed031c1244df8ccbf0367166",
+          "routing": "peft"
+        },
+        {
+          "trial": "parallel-4-resident",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 4,
+          "batch_width": 4,
+          "updates_per_job": 5,
+          "total_updates": 20,
+          "serial_seconds": 13.459010064998438,
+          "packed_seconds": 11.17347432600036,
+          "throughput_ratio": 1.2045501401188796,
+          "serial_peak_gib": 7.73658561706543,
+          "packed_peak_gib": 7.914629936218262,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 0.00014394521713256836,
+          "exact_reloads_per_arm": 4,
+          "source_receipt_sha256": "71d27cb013d629146da7c699f1c6c396648bbb26cfbeba8dc16bee2d7379d9aa",
+          "routing": "peft"
+        },
+        {
+          "trial": "parallel-4-streamed",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "streamed",
+          "jobs": 4,
+          "batch_width": 4,
+          "updates_per_job": 4,
+          "total_updates": 16,
+          "serial_seconds": 324.10462211199956,
+          "packed_seconds": 131.71917608900003,
+          "throughput_ratio": 2.460572801434838,
+          "serial_peak_gib": 1.2057280540466309,
+          "packed_peak_gib": 1.3327898979187012,
+          "serial_h2d_bytes": 235552604160,
+          "packed_h2d_bytes": 58888151040,
+          "max_cross_arm_validation_drift": 0.00017887353897094727,
+          "exact_reloads_per_arm": 4,
+          "source_receipt_sha256": "e082816cfafb25579854a61b39899d50ed936cdbdd905ad4db31c4fa8585918e",
+          "routing": "peft"
+        },
+        {
+          "trial": "parallel-16-resident",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 16,
+          "batch_width": 16,
+          "updates_per_job": 3,
+          "total_updates": 48,
+          "serial_seconds": 33.639445922997766,
+          "packed_seconds": 36.86052491800001,
+          "throughput_ratio": 0.9126144024761486,
+          "serial_peak_gib": 9.22411298751831,
+          "packed_peak_gib": 9.864007949829102,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 0.00024271011352539062,
+          "exact_reloads_per_arm": 16,
+          "source_receipt_sha256": "937891bb15cd9e38215cae3de406ecd21a710de84a05f4bcd3d35e52bf93eabd",
+          "routing": "peft"
+        },
+        {
+          "trial": "sixteen-width-4",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 16,
+          "batch_width": 4,
+          "updates_per_job": 3,
+          "total_updates": 48,
+          "serial_seconds": 33.639445922997766,
+          "packed_seconds": 26.97001750399795,
+          "throughput_ratio": 1.247290474246491,
+          "serial_peak_gib": 9.22411298751831,
+          "packed_peak_gib": 8.662188529968262,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 0.0003833770751953125,
+          "exact_reloads_per_arm": 16,
+          "source_receipt_sha256": "b37e07b9bdbd9cd2e0942b2fe1ddda45d45a885b34a6debc0bef2cc631f70b15",
+          "routing": "peft"
+        },
+        {
+          "trial": "sixteen-width-8",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 16,
+          "batch_width": 8,
+          "updates_per_job": 3,
+          "total_updates": 48,
+          "serial_seconds": 33.639445922997766,
+          "packed_seconds": 29.205133408997426,
+          "throughput_ratio": 1.1518333250494321,
+          "serial_peak_gib": 9.22411298751831,
+          "packed_peak_gib": 9.064300537109375,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 0.0009491443634033203,
+          "exact_reloads_per_arm": 16,
+          "source_receipt_sha256": "3176d2a6595194ca0229fcee6368c79ab84a032bddd2a2e10eb1385a1c246fc3",
+          "routing": "peft"
+        },
+        {
+          "trial": "sixteen-batched-matmul",
+          "model": "FLUX.2 Klein 4B",
+          "placement": "resident",
+          "jobs": 16,
+          "batch_width": 16,
+          "updates_per_job": 3,
+          "total_updates": 48,
+          "serial_seconds": 33.639445922997766,
+          "packed_seconds": 20.01139302900083,
+          "throughput_ratio": 1.6810147036863923,
+          "serial_peak_gib": 9.22411298751831,
+          "packed_peak_gib": 9.923154354095459,
+          "serial_h2d_bytes": null,
+          "packed_h2d_bytes": null,
+          "max_cross_arm_validation_drift": 0.0005340576171875,
+          "exact_reloads_per_arm": 16,
+          "source_receipt_sha256": "1861f8b2472e8e6352f0aa973868d353f87bfe6189138c70a15a55f01e164a69",
+          "routing": "batched",
+          "training_routing_layer_calls": {
+            "batched_layer_calls": 360,
+            "native_layer_calls": 0
+          }
+        }
+      ]
+    },
+    "shared_base_training": {
+      "parallel-16-resident": {
+        "source": [
+          "black-forest-labs/FLUX.2-klein-base-4B",
+          "a3b4f4849157f664bdbc776fd7453c2783562f4d"
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "job_manifest_sha256": "f033ec3022d54d2a9c31d63105925722c37ac66c4589fe5823aa9e3715dac496",
+        "jobs": {
+          "adapter00": {
+            "name": "adapter00",
+            "seed": 1024,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "2ea3adb56eced324a832b3f008c1b363219be2b94e7945065facf56ba9c516c4",
+              "848a585bfaa309841dd6ee7952424617cd4c6119c3b7fdf0ee0f029badfcf079"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "adapter01": {
+            "name": "adapter01",
+            "seed": 1041,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "195f1e43cadadf53498bcea63a3ec06bfed3ebf30b9a1bd1532de2e9d119197a",
+              "c290b879689e0626660d843602515e045a380acb6876a1c1ec7ccf1f2ded968e"
+            ],
+            "val_ids": [
+              "9217374b254b0eda86931e6df3590154d2374805afd5d7639f95dbe748acad33"
+            ]
+          },
+          "adapter02": {
+            "name": "adapter02",
+            "seed": 1058,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "524047122dcf4253d892d33cccf52df81054851dad97ad814f43ccd320ebf23c",
+              "0a7acef5f38e216ad13fa01cb4b79d93895ad745618b5a24a03367039b9c3f90"
+            ],
+            "val_ids": [
+              "7fbbe84bf71ec6fdf87a28c33cb8c717b9c717882c753fe9c30f81733a0796fc"
+            ]
+          },
+          "adapter03": {
+            "name": "adapter03",
+            "seed": 1075,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "6e47bce99286ac4d281bf8ea01263e2c1ed99d7bda59b9508cae8ab97d49c811",
+              "24747223fdb34cd80e11137320ce123718cd379fe57a3e75055e728dc544240a"
+            ],
+            "val_ids": [
+              "2d4b743a9495e4f67faf75b31539e0f8631bdbc752779d0ca17cbf5ed993e79d"
+            ]
+          },
+          "adapter04": {
+            "name": "adapter04",
+            "seed": 1092,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "195ed8b5313252e76bb202f90584b6b5d978b4c4286d97cf7f56c02d57257dc8",
+              "65904456461337eec20b4d1e951cbbc8dfcadcfae7ee8f7d7a965e23d0c06538"
+            ],
+            "val_ids": [
+              "cb571a33320f4986bc13c4ac1a02f8a37babdc1a6a805ed164bec682f3a1a761"
+            ]
+          },
+          "adapter05": {
+            "name": "adapter05",
+            "seed": 1109,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "ebdeef8683e04b7d390a963e91f2e7c644d73308e8766a686e5c5bf1a0d264bb",
+              "141d2b378e07fb30095011cf1a000d5b1a7df614ed5280afd3aec1e26972ed14"
+            ],
+            "val_ids": [
+              "44962bb6b9c640e5c70e6549a45391a10cc349cc93031931f663689eba9f003e"
+            ]
+          },
+          "adapter06": {
+            "name": "adapter06",
+            "seed": 1126,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "38ba6b19c67c02efee7f9d121e95003d5ea746f2d33a22125cd2a6a66511ccc5",
+              "43601f19fc952310e1ea96f9c9e05f9150efd172f732a038022216a23439ca62"
+            ],
+            "val_ids": [
+              "60ae3addb9c5c6425f7563db4e43562117a1540769acbae813ca5d0cabc78449"
+            ]
+          },
+          "adapter07": {
+            "name": "adapter07",
+            "seed": 1143,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "5ce9cbb2a1f2708794486a7e56100a8cabb66a34c144c2325b28b1c4a579e191",
+              "a6c71cebd0e8e37e321c902b989e1097136c8841cd1b3b22303fae17f324e71f"
+            ],
+            "val_ids": [
+              "cb11b6cb3abccf7f3f452d8cec354a6058fa00bb42d59766c75331f00d42ab4a"
+            ]
+          },
+          "adapter08": {
+            "name": "adapter08",
+            "seed": 1160,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "9bf6c9f051b6caeba7a581a6577173886674bf690d2d0bba29907b7b949cc94e",
+              "1a96aa813d4fb974cfc233f64ac08f1b0c5cbb16b714dc6c744569df384fc841"
+            ],
+            "val_ids": [
+              "c26b886b1343b534d2bde229c229de5446ffa4fbc3c688e349c3495b26ccca42"
+            ]
+          },
+          "adapter09": {
+            "name": "adapter09",
+            "seed": 1177,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "859114b8235ade0423ec789f291afb087d3d4ec612dd32dababe88671403c433",
+              "46195931b42fc2ad1ac2d8391f599fb946348dd1befe08a83aa95f8bd0bd720d"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "adapter10": {
+            "name": "adapter10",
+            "seed": 1194,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "0a11f055eec2f0642f18dee7f5dc3767ecf3f66ed39851410b669c435739c04d",
+              "fb7c79362e83143161715fe32c35a3316601f25eb4832a9b9f5c94463d80b8da"
+            ],
+            "val_ids": [
+              "9217374b254b0eda86931e6df3590154d2374805afd5d7639f95dbe748acad33"
+            ]
+          },
+          "adapter11": {
+            "name": "adapter11",
+            "seed": 1211,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "58d4e7c9667d208f2b4c5ddd03aeda1022680a1bb69e3ce96af10c8bc5ba72da",
+              "438e4e7f5a27d2a6a6683fe10541ddbf6dee3b51cfafa094c231b9d11cecb52e"
+            ],
+            "val_ids": [
+              "7fbbe84bf71ec6fdf87a28c33cb8c717b9c717882c753fe9c30f81733a0796fc"
+            ]
+          },
+          "adapter12": {
+            "name": "adapter12",
+            "seed": 1228,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "45c3d40cba5275cc1e7546ea502b2d369692c507f537d4e65bda91cafd641394",
+              "5e5928b54474b360824cc373dadb387d5f86cd6e589f842e141e727b3336340b"
+            ],
+            "val_ids": [
+              "2d4b743a9495e4f67faf75b31539e0f8631bdbc752779d0ca17cbf5ed993e79d"
+            ]
+          },
+          "adapter13": {
+            "name": "adapter13",
+            "seed": 1245,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "282d95e5f6d33f2852c17d7b47fffe23121f1fe46589e00c3a21f883c332d938",
+              "ea98de62a6e81f2cfe7d408135ea87ad06abe6c257b099940709e54284ae83e1"
+            ],
+            "val_ids": [
+              "cb571a33320f4986bc13c4ac1a02f8a37babdc1a6a805ed164bec682f3a1a761"
+            ]
+          },
+          "adapter14": {
+            "name": "adapter14",
+            "seed": 1262,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "b7b4c29cd25f0ee2cc6ded2325c8958ef01e52745e7ce574bc4219688b0e826b",
+              "b4b26ac40e5c6b2c471023d76e87ae16ef843c43c2bcea60a0c1aa804adf2ece"
+            ],
+            "val_ids": [
+              "44962bb6b9c640e5c70e6549a45391a10cc349cc93031931f663689eba9f003e"
+            ]
+          },
+          "adapter15": {
+            "name": "adapter15",
+            "seed": 1279,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "88ecfa98f3543882ec59e75c0c51ab4a0866d5187b25274254100182fc107c1b",
+              "2e7a656aaa6ed37caae2692cbd8938c6bc3400781f0843cf3f496737efc9ea03"
+            ],
+            "val_ids": [
+              "60ae3addb9c5c6425f7563db4e43562117a1540769acbae813ca5d0cabc78449"
+            ]
+          }
+        },
+        "allocator_limit_gib": 12.0,
+        "rank": 4,
+        "lr": 0.0001,
+        "arms": {
+          "packed": {
+            "mode": "packed",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 16,
+            "rounds": 3,
+            "jobs_per_batch": 16,
+            "per_job": {
+              "adapter00": [
+                {
+                  "loss": 1.1165357828140259,
+                  "grad_norm": 0.2721109092235565
+                },
+                {
+                  "loss": 1.0657532215118408,
+                  "grad_norm": 0.33118388056755066
+                },
+                {
+                  "loss": 1.0702216625213623,
+                  "grad_norm": 0.23539002239704132
+                }
+              ],
+              "adapter01": [
+                {
+                  "loss": 1.0462909936904907,
+                  "grad_norm": 0.32026493549346924
+                },
+                {
+                  "loss": 1.1279579401016235,
+                  "grad_norm": 0.26877954602241516
+                },
+                {
+                  "loss": 0.7342153191566467,
+                  "grad_norm": 0.40555182099342346
+                }
+              ],
+              "adapter02": [
+                {
+                  "loss": 1.1124176979064941,
+                  "grad_norm": 0.20103807747364044
+                },
+                {
+                  "loss": 0.7996916770935059,
+                  "grad_norm": 0.3454269468784332
+                },
+                {
+                  "loss": 0.8280253410339355,
+                  "grad_norm": 0.3259275257587433
+                }
+              ],
+              "adapter03": [
+                {
+                  "loss": 0.769319474697113,
+                  "grad_norm": 0.6690462231636047
+                },
+                {
+                  "loss": 0.6840647459030151,
+                  "grad_norm": 0.38668256998062134
+                },
+                {
+                  "loss": 0.7776490449905396,
+                  "grad_norm": 0.6478583216667175
+                }
+              ],
+              "adapter04": [
+                {
+                  "loss": 1.0917384624481201,
+                  "grad_norm": 0.3706558346748352
+                },
+                {
+                  "loss": 0.7820379734039307,
+                  "grad_norm": 0.9032464027404785
+                },
+                {
+                  "loss": 1.0825121402740479,
+                  "grad_norm": 0.2326536327600479
+                }
+              ],
+              "adapter05": [
+                {
+                  "loss": 0.9913079738616943,
+                  "grad_norm": 0.309395432472229
+                },
+                {
+                  "loss": 0.8835333585739136,
+                  "grad_norm": 0.3135750889778137
+                },
+                {
+                  "loss": 1.0254652500152588,
+                  "grad_norm": 0.2832297682762146
+                }
+              ],
+              "adapter06": [
+                {
+                  "loss": 0.9611997008323669,
+                  "grad_norm": 0.3043725788593292
+                },
+                {
+                  "loss": 1.0352249145507812,
+                  "grad_norm": 0.31080180406570435
+                },
+                {
+                  "loss": 1.0432515144348145,
+                  "grad_norm": 0.28651100397109985
+                }
+              ],
+              "adapter07": [
+                {
+                  "loss": 1.080352783203125,
+                  "grad_norm": 0.2053389549255371
+                },
+                {
+                  "loss": 0.6605756282806396,
+                  "grad_norm": 0.44230321049690247
+                },
+                {
+                  "loss": 0.9792045950889587,
+                  "grad_norm": 0.32494449615478516
+                }
+              ],
+              "adapter08": [
+                {
+                  "loss": 1.0825097560882568,
+                  "grad_norm": 0.2775781750679016
+                },
+                {
+                  "loss": 0.9714522361755371,
+                  "grad_norm": 1.4386354684829712
+                },
+                {
+                  "loss": 0.9979530572891235,
+                  "grad_norm": 0.29017239809036255
+                }
+              ],
+              "adapter09": [
+                {
+                  "loss": 0.760822594165802,
+                  "grad_norm": 0.7836098074913025
+                },
+                {
+                  "loss": 0.684248685836792,
+                  "grad_norm": 0.3382450044155121
+                },
+                {
+                  "loss": 0.9253829717636108,
+                  "grad_norm": 0.34132546186447144
+                }
+              ],
+              "adapter10": [
+                {
+                  "loss": 0.7265219688415527,
+                  "grad_norm": 0.6159287095069885
+                },
+                {
+                  "loss": 0.9460052847862244,
+                  "grad_norm": 0.2858799993991852
+                },
+                {
+                  "loss": 0.8349032998085022,
+                  "grad_norm": 0.3613409698009491
+                }
+              ],
+              "adapter11": [
+                {
+                  "loss": 0.6740642786026001,
+                  "grad_norm": 0.5776429176330566
+                },
+                {
+                  "loss": 0.7034832239151001,
+                  "grad_norm": 0.38067948818206787
+                },
+                {
+                  "loss": 1.059160590171814,
+                  "grad_norm": 0.2428269237279892
+                }
+              ],
+              "adapter12": [
+                {
+                  "loss": 0.7667126655578613,
+                  "grad_norm": 0.3119794428348541
+                },
+                {
+                  "loss": 0.9899002313613892,
+                  "grad_norm": 1.2161998748779297
+                },
+                {
+                  "loss": 0.9180526733398438,
+                  "grad_norm": 0.2976812422275543
+                }
+              ],
+              "adapter13": [
+                {
+                  "loss": 0.7075307369232178,
+                  "grad_norm": 1.7463626861572266
+                },
+                {
+                  "loss": 1.0297656059265137,
+                  "grad_norm": 0.7659516930580139
+                },
+                {
+                  "loss": 0.7497128248214722,
+                  "grad_norm": 0.7372431755065918
+                }
+              ],
+              "adapter14": [
+                {
+                  "loss": 0.7031737565994263,
+                  "grad_norm": 0.5101444125175476
+                },
+                {
+                  "loss": 0.7166440486907959,
+                  "grad_norm": 0.3055291473865509
+                },
+                {
+                  "loss": 1.0584521293640137,
+                  "grad_norm": 0.26943451166152954
+                }
+              ],
+              "adapter15": [
+                {
+                  "loss": 0.6975934505462646,
+                  "grad_norm": 0.5232334136962891
+                },
+                {
+                  "loss": 0.7732515335083008,
+                  "grad_norm": 0.3325030505657196
+                },
+                {
+                  "loss": 0.7891287207603455,
+                  "grad_norm": 1.0192676782608032
+                }
+              ]
+            },
+            "before": {
+              "adapter00": [
+                0.7979109287261963
+              ],
+              "adapter01": [
+                1.061617374420166
+              ],
+              "adapter02": [
+                1.1341612339019775
+              ],
+              "adapter03": [
+                1.106604814529419
+              ],
+              "adapter04": [
+                0.7160069346427917
+              ],
+              "adapter05": [
+                1.1207247972488403
+              ],
+              "adapter06": [
+                1.0820921659469604
+              ],
+              "adapter07": [
+                0.9035435914993286
+              ],
+              "adapter08": [
+                0.9051365852355957
+              ],
+              "adapter09": [
+                0.9214487075805664
+              ],
+              "adapter10": [
+                0.8983585238456726
+              ],
+              "adapter11": [
+                1.0241280794143677
+              ],
+              "adapter12": [
+                0.9499742984771729
+              ],
+              "adapter13": [
+                1.1735843420028687
+              ],
+              "adapter14": [
+                1.0679179430007935
+              ],
+              "adapter15": [
+                0.7671054601669312
+              ]
+            },
+            "after": {
+              "adapter00": [
+                0.7965972423553467
+              ],
+              "adapter01": [
+                1.059615135192871
+              ],
+              "adapter02": [
+                1.1336971521377563
+              ],
+              "adapter03": [
+                1.1063634157180786
+              ],
+              "adapter04": [
+                0.7131515741348267
+              ],
+              "adapter05": [
+                1.1200968027114868
+              ],
+              "adapter06": [
+                1.0805461406707764
+              ],
+              "adapter07": [
+                0.9017103910446167
+              ],
+              "adapter08": [
+                0.904590904712677
+              ],
+              "adapter09": [
+                0.9195644855499268
+              ],
+              "adapter10": [
+                0.8959200382232666
+              ],
+              "adapter11": [
+                1.022869348526001
+              ],
+              "adapter12": [
+                0.9473218321800232
+              ],
+              "adapter13": [
+                1.151329755783081
+              ],
+              "adapter14": [
+                1.0674922466278076
+              ],
+              "adapter15": [
+                0.7627461552619934
+              ]
+            },
+            "reloaded": {
+              "adapter00": [
+                0.7965972423553467
+              ],
+              "adapter01": [
+                1.059615135192871
+              ],
+              "adapter02": [
+                1.1336971521377563
+              ],
+              "adapter03": [
+                1.1063634157180786
+              ],
+              "adapter04": [
+                0.7131515741348267
+              ],
+              "adapter05": [
+                1.1200968027114868
+              ],
+              "adapter06": [
+                1.0805461406707764
+              ],
+              "adapter07": [
+                0.9017103910446167
+              ],
+              "adapter08": [
+                0.904590904712677
+              ],
+              "adapter09": [
+                0.9195644855499268
+              ],
+              "adapter10": [
+                0.8959200382232666
+              ],
+              "adapter11": [
+                1.022869348526001
+              ],
+              "adapter12": [
+                0.9473218321800232
+              ],
+              "adapter13": [
+                1.151329755783081
+              ],
+              "adapter14": [
+                1.0674922466278076
+              ],
+              "adapter15": [
+                0.7627461552619934
+              ]
+            },
+            "seconds_per_round": [
+              12.658631772999797,
+              11.934938821999822,
+              12.266954323000391
+            ],
+            "total_adapter_updates_per_second": 1.3022060892182323,
+            "warm_adapter_updates_per_second": 1.3222106141977894,
+            "peak_allocated_bytes": 10591397888,
+            "peak_reserved_bytes": 11672748032,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "adapter00": "437ce35d80b83437622311f5d3e46c06cd51c058cc18d11cf65e1915f4cef89c",
+              "adapter01": "e8f79b4233d21de8a47f7e7fe862eb845132a6f161be33885d34a3b19a1b7a9b",
+              "adapter02": "f6896ae2f438647be4e00178debd058a423fe51ab2ee00025ffaa3664afbc4ad",
+              "adapter03": "4c9ca4189bd9e6d283cad08f79ee61135ee93253ab0905559a601e4341788dc2",
+              "adapter04": "bdcb267dfe9c5c6e85001680db3348fefeca8e1c0314f3ba69411753477f672b",
+              "adapter05": "ad5ab203f266e1882ccadacae0c38af4d57b58d9cfc992c06daccee8908cf7c3",
+              "adapter06": "f94c64c8c0883e6b3f722994e6c2694a8cc56c273c71313f222f96459b4ef03f",
+              "adapter07": "fc53ba20b67a4388320be15af0922ee15f64c6d0a2ba3f33315ea8ba0751fafb",
+              "adapter08": "ec3be1d8b02cdeb406af60da11816c571c03529908ae39225f75396de7648146",
+              "adapter09": "6526c5ea58ff93a41f434df9bac693b041aca84cff79e431e93b15e7a1062967",
+              "adapter10": "f1fb5aa6f5758ec0b0123dc2f17db715a98583d18e28bd1c3edfb761ac920fcf",
+              "adapter11": "c901e60b3d5dec3e6bc05d0b7415551740ddd2bb460f74ef69c6aa54e392fc94",
+              "adapter12": "0710a6742bf9f7b0762b8b6b9a542006d446fd0b322aff687745af4a4aecdfec",
+              "adapter13": "262174a9f5e5fb6edff043858ee19590de4c9a55730bae6af8de04c02d1eece3",
+              "adapter14": "876e144f181a63eae78ffbdaca4f91f382a47859411064ede1fae96f16a0733f",
+              "adapter15": "73ca41b302339d4ecae7a65dbbf3fb64207dfebbc380efc83201af1df9eb8a81"
+            }
+          },
+          "serial": {
+            "mode": "serial",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 16,
+            "rounds": 3,
+            "jobs_per_batch": 1,
+            "per_job": {
+              "adapter00": [
+                {
+                  "loss": 1.1165258884429932,
+                  "grad_norm": 0.27175554633140564
+                },
+                {
+                  "loss": 1.0657429695129395,
+                  "grad_norm": 0.33127087354660034
+                },
+                {
+                  "loss": 1.0702290534973145,
+                  "grad_norm": 0.23538295924663544
+                }
+              ],
+              "adapter01": [
+                {
+                  "loss": 1.0462958812713623,
+                  "grad_norm": 0.3199433386325836
+                },
+                {
+                  "loss": 1.127976655960083,
+                  "grad_norm": 0.26797035336494446
+                },
+                {
+                  "loss": 0.7341539859771729,
+                  "grad_norm": 0.40513819456100464
+                }
+              ],
+              "adapter02": [
+                {
+                  "loss": 1.1124181747436523,
+                  "grad_norm": 0.20106250047683716
+                },
+                {
+                  "loss": 0.7996556162834167,
+                  "grad_norm": 0.3443624675273895
+                },
+                {
+                  "loss": 0.8279654383659363,
+                  "grad_norm": 0.32683175802230835
+                }
+              ],
+              "adapter03": [
+                {
+                  "loss": 0.7692844867706299,
+                  "grad_norm": 0.6656343936920166
+                },
+                {
+                  "loss": 0.6839945316314697,
+                  "grad_norm": 0.38727450370788574
+                },
+                {
+                  "loss": 0.777535080909729,
+                  "grad_norm": 0.6415150165557861
+                }
+              ],
+              "adapter04": [
+                {
+                  "loss": 1.0917243957519531,
+                  "grad_norm": 0.3785887658596039
+                },
+                {
+                  "loss": 0.7819241881370544,
+                  "grad_norm": 0.8981724977493286
+                },
+                {
+                  "loss": 1.082461953163147,
+                  "grad_norm": 0.23301340639591217
+                }
+              ],
+              "adapter05": [
+                {
+                  "loss": 0.9912723302841187,
+                  "grad_norm": 0.30933868885040283
+                },
+                {
+                  "loss": 0.8834966421127319,
+                  "grad_norm": 0.31217432022094727
+                },
+                {
+                  "loss": 1.0254263877868652,
+                  "grad_norm": 0.28666454553604126
+                }
+              ],
+              "adapter06": [
+                {
+                  "loss": 0.9611960649490356,
+                  "grad_norm": 0.3043278753757477
+                },
+                {
+                  "loss": 1.0351794958114624,
+                  "grad_norm": 0.31035447120666504
+                },
+                {
+                  "loss": 1.0431652069091797,
+                  "grad_norm": 0.2843121886253357
+                }
+              ],
+              "adapter07": [
+                {
+                  "loss": 1.0803700685501099,
+                  "grad_norm": 0.2054767906665802
+                },
+                {
+                  "loss": 0.6607439517974854,
+                  "grad_norm": 0.44781988859176636
+                },
+                {
+                  "loss": 0.9794409275054932,
+                  "grad_norm": 0.32504990696907043
+                }
+              ],
+              "adapter08": [
+                {
+                  "loss": 1.0824940204620361,
+                  "grad_norm": 0.2796192467212677
+                },
+                {
+                  "loss": 0.9709498882293701,
+                  "grad_norm": 1.430614709854126
+                },
+                {
+                  "loss": 0.9978333711624146,
+                  "grad_norm": 0.30405229330062866
+                }
+              ],
+              "adapter09": [
+                {
+                  "loss": 0.7607902884483337,
+                  "grad_norm": 0.7833441495895386
+                },
+                {
+                  "loss": 0.6842348575592041,
+                  "grad_norm": 0.33873915672302246
+                },
+                {
+                  "loss": 0.9252560138702393,
+                  "grad_norm": 0.33829253911972046
+                }
+              ],
+              "adapter10": [
+                {
+                  "loss": 0.7265416383743286,
+                  "grad_norm": 0.6137169599533081
+                },
+                {
+                  "loss": 0.9460322856903076,
+                  "grad_norm": 0.2866845428943634
+                },
+                {
+                  "loss": 0.8348219394683838,
+                  "grad_norm": 0.3389816880226135
+                }
+              ],
+              "adapter11": [
+                {
+                  "loss": 0.6740554571151733,
+                  "grad_norm": 0.5765936970710754
+                },
+                {
+                  "loss": 0.703465461730957,
+                  "grad_norm": 0.37915804982185364
+                },
+                {
+                  "loss": 1.059168815612793,
+                  "grad_norm": 0.24261091649532318
+                }
+              ],
+              "adapter12": [
+                {
+                  "loss": 0.7667007446289062,
+                  "grad_norm": 0.31174254417419434
+                },
+                {
+                  "loss": 0.9900882244110107,
+                  "grad_norm": 1.189814567565918
+                },
+                {
+                  "loss": 0.9180504083633423,
+                  "grad_norm": 0.29737380146980286
+                }
+              ],
+              "adapter13": [
+                {
+                  "loss": 0.7075568437576294,
+                  "grad_norm": 1.756509780883789
+                },
+                {
+                  "loss": 1.029816746711731,
+                  "grad_norm": 0.7570269107818604
+                },
+                {
+                  "loss": 0.7496063113212585,
+                  "grad_norm": 0.7380462884902954
+                }
+              ],
+              "adapter14": [
+                {
+                  "loss": 0.7031489014625549,
+                  "grad_norm": 0.5054963231086731
+                },
+                {
+                  "loss": 0.7167173624038696,
+                  "grad_norm": 0.30574703216552734
+                },
+                {
+                  "loss": 1.0585051774978638,
+                  "grad_norm": 0.2715131342411041
+                }
+              ],
+              "adapter15": [
+                {
+                  "loss": 0.6976152062416077,
+                  "grad_norm": 0.5244779586791992
+                },
+                {
+                  "loss": 0.7732447981834412,
+                  "grad_norm": 0.3346607983112335
+                },
+                {
+                  "loss": 0.7891347408294678,
+                  "grad_norm": 1.035232424736023
+                }
+              ]
+            },
+            "before": {
+              "adapter00": [
+                0.7979109287261963
+              ],
+              "adapter01": [
+                1.061617374420166
+              ],
+              "adapter02": [
+                1.1341612339019775
+              ],
+              "adapter03": [
+                1.106604814529419
+              ],
+              "adapter04": [
+                0.7160069346427917
+              ],
+              "adapter05": [
+                1.1207247972488403
+              ],
+              "adapter06": [
+                1.0820921659469604
+              ],
+              "adapter07": [
+                0.9035435914993286
+              ],
+              "adapter08": [
+                0.9051365852355957
+              ],
+              "adapter09": [
+                0.9214487075805664
+              ],
+              "adapter10": [
+                0.8983585238456726
+              ],
+              "adapter11": [
+                1.0241280794143677
+              ],
+              "adapter12": [
+                0.9499742984771729
+              ],
+              "adapter13": [
+                1.1735843420028687
+              ],
+              "adapter14": [
+                1.0679179430007935
+              ],
+              "adapter15": [
+                0.7671054601669312
+              ]
+            },
+            "after": {
+              "adapter00": [
+                0.7966177463531494
+              ],
+              "adapter01": [
+                1.0596832036972046
+              ],
+              "adapter02": [
+                1.1336216926574707
+              ],
+              "adapter03": [
+                1.1063512563705444
+              ],
+              "adapter04": [
+                0.7130498290061951
+              ],
+              "adapter05": [
+                1.1200816631317139
+              ],
+              "adapter06": [
+                1.0805268287658691
+              ],
+              "adapter07": [
+                0.9016071557998657
+              ],
+              "adapter08": [
+                0.9045814275741577
+              ],
+              "adapter09": [
+                0.9195457696914673
+              ],
+              "adapter10": [
+                0.8958543539047241
+              ],
+              "adapter11": [
+                1.0228550434112549
+              ],
+              "adapter12": [
+                0.9472246170043945
+              ],
+              "adapter13": [
+                1.1510870456695557
+              ],
+              "adapter14": [
+                1.067505955696106
+              ],
+              "adapter15": [
+                0.7626479864120483
+              ]
+            },
+            "reloaded": {
+              "adapter00": [
+                0.7966177463531494
+              ],
+              "adapter01": [
+                1.0596832036972046
+              ],
+              "adapter02": [
+                1.1336216926574707
+              ],
+              "adapter03": [
+                1.1063512563705444
+              ],
+              "adapter04": [
+                0.7130498290061951
+              ],
+              "adapter05": [
+                1.1200816631317139
+              ],
+              "adapter06": [
+                1.0805268287658691
+              ],
+              "adapter07": [
+                0.9016071557998657
+              ],
+              "adapter08": [
+                0.9045814275741577
+              ],
+              "adapter09": [
+                0.9195457696914673
+              ],
+              "adapter10": [
+                0.8958543539047241
+              ],
+              "adapter11": [
+                1.0228550434112549
+              ],
+              "adapter12": [
+                0.9472246170043945
+              ],
+              "adapter13": [
+                1.1510870456695557
+              ],
+              "adapter14": [
+                1.067505955696106
+              ],
+              "adapter15": [
+                0.7626479864120483
+              ]
+            },
+            "seconds_per_round": [
+              11.278692838999632,
+              11.432960848998846,
+              10.927792234999288
+            ],
+            "total_adapter_updates_per_second": 1.426896272604317,
+            "warm_adapter_updates_per_second": 1.431078813839232,
+            "peak_allocated_bytes": 9904315904,
+            "peak_reserved_bytes": 10649337856,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "adapter00": "3a487e0e0d96f179db39a66c2821d002d67b6dedd63a2c5aa402b4a3add712ec",
+              "adapter01": "aea5aba9e7e8bc6fe6089b24e036ab93afd865ffaafb9ad8a55a4489c9d1abd2",
+              "adapter02": "9f8fa41a724ef26f8e082f6166fe78119d0650177d42d1ac128092ec24c52ec1",
+              "adapter03": "fbe5cb50a7afbafa1533c51ab6aa0db214802057ca625d2f7e880ba92c636457",
+              "adapter04": "a09856af2dcfb0d68b7f7cb795ea23bd27213798bb13dcb706b1f23a5f455097",
+              "adapter05": "7dbfed0be147f04889788c8802ea6cc5c7698f5de659d7e74f1e4d34c01f88e2",
+              "adapter06": "5a62758fb94faf84b2c06131d89410515224ec22513ef4c2a8263a79ab1b5fba",
+              "adapter07": "eb9eb1b2a8d584ac32dce89ce617c5e3f378d102b8dbc68d9ed912932815b47f",
+              "adapter08": "1ebe4640727d8b52c88d3a77b69ca91057273eb78ca8ea73a30b4bfe250841ea",
+              "adapter09": "e2b9f6a8be75e082071e48801b57daa9225c74e1f8c6d25ec0880ea1bf2bf4e9",
+              "adapter10": "7389350513dbc0fa59b966fd111e7505ec1ff8db60d3b36cf6ef8b816aeefaa0",
+              "adapter11": "cfc93447b7d89e4c36419bdfcca8f1bd02a5bb4bae76fa5542dd1f071016a1cb",
+              "adapter12": "9cdfb63e58c5786b14a3f558e94e0b8bb124b939b758c75921bf051d116e5b17",
+              "adapter13": "fd4412b61263a97aa02247c643d894f71cab6154d7823f9c2ee0be3b6ef03178",
+              "adapter14": "e384536aaea9838da94258f774cf397b5dcc38575d033060eb3880e44ad838fd",
+              "adapter15": "3a01a2096ea21eb774e100cbcf6437bd0878c80917fb71520006e6bfce699327"
+            }
+          }
+        },
+        "packed_over_serial_total_throughput": 0.9126144024761486,
+        "packed_over_serial_warm_throughput": 0.9239257834099465,
+        "per_job_max_abs_adapter_difference": {
+          "adapter00": 0.0005987134645693004,
+          "adapter01": 0.0005967756733298302,
+          "adapter02": 0.0005910145118832588,
+          "adapter03": 0.0005919985705986619,
+          "adapter04": 0.0005958931869827211,
+          "adapter05": 0.0005999301793053746,
+          "adapter06": 0.0005944524309597909,
+          "adapter07": 0.0005977585096843541,
+          "adapter08": 0.0005988574121147394,
+          "adapter09": 0.0005943512660451233,
+          "adapter10": 0.0005957743851467967,
+          "adapter11": 0.0005942208226770163,
+          "adapter12": 0.0005924019496887922,
+          "adapter13": 0.0005858498043380678,
+          "adapter14": 0.000594772573094815,
+          "adapter15": 0.0005891151959076524
+        }
+      },
+      "parallel-2-resident": {
+        "source": [
+          "black-forest-labs/FLUX.2-klein-base-4B",
+          "a3b4f4849157f664bdbc776fd7453c2783562f4d"
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "job_manifest_sha256": "0b36c7f459858eb4ea97f928b727694437116898a9bd8720a004f45bb3e9f3c2",
+        "jobs": {
+          "shoot0001": {
+            "name": "shoot0001",
+            "seed": 42,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "2ea3adb56eced324a832b3f008c1b363219be2b94e7945065facf56ba9c516c4",
+              "848a585bfaa309841dd6ee7952424617cd4c6119c3b7fdf0ee0f029badfcf079",
+              "195f1e43cadadf53498bcea63a3ec06bfed3ebf30b9a1bd1532de2e9d119197a",
+              "c290b879689e0626660d843602515e045a380acb6876a1c1ec7ccf1f2ded968e",
+              "524047122dcf4253d892d33cccf52df81054851dad97ad814f43ccd320ebf23c",
+              "0a7acef5f38e216ad13fa01cb4b79d93895ad745618b5a24a03367039b9c3f90",
+              "6e47bce99286ac4d281bf8ea01263e2c1ed99d7bda59b9508cae8ab97d49c811",
+              "24747223fdb34cd80e11137320ce123718cd379fe57a3e75055e728dc544240a",
+              "195ed8b5313252e76bb202f90584b6b5d978b4c4286d97cf7f56c02d57257dc8"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "shoot0004": {
+            "name": "shoot0004",
+            "seed": 59,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "65904456461337eec20b4d1e951cbbc8dfcadcfae7ee8f7d7a965e23d0c06538",
+              "ebdeef8683e04b7d390a963e91f2e7c644d73308e8766a686e5c5bf1a0d264bb",
+              "141d2b378e07fb30095011cf1a000d5b1a7df614ed5280afd3aec1e26972ed14",
+              "38ba6b19c67c02efee7f9d121e95003d5ea746f2d33a22125cd2a6a66511ccc5",
+              "43601f19fc952310e1ea96f9c9e05f9150efd172f732a038022216a23439ca62",
+              "5ce9cbb2a1f2708794486a7e56100a8cabb66a34c144c2325b28b1c4a579e191",
+              "a6c71cebd0e8e37e321c902b989e1097136c8841cd1b3b22303fae17f324e71f",
+              "9bf6c9f051b6caeba7a581a6577173886674bf690d2d0bba29907b7b949cc94e",
+              "1a96aa813d4fb974cfc233f64ac08f1b0c5cbb16b714dc6c744569df384fc841"
+            ],
+            "val_ids": [
+              "7fbbe84bf71ec6fdf87a28c33cb8c717b9c717882c753fe9c30f81733a0796fc"
+            ]
+          }
+        },
+        "allocator_limit_gib": null,
+        "rank": 4,
+        "lr": 0.0001,
+        "arms": {
+          "packed": {
+            "mode": "packed",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 2,
+            "rounds": 5,
+            "jobs_per_batch": 2,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.8571584820747375,
+                  "grad_norm": 0.32995304465293884
+                },
+                {
+                  "loss": 0.6921162605285645,
+                  "grad_norm": 0.4015297591686249
+                },
+                {
+                  "loss": 1.1080807447433472,
+                  "grad_norm": 0.27747997641563416
+                },
+                {
+                  "loss": 0.7355738282203674,
+                  "grad_norm": 0.3876803517341614
+                },
+                {
+                  "loss": 1.1001582145690918,
+                  "grad_norm": 0.22793282568454742
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.051429271697998,
+                  "grad_norm": 0.25623929500579834
+                },
+                {
+                  "loss": 1.096147894859314,
+                  "grad_norm": 0.20709149539470673
+                },
+                {
+                  "loss": 0.748682975769043,
+                  "grad_norm": 0.3315320312976837
+                },
+                {
+                  "loss": 0.8296454548835754,
+                  "grad_norm": 0.6367523670196533
+                },
+                {
+                  "loss": 1.091954231262207,
+                  "grad_norm": 0.1941729336977005
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651663899421692
+              ],
+              "shoot0004": [
+                1.0395405292510986
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.958981990814209
+              ],
+              "shoot0004": [
+                1.0367300510406494
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.958981990814209
+              ],
+              "shoot0004": [
+                1.0367300510406494
+              ]
+            },
+            "seconds_per_round": [
+              1.8669018100008543,
+              1.2739571689999138,
+              1.2768500359998143,
+              1.311891569999716,
+              1.322586203001265
+            ],
+            "total_adapter_updates_per_second": 1.4179998772882452,
+            "warm_adapter_updates_per_second": 1.5451522819928463,
+            "peak_allocated_bytes": 8149349376,
+            "peak_reserved_bytes": 8298430464,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "shoot0001": "6ec5e31a3e84577dc1b6923ac9fef452169ba3705758bd5726d73653c21f90e6",
+              "shoot0004": "d2b9e8d247445cbb5a9e446fe11c89420d5fd4f5d29ca37cf12a44ca6f4cbc1d"
+            }
+          },
+          "serial": {
+            "mode": "serial",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 2,
+            "rounds": 5,
+            "jobs_per_batch": 1,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.857153594493866,
+                  "grad_norm": 0.3291332721710205
+                },
+                {
+                  "loss": 0.6920689344406128,
+                  "grad_norm": 0.400301992893219
+                },
+                {
+                  "loss": 1.108086347579956,
+                  "grad_norm": 0.27759674191474915
+                },
+                {
+                  "loss": 0.7356175780296326,
+                  "grad_norm": 0.39601463079452515
+                },
+                {
+                  "loss": 1.1001195907592773,
+                  "grad_norm": 0.22790876030921936
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.0514428615570068,
+                  "grad_norm": 0.2560936212539673
+                },
+                {
+                  "loss": 1.0961488485336304,
+                  "grad_norm": 0.20663271844387054
+                },
+                {
+                  "loss": 0.7488106489181519,
+                  "grad_norm": 0.3295576870441437
+                },
+                {
+                  "loss": 0.8297871351242065,
+                  "grad_norm": 0.6388586163520813
+                },
+                {
+                  "loss": 1.0919344425201416,
+                  "grad_norm": 0.19432733952999115
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651663899421692
+              ],
+              "shoot0004": [
+                1.0395405292510986
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.9589717388153076
+              ],
+              "shoot0004": [
+                1.0367978811264038
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.9589717388153076
+              ],
+              "shoot0004": [
+                1.0367978811264038
+              ]
+            },
+            "seconds_per_round": [
+              1.5646391640002548,
+              1.535674356000527,
+              1.9657631489990308,
+              2.1161938220011507,
+              1.5297626570009015
+            ],
+            "total_adapter_updates_per_second": 1.1478376895631457,
+            "warm_adapter_updates_per_second": 1.142387946175982,
+            "peak_allocated_bytes": 8053910528,
+            "peak_reserved_bytes": 8120172544,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "shoot0001": "03faf0242d5b53aa23f10effdfdce4eb92746f1b29f704b57429fc5661ec8e7a",
+              "shoot0004": "66f0f09b2566917527b38e906ba41ad86baf26d9f09d2347a5f6b2ac6a5a13a6"
+            }
+          }
+        },
+        "packed_over_serial_total_throughput": 1.2353661934797768,
+        "packed_over_serial_warm_throughput": 1.3525635377763512,
+        "per_job_max_abs_adapter_difference": {
+          "shoot0001": 0.000901650870218873,
+          "shoot0004": 0.0009212449658662081
+        }
+      },
+      "parallel-4-resident": {
+        "source": [
+          "black-forest-labs/FLUX.2-klein-base-4B",
+          "a3b4f4849157f664bdbc776fd7453c2783562f4d"
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "job_manifest_sha256": "f40308ab1f1b37291a22098bd046f68dcc5f9fd79e75cb0a15a173d930237c5d",
+        "jobs": {
+          "shoot0001": {
+            "name": "shoot0001",
+            "seed": 42,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "2ea3adb56eced324a832b3f008c1b363219be2b94e7945065facf56ba9c516c4",
+              "848a585bfaa309841dd6ee7952424617cd4c6119c3b7fdf0ee0f029badfcf079",
+              "195f1e43cadadf53498bcea63a3ec06bfed3ebf30b9a1bd1532de2e9d119197a",
+              "c290b879689e0626660d843602515e045a380acb6876a1c1ec7ccf1f2ded968e",
+              "524047122dcf4253d892d33cccf52df81054851dad97ad814f43ccd320ebf23c",
+              "0a7acef5f38e216ad13fa01cb4b79d93895ad745618b5a24a03367039b9c3f90",
+              "6e47bce99286ac4d281bf8ea01263e2c1ed99d7bda59b9508cae8ab97d49c811",
+              "24747223fdb34cd80e11137320ce123718cd379fe57a3e75055e728dc544240a",
+              "195ed8b5313252e76bb202f90584b6b5d978b4c4286d97cf7f56c02d57257dc8"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "shoot0004": {
+            "name": "shoot0004",
+            "seed": 59,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "65904456461337eec20b4d1e951cbbc8dfcadcfae7ee8f7d7a965e23d0c06538",
+              "ebdeef8683e04b7d390a963e91f2e7c644d73308e8766a686e5c5bf1a0d264bb",
+              "141d2b378e07fb30095011cf1a000d5b1a7df614ed5280afd3aec1e26972ed14",
+              "38ba6b19c67c02efee7f9d121e95003d5ea746f2d33a22125cd2a6a66511ccc5",
+              "43601f19fc952310e1ea96f9c9e05f9150efd172f732a038022216a23439ca62",
+              "5ce9cbb2a1f2708794486a7e56100a8cabb66a34c144c2325b28b1c4a579e191",
+              "a6c71cebd0e8e37e321c902b989e1097136c8841cd1b3b22303fae17f324e71f",
+              "9bf6c9f051b6caeba7a581a6577173886674bf690d2d0bba29907b7b949cc94e",
+              "1a96aa813d4fb974cfc233f64ac08f1b0c5cbb16b714dc6c744569df384fc841"
+            ],
+            "val_ids": [
+              "7fbbe84bf71ec6fdf87a28c33cb8c717b9c717882c753fe9c30f81733a0796fc"
+            ]
+          },
+          "shoot0007": {
+            "name": "shoot0007",
+            "seed": 76,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "859114b8235ade0423ec789f291afb087d3d4ec612dd32dababe88671403c433",
+              "46195931b42fc2ad1ac2d8391f599fb946348dd1befe08a83aa95f8bd0bd720d",
+              "0a11f055eec2f0642f18dee7f5dc3767ecf3f66ed39851410b669c435739c04d",
+              "fb7c79362e83143161715fe32c35a3316601f25eb4832a9b9f5c94463d80b8da",
+              "58d4e7c9667d208f2b4c5ddd03aeda1022680a1bb69e3ce96af10c8bc5ba72da",
+              "438e4e7f5a27d2a6a6683fe10541ddbf6dee3b51cfafa094c231b9d11cecb52e",
+              "45c3d40cba5275cc1e7546ea502b2d369692c507f537d4e65bda91cafd641394",
+              "5e5928b54474b360824cc373dadb387d5f86cd6e589f842e141e727b3336340b",
+              "282d95e5f6d33f2852c17d7b47fffe23121f1fe46589e00c3a21f883c332d938"
+            ],
+            "val_ids": [
+              "cb571a33320f4986bc13c4ac1a02f8a37babdc1a6a805ed164bec682f3a1a761"
+            ]
+          },
+          "shoot0050": {
+            "name": "shoot0050",
+            "seed": 93,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "ea98de62a6e81f2cfe7d408135ea87ad06abe6c257b099940709e54284ae83e1",
+              "b7b4c29cd25f0ee2cc6ded2325c8958ef01e52745e7ce574bc4219688b0e826b",
+              "b4b26ac40e5c6b2c471023d76e87ae16ef843c43c2bcea60a0c1aa804adf2ece",
+              "88ecfa98f3543882ec59e75c0c51ab4a0866d5187b25274254100182fc107c1b",
+              "2e7a656aaa6ed37caae2692cbd8938c6bc3400781f0843cf3f496737efc9ea03",
+              "ff88d11d8669e69cd1b1dbd2e7e4d339799868b613e038b73ed2df8921cba7ac",
+              "ca79c59dfdfdec431cdae892bae826177dd5ceb46a31123d6277d11e2675a289",
+              "c83943238c56fb3a0e15f2cd83b0c3bbb3963f88859a7325f6e86446c828e5ac",
+              "ee2b5a6721b60c20897e1945ed0b5284623afa961d880d9ea2e36f51af7101f9"
+            ],
+            "val_ids": [
+              "60ae3addb9c5c6425f7563db4e43562117a1540769acbae813ca5d0cabc78449"
+            ]
+          }
+        },
+        "allocator_limit_gib": null,
+        "rank": 4,
+        "lr": 0.0001,
+        "arms": {
+          "serial": {
+            "mode": "serial",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 4,
+            "rounds": 5,
+            "jobs_per_batch": 1,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.857153594493866,
+                  "grad_norm": 0.3287896513938904
+                },
+                {
+                  "loss": 0.6921916007995605,
+                  "grad_norm": 0.3984120190143585
+                },
+                {
+                  "loss": 1.1081029176712036,
+                  "grad_norm": 0.278213232755661
+                },
+                {
+                  "loss": 0.7355401515960693,
+                  "grad_norm": 0.3868478834629059
+                },
+                {
+                  "loss": 1.1001219749450684,
+                  "grad_norm": 0.22797136008739471
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.0514428615570068,
+                  "grad_norm": 0.2561127245426178
+                },
+                {
+                  "loss": 1.0961767435073853,
+                  "grad_norm": 0.20732611417770386
+                },
+                {
+                  "loss": 0.748830258846283,
+                  "grad_norm": 0.3300357758998871
+                },
+                {
+                  "loss": 0.8299201130867004,
+                  "grad_norm": 0.642515242099762
+                },
+                {
+                  "loss": 1.0919597148895264,
+                  "grad_norm": 0.19442200660705566
+                }
+              ],
+              "shoot0007": [
+                {
+                  "loss": 0.910225510597229,
+                  "grad_norm": 0.3238258361816406
+                },
+                {
+                  "loss": 0.8490779995918274,
+                  "grad_norm": 0.31149762868881226
+                },
+                {
+                  "loss": 1.0597317218780518,
+                  "grad_norm": 0.2802305817604065
+                },
+                {
+                  "loss": 0.658083438873291,
+                  "grad_norm": 0.3294195234775543
+                },
+                {
+                  "loss": 1.0191457271575928,
+                  "grad_norm": 0.6014056205749512
+                }
+              ],
+              "shoot0050": [
+                {
+                  "loss": 1.0246384143829346,
+                  "grad_norm": 0.2739896774291992
+                },
+                {
+                  "loss": 0.7012588977813721,
+                  "grad_norm": 0.3314022421836853
+                },
+                {
+                  "loss": 1.0258151292800903,
+                  "grad_norm": 0.651221752166748
+                },
+                {
+                  "loss": 0.9664581418037415,
+                  "grad_norm": 0.29610782861709595
+                },
+                {
+                  "loss": 0.7789491415023804,
+                  "grad_norm": 0.292854905128479
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651771783828735
+              ],
+              "shoot0004": [
+                1.0395382642745972
+              ],
+              "shoot0007": [
+                1.0121740102767944
+              ],
+              "shoot0050": [
+                0.9028319120407104
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.9589096307754517
+              ],
+              "shoot0004": [
+                1.0368298292160034
+              ],
+              "shoot0007": [
+                1.009958028793335
+              ],
+              "shoot0050": [
+                0.8978723883628845
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.9589096307754517
+              ],
+              "shoot0004": [
+                1.0368298292160034
+              ],
+              "shoot0007": [
+                1.009958028793335
+              ],
+              "shoot0050": [
+                0.8978723883628845
+              ]
+            },
+            "seconds_per_round": [
+              3.4978590859991527,
+              2.484068687001127,
+              2.4932562639987736,
+              2.4885437520006235,
+              2.495282275998761
+            ],
+            "total_adapter_updates_per_second": 1.4859933905549332,
+            "warm_adapter_updates_per_second": 1.6058452716502958,
+            "peak_allocated_bytes": 8307095552,
+            "peak_reserved_bytes": 8457814016,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "shoot0001": "531a3442452601ba392d3c8ef6a0bbc4a35e62559c7f5cba27444b074ad95a6b",
+              "shoot0004": "4a9963c0a9da4f6f7f6bfc589490af8f9669d9033c3a5b82204d678d1a3ff03c",
+              "shoot0007": "f4066c8b4ae9462918418c711557d1a86fde34d1573d499f4a6cfd6ba5bc94c2",
+              "shoot0050": "6b290ed7f471ad1f46c2e1530d61a8a86a2efbed7f843d8320f540b98b89ff28"
+            }
+          },
+          "packed": {
+            "mode": "packed",
+            "placement": "resident",
+            "resident_blocks": 0,
+            "jobs": 4,
+            "rounds": 5,
+            "jobs_per_batch": 4,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.8571585416793823,
+                  "grad_norm": 0.328814834356308
+                },
+                {
+                  "loss": 0.692151665687561,
+                  "grad_norm": 0.4007473289966583
+                },
+                {
+                  "loss": 1.1080894470214844,
+                  "grad_norm": 0.2775619924068451
+                },
+                {
+                  "loss": 0.7355950474739075,
+                  "grad_norm": 0.3980214297771454
+                },
+                {
+                  "loss": 1.1001272201538086,
+                  "grad_norm": 0.22759607434272766
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.051427960395813,
+                  "grad_norm": 0.25600528717041016
+                },
+                {
+                  "loss": 1.0961354970932007,
+                  "grad_norm": 0.20738264918327332
+                },
+                {
+                  "loss": 0.748705267906189,
+                  "grad_norm": 0.3313286304473877
+                },
+                {
+                  "loss": 0.8295890688896179,
+                  "grad_norm": 0.6314408183097839
+                },
+                {
+                  "loss": 1.0919792652130127,
+                  "grad_norm": 0.19404059648513794
+                }
+              ],
+              "shoot0007": [
+                {
+                  "loss": 0.9101930856704712,
+                  "grad_norm": 0.3224838674068451
+                },
+                {
+                  "loss": 0.849062442779541,
+                  "grad_norm": 0.30991193652153015
+                },
+                {
+                  "loss": 1.0597494840621948,
+                  "grad_norm": 0.2806641459465027
+                },
+                {
+                  "loss": 0.658193826675415,
+                  "grad_norm": 0.32841798663139343
+                },
+                {
+                  "loss": 1.0193045139312744,
+                  "grad_norm": 0.5992445945739746
+                }
+              ],
+              "shoot0050": [
+                {
+                  "loss": 1.024645447731018,
+                  "grad_norm": 0.2746258080005646
+                },
+                {
+                  "loss": 0.7012165784835815,
+                  "grad_norm": 0.3308592736721039
+                },
+                {
+                  "loss": 1.0257548093795776,
+                  "grad_norm": 0.663045346736908
+                },
+                {
+                  "loss": 0.9665228724479675,
+                  "grad_norm": 0.29686239361763
+                },
+                {
+                  "loss": 0.7789844274520874,
+                  "grad_norm": 0.29305288195610046
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651771783828735
+              ],
+              "shoot0004": [
+                1.0395382642745972
+              ],
+              "shoot0007": [
+                1.0121740102767944
+              ],
+              "shoot0050": [
+                0.9028319120407104
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.9590535759925842
+              ],
+              "shoot0004": [
+                1.0367977619171143
+              ],
+              "shoot0007": [
+                1.0099081993103027
+              ],
+              "shoot0050": [
+                0.8979737162590027
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.9590535759925842
+              ],
+              "shoot0004": [
+                1.0367977619171143
+              ],
+              "shoot0007": [
+                1.0099081993103027
+              ],
+              "shoot0050": [
+                0.8979737162590027
+              ]
+            },
+            "seconds_per_round": [
+              2.4526152950002142,
+              2.164169937999759,
+              2.1740872640002635,
+              2.167481176000365,
+              2.215120652999758
+            ],
+            "total_adapter_updates_per_second": 1.7899535468086738,
+            "warm_adapter_updates_per_second": 1.8426520531826147,
+            "peak_allocated_bytes": 8498269184,
+            "peak_reserved_bytes": 8778678272,
+            "training_host_to_device_bytes": null,
+            "adapter_sha256": {
+              "shoot0001": "5756bfb38ab4117a89b1cf0781fd56dba8b17a337a22929282d54ff20f58e793",
+              "shoot0004": "bd3d32df44a3254f041c67966d728d92cb252a6e46f26c3c1b0fb43fb192122a",
+              "shoot0007": "04c2e24935166671d8a6ee8a775f43e20cf8556c6a8fd91387be17dc31e235bc",
+              "shoot0050": "66fcb97ca817a91558e485f4e999dca3f2f61e317c74e520683938ce32da9b6c"
+            }
+          }
+        },
+        "packed_over_serial_total_throughput": 1.2045501401188796,
+        "packed_over_serial_warm_throughput": 1.147465503503309,
+        "per_job_max_abs_adapter_difference": {
+          "shoot0001": 0.0009234929457306862,
+          "shoot0004": 0.0009209381532855332,
+          "shoot0007": 0.0009466477204114199,
+          "shoot0050": 0.0009037876734510064
+        }
+      },
+      "parallel-4-streamed": {
+        "source": [
+          "black-forest-labs/FLUX.2-klein-base-4B",
+          "a3b4f4849157f664bdbc776fd7453c2783562f4d"
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "job_manifest_sha256": "f40308ab1f1b37291a22098bd046f68dcc5f9fd79e75cb0a15a173d930237c5d",
+        "jobs": {
+          "shoot0001": {
+            "name": "shoot0001",
+            "seed": 42,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "2ea3adb56eced324a832b3f008c1b363219be2b94e7945065facf56ba9c516c4",
+              "848a585bfaa309841dd6ee7952424617cd4c6119c3b7fdf0ee0f029badfcf079",
+              "195f1e43cadadf53498bcea63a3ec06bfed3ebf30b9a1bd1532de2e9d119197a",
+              "c290b879689e0626660d843602515e045a380acb6876a1c1ec7ccf1f2ded968e",
+              "524047122dcf4253d892d33cccf52df81054851dad97ad814f43ccd320ebf23c",
+              "0a7acef5f38e216ad13fa01cb4b79d93895ad745618b5a24a03367039b9c3f90",
+              "6e47bce99286ac4d281bf8ea01263e2c1ed99d7bda59b9508cae8ab97d49c811",
+              "24747223fdb34cd80e11137320ce123718cd379fe57a3e75055e728dc544240a",
+              "195ed8b5313252e76bb202f90584b6b5d978b4c4286d97cf7f56c02d57257dc8"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "shoot0004": {
+            "name": "shoot0004",
+            "seed": 59,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "65904456461337eec20b4d1e951cbbc8dfcadcfae7ee8f7d7a965e23d0c06538",
+              "ebdeef8683e04b7d390a963e91f2e7c644d73308e8766a686e5c5bf1a0d264bb",
+              "141d2b378e07fb30095011cf1a000d5b1a7df614ed5280afd3aec1e26972ed14",
+              "38ba6b19c67c02efee7f9d121e95003d5ea746f2d33a22125cd2a6a66511ccc5",
+              "43601f19fc952310e1ea96f9c9e05f9150efd172f732a038022216a23439ca62",
+              "5ce9cbb2a1f2708794486a7e56100a8cabb66a34c144c2325b28b1c4a579e191",
+              "a6c71cebd0e8e37e321c902b989e1097136c8841cd1b3b22303fae17f324e71f",
+              "9bf6c9f051b6caeba7a581a6577173886674bf690d2d0bba29907b7b949cc94e",
+              "1a96aa813d4fb974cfc233f64ac08f1b0c5cbb16b714dc6c744569df384fc841"
+            ],
+            "val_ids": [
+              "7fbbe84bf71ec6fdf87a28c33cb8c717b9c717882c753fe9c30f81733a0796fc"
+            ]
+          },
+          "shoot0007": {
+            "name": "shoot0007",
+            "seed": 76,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "859114b8235ade0423ec789f291afb087d3d4ec612dd32dababe88671403c433",
+              "46195931b42fc2ad1ac2d8391f599fb946348dd1befe08a83aa95f8bd0bd720d",
+              "0a11f055eec2f0642f18dee7f5dc3767ecf3f66ed39851410b669c435739c04d",
+              "fb7c79362e83143161715fe32c35a3316601f25eb4832a9b9f5c94463d80b8da",
+              "58d4e7c9667d208f2b4c5ddd03aeda1022680a1bb69e3ce96af10c8bc5ba72da",
+              "438e4e7f5a27d2a6a6683fe10541ddbf6dee3b51cfafa094c231b9d11cecb52e",
+              "45c3d40cba5275cc1e7546ea502b2d369692c507f537d4e65bda91cafd641394",
+              "5e5928b54474b360824cc373dadb387d5f86cd6e589f842e141e727b3336340b",
+              "282d95e5f6d33f2852c17d7b47fffe23121f1fe46589e00c3a21f883c332d938"
+            ],
+            "val_ids": [
+              "cb571a33320f4986bc13c4ac1a02f8a37babdc1a6a805ed164bec682f3a1a761"
+            ]
+          },
+          "shoot0050": {
+            "name": "shoot0050",
+            "seed": 93,
+            "feature_index_sha256": "c514c7afb9c8ff30e9c1bf3f1dd8ad146f23e200d17125badfb3f90d9e11e1db",
+            "train_ids": [
+              "ea98de62a6e81f2cfe7d408135ea87ad06abe6c257b099940709e54284ae83e1",
+              "b7b4c29cd25f0ee2cc6ded2325c8958ef01e52745e7ce574bc4219688b0e826b",
+              "b4b26ac40e5c6b2c471023d76e87ae16ef843c43c2bcea60a0c1aa804adf2ece",
+              "88ecfa98f3543882ec59e75c0c51ab4a0866d5187b25274254100182fc107c1b",
+              "2e7a656aaa6ed37caae2692cbd8938c6bc3400781f0843cf3f496737efc9ea03",
+              "ff88d11d8669e69cd1b1dbd2e7e4d339799868b613e038b73ed2df8921cba7ac",
+              "ca79c59dfdfdec431cdae892bae826177dd5ceb46a31123d6277d11e2675a289",
+              "c83943238c56fb3a0e15f2cd83b0c3bbb3963f88859a7325f6e86446c828e5ac",
+              "ee2b5a6721b60c20897e1945ed0b5284623afa961d880d9ea2e36f51af7101f9"
+            ],
+            "val_ids": [
+              "60ae3addb9c5c6425f7563db4e43562117a1540769acbae813ca5d0cabc78449"
+            ]
+          }
+        },
+        "allocator_limit_gib": null,
+        "rank": 4,
+        "lr": 0.0001,
+        "arms": {
+          "packed": {
+            "mode": "packed",
+            "placement": "streamed",
+            "resident_blocks": 0,
+            "jobs": 4,
+            "rounds": 4,
+            "jobs_per_batch": 4,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.8571585416793823,
+                  "grad_norm": 0.3283839225769043
+                },
+                {
+                  "loss": 0.6921470761299133,
+                  "grad_norm": 0.3995979130268097
+                },
+                {
+                  "loss": 1.108089804649353,
+                  "grad_norm": 0.27794578671455383
+                },
+                {
+                  "loss": 0.7356562614440918,
+                  "grad_norm": 0.39035847783088684
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.051427960395813,
+                  "grad_norm": 0.25683096051216125
+                },
+                {
+                  "loss": 1.096143126487732,
+                  "grad_norm": 0.20819561183452606
+                },
+                {
+                  "loss": 0.7486433982849121,
+                  "grad_norm": 0.3300415873527527
+                },
+                {
+                  "loss": 0.8295812606811523,
+                  "grad_norm": 0.6275108456611633
+                }
+              ],
+              "shoot0007": [
+                {
+                  "loss": 0.9101930856704712,
+                  "grad_norm": 0.3224334418773651
+                },
+                {
+                  "loss": 0.8490793704986572,
+                  "grad_norm": 0.3100808262825012
+                },
+                {
+                  "loss": 1.059794545173645,
+                  "grad_norm": 0.28028398752212524
+                },
+                {
+                  "loss": 0.6581447124481201,
+                  "grad_norm": 0.3297120928764343
+                }
+              ],
+              "shoot0050": [
+                {
+                  "loss": 1.024645447731018,
+                  "grad_norm": 0.27447709441185
+                },
+                {
+                  "loss": 0.7012349963188171,
+                  "grad_norm": 0.3291192054748535
+                },
+                {
+                  "loss": 1.0256962776184082,
+                  "grad_norm": 0.6572087407112122
+                },
+                {
+                  "loss": 0.9664142727851868,
+                  "grad_norm": 0.29644134640693665
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651771783828735
+              ],
+              "shoot0004": [
+                1.0395382642745972
+              ],
+              "shoot0007": [
+                1.0121740102767944
+              ],
+              "shoot0050": [
+                0.9028319120407104
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.9594875574111938
+              ],
+              "shoot0004": [
+                1.0375274419784546
+              ],
+              "shoot0007": [
+                1.0098952054977417
+              ],
+              "shoot0050": [
+                0.8986278772354126
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.9594875574111938
+              ],
+              "shoot0004": [
+                1.0375274419784546
+              ],
+              "shoot0007": [
+                1.0098952054977417
+              ],
+              "shoot0050": [
+                0.8986278772354126
+              ]
+            },
+            "seconds_per_round": [
+              56.459250566000264,
+              31.4520989979992,
+              22.52473114299937,
+              21.283095382001193
+            ],
+            "total_adapter_updates_per_second": 0.12147054419159985,
+            "warm_adapter_updates_per_second": 0.17758258576343494,
+            "peak_allocated_bytes": 1431072256,
+            "peak_reserved_bytes": 1698693120,
+            "training_host_to_device_bytes": 58888151040,
+            "adapter_sha256": {
+              "shoot0001": "53140a970ee9497c92c5cbdd4aebeb3918d119468a0d5a5bf9fbb94023bbf2e7",
+              "shoot0004": "df12fa3c96e6a25b26a4e910378ae2b12f56ca7a3cc39b089a54310b80e4b1f7",
+              "shoot0007": "820c249665f0ed77ecb5e31dc0e55c08608643e295e165390097b3a32b619b37",
+              "shoot0050": "0f557d94510c82b8dd06b427ff78942cf0f049a14021a8d7bd4cf12d1e44c3a9"
+            }
+          },
+          "serial": {
+            "mode": "serial",
+            "placement": "streamed",
+            "resident_blocks": 0,
+            "jobs": 4,
+            "rounds": 4,
+            "jobs_per_batch": 1,
+            "per_job": {
+              "shoot0001": [
+                {
+                  "loss": 0.857153594493866,
+                  "grad_norm": 0.32898882031440735
+                },
+                {
+                  "loss": 0.6921590566635132,
+                  "grad_norm": 0.40373456478118896
+                },
+                {
+                  "loss": 1.1081130504608154,
+                  "grad_norm": 0.2781677842140198
+                },
+                {
+                  "loss": 0.7355802059173584,
+                  "grad_norm": 0.38839682936668396
+                }
+              ],
+              "shoot0004": [
+                {
+                  "loss": 1.0514428615570068,
+                  "grad_norm": 0.2559375762939453
+                },
+                {
+                  "loss": 1.096157193183899,
+                  "grad_norm": 0.20676372945308685
+                },
+                {
+                  "loss": 0.7488083839416504,
+                  "grad_norm": 0.3291495740413666
+                },
+                {
+                  "loss": 0.8298560380935669,
+                  "grad_norm": 0.6363339424133301
+                }
+              ],
+              "shoot0007": [
+                {
+                  "loss": 0.910225510597229,
+                  "grad_norm": 0.3241642713546753
+                },
+                {
+                  "loss": 0.8490593433380127,
+                  "grad_norm": 0.31225162744522095
+                },
+                {
+                  "loss": 1.0597634315490723,
+                  "grad_norm": 0.2806382179260254
+                },
+                {
+                  "loss": 0.6580647230148315,
+                  "grad_norm": 0.33064529299736023
+                }
+              ],
+              "shoot0050": [
+                {
+                  "loss": 1.0246384143829346,
+                  "grad_norm": 0.2740001976490021
+                },
+                {
+                  "loss": 0.70124751329422,
+                  "grad_norm": 0.33087363839149475
+                },
+                {
+                  "loss": 1.0256938934326172,
+                  "grad_norm": 0.6535530090332031
+                },
+                {
+                  "loss": 0.9664932489395142,
+                  "grad_norm": 0.29798343777656555
+                }
+              ]
+            },
+            "before": {
+              "shoot0001": [
+                0.9651771783828735
+              ],
+              "shoot0004": [
+                1.0395382642745972
+              ],
+              "shoot0007": [
+                1.0121740102767944
+              ],
+              "shoot0050": [
+                0.9028319120407104
+              ]
+            },
+            "after": {
+              "shoot0001": [
+                0.9594740867614746
+              ],
+              "shoot0004": [
+                1.0374515056610107
+              ],
+              "shoot0007": [
+                1.0098323822021484
+              ],
+              "shoot0050": [
+                0.8984490036964417
+              ]
+            },
+            "reloaded": {
+              "shoot0001": [
+                0.9594740867614746
+              ],
+              "shoot0004": [
+                1.0374515056610107
+              ],
+              "shoot0007": [
+                1.0098323822021484
+              ],
+              "shoot0050": [
+                0.8984490036964417
+              ]
+            },
+            "seconds_per_round": [
+              87.6465028599996,
+              80.20906615000058,
+              78.0217463379995,
+              78.22730676399988
+            ],
+            "total_adapter_updates_per_second": 0.04936677513494683,
+            "warm_adapter_updates_per_second": 0.05113303992514281,
+            "peak_allocated_bytes": 1294640640,
+            "peak_reserved_bytes": 1721761792,
+            "training_host_to_device_bytes": 235552604160,
+            "adapter_sha256": {
+              "shoot0001": "e1a36d54e01c9a3e1afa240d6c1b29372a49505a11054fb321234d8003ad7be4",
+              "shoot0004": "9aa25070a71a8f3d2fe405cb04b67816a84d346bad108dfa3d90c323b6c17a8d",
+              "shoot0007": "f699c34da6fc359cf562abf28bbb8aa6580bd52cefa240b69a734ac6bc3a4aed",
+              "shoot0050": "2c1a642768a784fd85b34d8044efe4e2332cbaf0b04ec30887c9fcf795be4651"
+            }
+          }
+        },
+        "packed_over_serial_total_throughput": 2.4605728014348385,
+        "packed_over_serial_warm_throughput": 3.472951853115136,
+        "per_job_max_abs_adapter_difference": {
+          "shoot0001": 0.0007847179076634347,
+          "shoot0004": 0.0007703714654780924,
+          "shoot0007": 0.0007741405279375613,
+          "shoot0050": 0.0007734762039035559
+        }
+      },
+      "parallel-qwen20b-2": {
+        "source": [
+          "Qwen/Qwen-Image-2512",
+          "25468b98e3276ca6700de15c6628e51b7de54a26"
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "Tesla T4",
+        "job_manifest_sha256": "fde4147d5b4c9f9c3ed883c00eccebd91b8dd54f94571001dd8ba6fa8192a7bb",
+        "jobs": {
+          "firstshoot": {
+            "name": "firstshoot",
+            "seed": 129,
+            "feature_index_sha256": "4b949c2b1a67ad86e0cf9aaf75554c562305ebb2302486523007e69f11b5ec54",
+            "train_ids": [
+              "2ea3adb56eced324a832b3f008c1b363219be2b94e7945065facf56ba9c516c4"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          },
+          "secondshoot": {
+            "name": "secondshoot",
+            "seed": 130,
+            "feature_index_sha256": "4b949c2b1a67ad86e0cf9aaf75554c562305ebb2302486523007e69f11b5ec54",
+            "train_ids": [
+              "848a585bfaa309841dd6ee7952424617cd4c6119c3b7fdf0ee0f029badfcf079"
+            ],
+            "val_ids": [
+              "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782"
+            ]
+          }
+        },
+        "allocator_limit_gib": 11.0,
+        "rank": 2,
+        "lr": 0.0001,
+        "arms": {
+          "packed": {
+            "mode": "packed",
+            "placement": "streamed",
+            "resident_blocks": 4,
+            "jobs": 2,
+            "rounds": 1,
+            "jobs_per_batch": 2,
+            "per_job": {
+              "firstshoot": [
+                {
+                  "loss": 0.20837751030921936,
+                  "grad_norm": 0.002377620665356517
+                }
+              ],
+              "secondshoot": [
+                {
+                  "loss": 0.17106688022613525,
+                  "grad_norm": 0.002862317021936178
+                }
+              ]
+            },
+            "before": {
+              "firstshoot": [
+                0.3604426980018616
+              ],
+              "secondshoot": [
+                0.20959463715553284
+              ]
+            },
+            "after": {
+              "firstshoot": [
+                0.36044174432754517
+              ],
+              "secondshoot": [
+                0.20959016680717468
+              ]
+            },
+            "reloaded": {
+              "firstshoot": [
+                0.36044174432754517
+              ],
+              "secondshoot": [
+                0.20959016680717468
+              ]
+            },
+            "seconds_per_round": [
+              310.39718891400025
+            ],
+            "total_adapter_updates_per_second": 0.006443357322266623,
+            "warm_adapter_updates_per_second": null,
+            "peak_allocated_bytes": 7549862400,
+            "peak_reserved_bytes": 7639924736,
+            "training_host_to_device_bytes": 76122210304,
+            "adapter_sha256": {
+              "firstshoot": "f8eced07d6a633d078ab6c9fc73c525c2bc494fed813cdbae0ce66d13d164c6c",
+              "secondshoot": "a3a601905d4596c2df18ff9dc0f9dc292c9a981af0f1a385d2ba9f9865fe09f3"
+            }
+          },
+          "serial": {
+            "mode": "serial",
+            "placement": "streamed",
+            "resident_blocks": 4,
+            "jobs": 2,
+            "rounds": 1,
+            "jobs_per_batch": 1,
+            "per_job": {
+              "firstshoot": [
+                {
+                  "loss": 0.20837679505348206,
+                  "grad_norm": 0.0023896165657788515
+                }
+              ],
+              "secondshoot": [
+                {
+                  "loss": 0.17106692492961884,
+                  "grad_norm": 0.002859278116375208
+                }
+              ]
+            },
+            "before": {
+              "firstshoot": [
+                0.3604426980018616
+              ],
+              "secondshoot": [
+                0.20959463715553284
+              ]
+            },
+            "after": {
+              "firstshoot": [
+                0.3604419231414795
+              ],
+              "secondshoot": [
+                0.20959022641181946
+              ]
+            },
+            "reloaded": {
+              "firstshoot": [
+                0.3604419231414795
+              ],
+              "secondshoot": [
+                0.20959022641181946
+              ]
+            },
+            "seconds_per_round": [
+              572.1315681490005
+            ],
+            "total_adapter_updates_per_second": 0.003495699435831758,
+            "warm_adapter_updates_per_second": null,
+            "peak_allocated_bytes": 7291365888,
+            "peak_reserved_bytes": 7394557952,
+            "training_host_to_device_bytes": 152244420608,
+            "adapter_sha256": {
+              "firstshoot": "5938e4c5fc8d72d954549a21e72388564d177c0c30c239fdc4d781cca2171b01",
+              "secondshoot": "f6bda0c614d7b72310ec7aad099081c80b5b0806db629aa2bbeb097e6d9be68e"
+            }
+          }
+        },
+        "packed_over_serial_total_throughput": 1.843224064466374,
+        "per_job_max_abs_adapter_difference": {
+          "firstshoot": 0.00019126090046484023,
+          "secondshoot": 0.00019569473806768656
+        }
+      }
+    },
+    "cuda_capacity_pilot": {
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130",
+      "model": "flux",
+      "allocator_limit_gib": 6.0,
+      "jobs": 4,
+      "job_manifest_sha256": "f40308ab1f1b37291a22098bd046f68dcc5f9fd79e75cb0a15a173d930237c5d",
+      "rank": 4,
+      "lr": 0.0001,
+      "rounds_per_job": 2,
+      "trials": [
+        {
+          "id": "keep-resident-batch-4",
+          "jobs_per_batch": 4,
+          "placement": "resident",
+          "seconds_including_load_validation_export": 1779.2422315839995,
+          "log": "keep-resident-batch-4.log",
+          "exit_code": 1,
+          "status": "out_of_memory",
+          "detail": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 72.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 8.49 GiB is free. Including non-PyTorch memory, this process has 6.07 GiB memory in use. 6.00 GiB allowed; Of the allocated memory 5.97 GiB is allocated by PyTorch, and 1.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        },
+        {
+          "id": "keep-12-batch-4",
+          "jobs_per_batch": 4,
+          "placement": "12",
+          "seconds_including_load_validation_export": 2598.2958519179992,
+          "log": "keep-12-batch-4.log",
+          "exit_code": 0,
+          "status": "completed",
+          "receipt": "keep-12-batch-4/packed/receipt.json",
+          "receipt_sha256": "8e283745d8b568f48ab0a82635685a4413974c4d4d5f534daaa3d9a35defeb00",
+          "warm_updates_per_second": 0.6893435438492452,
+          "updates_per_second": 0.22841900351965186,
+          "peak_allocated_bytes": 4866483712,
+          "peak_reserved_bytes": 5322571776,
+          "training_host_to_device_bytes": 15703506944
+        }
+      ],
+      "fastest_completed": "keep-12-batch-4"
+    },
+    "four_independent_flux_cpu": {
+      "precision": "bfloat16",
+      "threads": 4,
+      "source_revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+      "total_updates_per_second": {
+        "packed": 0.06571288812923883,
+        "serial": 0.04962119396306354
+      },
+      "per_job_max_abs_adapter_difference": {
+        "shoot0001": 0.0005560606368817389,
+        "shoot0004": 0.0005391337908804417,
+        "shoot0007": 0.0005853435141034424,
+        "shoot0050": 0.0004585080605465919
+      },
+      "exact_reload": true
+    },
+    "qwen_paired_evaluation": {
+      "model": "Qwen/Qwen-Image-2512",
+      "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+      "adapter_sha256": "5938e4c5fc8d72d954549a21e72388564d177c0c30c239fdc4d781cca2171b01",
+      "input_source_sha256": "b2d0d5e281fd5ab7bf685dffa964614ab2ba23ae8d28c22c0bccc59d9cec5782",
+      "generation_prompt": "A red Cheez-It Original cracker box in a real tabletop scene.",
+      "seed": 48231,
+      "cfg": 1.0,
+      "denoising_steps": 6,
+      "size": 256,
+      "media": {
+        "base": {
+          "name": "base.png",
+          "sha256": "39689d673a022dfd8019f99692a46cb6480cd854f98561711305fa3265a02822"
+        },
+        "adapted": {
+          "name": "adapted.png",
+          "sha256": "1de17e603c36b826f691a8bc54d834494ca35e9ae6421b452d20f04eb3aa45a6"
+        }
+      },
+      "paired_batch": true,
+      "resident_blocks": 4,
+      "device": "cuda:0",
+      "gpu": "Tesla T4",
+      "compute_dtype": "torch.float32",
+      "true_cfg_active": false,
+      "pipeline_calls": 1,
+      "denoiser_forwards": 6,
+      "denoiser_calls_by_batch_size": {
+        "2": 6
+      },
+      "sampling_host_to_device_bytes": 231085281280,
+      "seconds_including_staging_and_decode": 938.9751902439984
+    }
+  }
+}
