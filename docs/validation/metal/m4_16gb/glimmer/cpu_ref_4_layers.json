@@ -1,0 +1,215 @@
+{
+ "schema": "poros.metal.receipt.v1",
+ "gate": "cpu-ref",
+ "model": "<path>",
+ "seq": 128,
+ "g": 1,
+ "steps": 1,
+ "first_microstep": 0,
+ "expected_records": 1,
+ "lora_dropout": 0.0,
+ "forward_only": false,
+ "pin": {
+  "chip": "apple-m4",
+  "gpu_cores": "10",
+  "macos_build": "26B131",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "torch_hash": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+  "transformers": "5.20.2",
+  "peft": "0.20.0",
+  "shader_sha256": "e4583316b09a4112c2e9dcbad22d3604e421f0f076fb52eb0f1203429639b24a",
+  "route": "linear",
+  "ssd_sha256": "f2172e00f30ad0cfc232e84c2e6a906e6e7d253daa7d544a2b5d2d6c3776bb10",
+  "poros_commit": "096f67880",
+  "engine_tree_hash": "1832c7cbda51aece4e75f0b24835f1303266d9b0aa5ecb5841ff86b956c0e0ba",
+  "wheel_hash": "none"
+ },
+ "adapter_init": {
+  "gpu": "280a938845f736c71de4c243f185ffb7f458ee178bf1854d6ebbd6daf8311f47",
+  "cpu": "280a938845f736c71de4c243f185ffb7f458ee178bf1854d6ebbd6daf8311f47"
+ },
+ "loss": {
+  "gpu": 15.30700397491455,
+  "cpu": 15.305578231811523
+ },
+ "first_loss": null,
+ "seconds": {
+  "gpu": 1.2332325829192996,
+  "cpu": 529.2266506669112
+ },
+ "hidden": [
+  0.0007427880358690942,
+  0.0020158086882214894,
+  0.0030949893200835537,
+  0.0034184712363972626
+ ],
+ "lora_b": {
+  "model.language_model.layers.0.mlp.down_proj.lora_B.default.weight": {
+   "dot": 0.1049372843116347,
+   "gpu_norm": 0.32396265349684894,
+   "cpu_norm": 0.3239234996348365
+  },
+  "model.language_model.layers.0.mlp.gate_proj.lora_B.default.weight": {
+   "dot": 0.08609670914826516,
+   "gpu_norm": 0.2934020190281211,
+   "cpu_norm": 0.29345236203240915
+  },
+  "model.language_model.layers.0.mlp.up_proj.lora_B.default.weight": {
+   "dot": 0.19762540201292525,
+   "gpu_norm": 0.4446094035223458,
+   "cpu_norm": 0.44450482839509364
+  },
+  "model.language_model.layers.0.self_attn.gate_proj.lora_B.default.weight": {
+   "dot": 0.019917345450809625,
+   "gpu_norm": 0.14116174821811422,
+   "cpu_norm": 0.14110156742704144
+  },
+  "model.language_model.layers.0.self_attn.k_proj.lora_B.default.weight": {
+   "dot": 0.016872572920371753,
+   "gpu_norm": 0.1300098181179405,
+   "cpu_norm": 0.12978297322646126
+  },
+  "model.language_model.layers.0.self_attn.o_proj.lora_B.default.weight": {
+   "dot": 0.15328285989906285,
+   "gpu_norm": 0.39148452021431385,
+   "cpu_norm": 0.39155166986143775
+  },
+  "model.language_model.layers.0.self_attn.q_proj.lora_B.default.weight": {
+   "dot": 0.011552049660270135,
+   "gpu_norm": 0.10753811112991528,
+   "cpu_norm": 0.10742648059634242
+  },
+  "model.language_model.layers.0.self_attn.v_proj.lora_B.default.weight": {
+   "dot": 0.0511638487940973,
+   "gpu_norm": 0.22617507012595148,
+   "cpu_norm": 0.22622144125942334
+  },
+  "model.language_model.layers.1.mlp.down_proj.lora_B.default.weight": {
+   "dot": 0.17435426835328424,
+   "gpu_norm": 0.41756007009034357,
+   "cpu_norm": 0.4175617396025585
+  },
+  "model.language_model.layers.1.mlp.gate_proj.lora_B.default.weight": {
+   "dot": 0.14074257172517585,
+   "gpu_norm": 0.37519041258885,
+   "cpu_norm": 0.37513466310893256
+  },
+  "model.language_model.layers.1.mlp.up_proj.lora_B.default.weight": {
+   "dot": 0.2586791164384253,
+   "gpu_norm": 0.5086896937024973,
+   "cpu_norm": 0.5085339971424276
+  },
+  "model.language_model.layers.1.self_attn.gate_proj.lora_B.default.weight": {
+   "dot": 0.05006801446741308,
+   "gpu_norm": 0.22379485251249612,
+   "cpu_norm": 0.22373047565391896
+  },
+  "model.language_model.layers.1.self_attn.k_proj.lora_B.default.weight": {
+   "dot": 0.019440516764201936,
+   "gpu_norm": 0.13937913894894144,
+   "cpu_norm": 0.13948362270618828
+  },
+  "model.language_model.layers.1.self_attn.o_proj.lora_B.default.weight": {
+   "dot": 0.5034485619838911,
+   "gpu_norm": 0.7095595312776752,
+   "cpu_norm": 0.7095347092776297
+  },
+  "model.language_model.layers.1.self_attn.q_proj.lora_B.default.weight": {
+   "dot": 0.007970462564299653,
+   "gpu_norm": 0.08928897637625437,
+   "cpu_norm": 0.08926919497614327
+  },
+  "model.language_model.layers.1.self_attn.v_proj.lora_B.default.weight": {
+   "dot": 0.2062637315727088,
+   "gpu_norm": 0.45428991647269407,
+   "cpu_norm": 0.45404859455848895
+  },
+  "model.language_model.layers.2.mlp.down_proj.lora_B.default.weight": {
+   "dot": 0.1614806411849712,
+   "gpu_norm": 0.4019509157744085,
+   "cpu_norm": 0.4017502353788479
+  },
+  "model.language_model.layers.2.mlp.gate_proj.lora_B.default.weight": {
+   "dot": 0.1319540728630724,
+   "gpu_norm": 0.3633828875924474,
+   "cpu_norm": 0.36313893667042274
+  },
+  "model.language_model.layers.2.mlp.up_proj.lora_B.default.weight": {
+   "dot": 0.21791002332240922,
+   "gpu_norm": 0.4668953821704636,
+   "cpu_norm": 0.4667337114060981
+  },
+  "model.language_model.layers.2.self_attn.gate_proj.lora_B.default.weight": {
+   "dot": 0.05831353593200217,
+   "gpu_norm": 0.2415366970586993,
+   "cpu_norm": 0.2414345371562737
+  },
+  "model.language_model.layers.2.self_attn.k_proj.lora_B.default.weight": {
+   "dot": 0.04442714023293797,
+   "gpu_norm": 0.2109517630384488,
+   "cpu_norm": 0.21061175431097373
+  },
+  "model.language_model.layers.2.self_attn.o_proj.lora_B.default.weight": {
+   "dot": 0.45843096546800344,
+   "gpu_norm": 0.6770594017988092,
+   "cpu_norm": 0.6771033174573045
+  },
+  "model.language_model.layers.2.self_attn.q_proj.lora_B.default.weight": {
+   "dot": 0.024856182799425343,
+   "gpu_norm": 0.1576676759844014,
+   "cpu_norm": 0.15765728016900038
+  },
+  "model.language_model.layers.2.self_attn.v_proj.lora_B.default.weight": {
+   "dot": 0.15955283441030682,
+   "gpu_norm": 0.39949986331776116,
+   "cpu_norm": 0.3993939890969378
+  },
+  "model.language_model.layers.3.mlp.down_proj.lora_B.default.weight": {
+   "dot": 0.21495889673668978,
+   "gpu_norm": 0.4636397050566354,
+   "cpu_norm": 0.46363867240747914
+  },
+  "model.language_model.layers.3.mlp.gate_proj.lora_B.default.weight": {
+   "dot": 0.10372484184746728,
+   "gpu_norm": 0.3220709555245269,
+   "cpu_norm": 0.3220689580680637
+  },
+  "model.language_model.layers.3.mlp.up_proj.lora_B.default.weight": {
+   "dot": 0.1332808334270612,
+   "gpu_norm": 0.36508146026572114,
+   "cpu_norm": 0.36508119869715644
+  },
+  "model.language_model.layers.3.self_attn.gate_proj.lora_B.default.weight": {
+   "dot": 0.04287477714327999,
+   "gpu_norm": 0.20711681199103207,
+   "cpu_norm": 0.20701515622352618
+  },
+  "model.language_model.layers.3.self_attn.k_proj.lora_B.default.weight": {
+   "dot": 0.05149052894388921,
+   "gpu_norm": 0.22689255237974396,
+   "cpu_norm": 0.2269452038824855
+  },
+  "model.language_model.layers.3.self_attn.o_proj.lora_B.default.weight": {
+   "dot": 1.0444266710959724,
+   "gpu_norm": 1.022114880976584,
+   "cpu_norm": 1.021836866475149
+  },
+  "model.language_model.layers.3.self_attn.q_proj.lora_B.default.weight": {
+   "dot": 0.016045382388194772,
+   "gpu_norm": 0.12669769337868153,
+   "cpu_norm": 0.12665058978096974
+  },
+  "model.language_model.layers.3.self_attn.v_proj.lora_B.default.weight": {
+   "dot": 0.07957441467892974,
+   "gpu_norm": 0.2821060122275959,
+   "cpu_norm": 0.28207895369173863
+  }
+ },
+ "pass": false,
+ "probe": null,
+ "failures": [
+  "no CUDA receipt names a first loss for <path>"
+ ],
+ "sealed_b2": "49f2669843a2adce1335b73a974b3d5b069265443ddca08f1bb29201457cbd55"
+}

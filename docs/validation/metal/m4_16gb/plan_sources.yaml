@@ -779,3 +779,129 @@
     load_time:
       ptr: /load_s
       unit: s
+- id: mac-muse-glimmer-1.5-30b-s256
+  receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s256/receipt.json
+  key:
+    model:
+      ptr: /model
+    quantization:
+      ptr: /config/quantization
+    seq_len:
+      ptr: /config/max_seq_length
+    block_size:
+      ptr: /config/block_size
+    batch: 1
+    grad_accum:
+      ptr: /config/gradient_accumulation_steps
+    lora_rank:
+      ptr: /config/lora_rank
+    lora_dropout: 0.0
+    load_strategy: metal_ssd
+    selfcheck: false
+    entry: dense
+    gpu:
+      ptr: /gpu/name
+  fields:
+    peak_vram_allocated:
+      ptr: /peak_vram_allocated_gb
+      unit: GB
+      method: 30 steps
+    gpu_visible:
+      ptr: /data/vram_reserved_mb
+      unit: MB
+      receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s256/events.jsonl
+      select:
+        event_type: step
+        step: 1
+      method: 30 steps
+    s_per_step:
+      ptr: /s_per_step
+      unit: s
+      method: 30 steps
+    load_time:
+      ptr: /load_s
+      unit: s
+- id: mac-muse-glimmer-1.5-30b-s512
+  receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s512/receipt.json
+  key:
+    model:
+      ptr: /model
+    quantization:
+      ptr: /config/quantization
+    seq_len:
+      ptr: /config/max_seq_length
+    block_size:
+      ptr: /config/block_size
+    batch: 1
+    grad_accum:
+      ptr: /config/gradient_accumulation_steps
+    lora_rank:
+      ptr: /config/lora_rank
+    lora_dropout: 0.0
+    load_strategy: metal_ssd
+    selfcheck: false
+    entry: dense
+    gpu:
+      ptr: /gpu/name
+  fields:
+    peak_vram_allocated:
+      ptr: /peak_vram_allocated_gb
+      unit: GB
+      method: 12 steps
+    gpu_visible:
+      ptr: /data/vram_reserved_mb
+      unit: MB
+      receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s512/events.jsonl
+      select:
+        event_type: step
+        step: 0
+      method: 12 steps
+    s_per_step:
+      ptr: /s_per_step
+      unit: s
+      method: 12 steps
+    load_time:
+      ptr: /load_s
+      unit: s
+- id: mac-muse-glimmer-1.5-30b-s1024
+  receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s1024/receipt.json
+  key:
+    model:
+      ptr: /model
+    quantization:
+      ptr: /config/quantization
+    seq_len:
+      ptr: /config/max_seq_length
+    block_size:
+      ptr: /config/block_size
+    batch: 1
+    grad_accum:
+      ptr: /config/gradient_accumulation_steps
+    lora_rank:
+      ptr: /config/lora_rank
+    lora_dropout: 0.0
+    load_strategy: metal_ssd
+    selfcheck: false
+    entry: dense
+    gpu:
+      ptr: /gpu/name
+  fields:
+    peak_vram_allocated:
+      ptr: /peak_vram_allocated_gb
+      unit: GB
+      method: 6 steps
+    gpu_visible:
+      ptr: /data/vram_reserved_mb
+      unit: MB
+      receipt: docs/validation/metal/m4_16gb/receipts/muse-glimmer-1.5-30b-s1024/events.jsonl
+      select:
+        event_type: step
+        step: 1
+      method: 6 steps
+    s_per_step:
+      ptr: /s_per_step
+      unit: s
+      method: 6 steps
+    load_time:
+      ptr: /load_s
+      unit: s

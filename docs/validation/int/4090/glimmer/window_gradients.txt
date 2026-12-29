@@ -1,0 +1,25 @@
+Muse Glimmer's adapter gradients on the real weights (the first 8 layers: 6 sliding with rotary, layers 3 and 7 full without),
+one chat row cut to 2,049 and to 3,692 tokens, the loss on its last 2,047. RTX 4090, 2026-12-23. "windowed kernel": 72e6a79a8;
+"today's build": 9950d0273, SDPA's math kernel under the sliding mask. fp32: the frozen products on both sides in fp32, by the
+4-bit weight as a bf16 run unpacks it. NOISE: 64 unlabelled tokens after the row, which change only the rounding.
+
+== 2049 tokens
+TRUTH  windowed kernel against transformers, frozen products in fp32: all 7.54e-04 | sliding layers 9.51e-04 | full layers 5.17e-04 | worst 3.30e-03 (layer 1 mlp.gate_proj.lora_B) | median tensor 1.56e-03 | loss +2.8e-04 | tensors 128
+       today's build (SDPA under the mask) against transformers, fp32: all 7.54e-04 | sliding layers 9.51e-04 | full layers 5.17e-04 | worst 3.30e-03 (layer 1 mlp.gate_proj.lora_B) | median tensor 1.56e-03 | loss +2.8e-04 | tensors 128
+KERNEL windowed kernel against today's build (SDPA under the mask), fp32: all 6.32e-07 | sliding layers 7.65e-07 | full layers 4.80e-07 | worst 4.46e-06 (layer 0 self_attn.q_proj.lora_B) | median tensor 1.39e-06 | loss +0.0e+00 | tensors 128
+NOISE  transformers against itself, another GEMM row count, bf16: all 1.74e-03 | sliding layers 1.98e-03 | full layers 1.48e-03 | worst 1.08e-02 (layer 6 self_attn.q_proj.lora_A) | median tensor 4.54e-03 | loss -3.1e-04 | tensors 128
+       windowed kernel against transformers, bf16: all 1.78e-03 | sliding layers 1.99e-03 | full layers 1.56e-03 | worst 1.06e-02 (layer 6 self_attn.q_proj.lora_A) | median tensor 4.55e-03 | loss -3.6e-04 | tensors 128
+       today's build against transformers, bf16: all 1.77e-03 | sliding layers 2.01e-03 | full layers 1.51e-03 | worst 1.16e-02 (layer 3 self_attn.q_proj.lora_A) | median tensor 4.55e-03 | loss +1.8e-05 | tensors 128
+       hf in bf16 against the truth: all 1.66e-03 | sliding layers 1.75e-03 | full layers 1.58e-03 | worst 1.01e-02 (layer 0 self_attn.q_proj.lora_A) | median tensor 3.72e-03 | loss +6.8e-04 | tensors 128
+       poros in bf16 against the truth: all 1.85e-03 | sliding layers 1.91e-03 | full layers 1.79e-03 | worst 1.05e-02 (layer 4 self_attn.q_proj.lora_B) | median tensor 4.24e-03 | loss +3.1e-04 | tensors 128
+       old in bf16 against the truth: all 1.82e-03 | sliding layers 1.95e-03 | full layers 1.70e-03 | worst 1.11e-02 (layer 0 self_attn.q_proj.lora_A) | median tensor 4.28e-03 | loss +6.9e-04 | tensors 128
+== 3692 tokens
+TRUTH  windowed kernel against transformers, frozen products in fp32: all 8.71e-04 | sliding layers 1.09e-03 | full layers 6.21e-04 | worst 3.94e-03 (layer 2 self_attn.k_proj.lora_B) | median tensor 1.73e-03 | loss -7.4e-05 | tensors 128
+       today's build (SDPA under the mask) against transformers, fp32: all 8.71e-04 | sliding layers 1.09e-03 | full layers 6.21e-04 | worst 3.95e-03 (layer 2 self_attn.k_proj.lora_B) | median tensor 1.73e-03 | loss -7.4e-05 | tensors 128
+KERNEL windowed kernel against today's build (SDPA under the mask), fp32: all 7.12e-07 | sliding layers 8.64e-07 | full layers 5.49e-07 | worst 4.18e-06 (layer 2 self_attn.q_proj.lora_A) | median tensor 1.62e-06 | loss +0.0e+00 | tensors 128
+NOISE  transformers against itself, another GEMM row count, bf16: all 1.56e-03 | sliding layers 1.76e-03 | full layers 1.36e-03 | worst 8.52e-03 (layer 6 self_attn.k_proj.lora_B) | median tensor 4.14e-03 | loss -6.1e-04 | tensors 128
+       windowed kernel against transformers, bf16: all 1.71e-03 | sliding layers 2.05e-03 | full layers 1.35e-03 | worst 8.97e-03 (layer 2 self_attn.k_proj.lora_B) | median tensor 4.31e-03 | loss -6.9e-04 | tensors 128
+       today's build against transformers, bf16: all 1.68e-03 | sliding layers 2.00e-03 | full layers 1.33e-03 | worst 9.26e-03 (layer 2 self_attn.k_proj.lora_B) | median tensor 4.28e-03 | loss -4.4e-04 | tensors 128
+       hf in bf16 against the truth: all 1.23e-03 | sliding layers 1.46e-03 | full layers 9.92e-04 | worst 8.37e-03 (layer 2 self_attn.k_proj.lora_B) | median tensor 3.28e-03 | loss +2.0e-04 | tensors 128
+       poros in bf16 against the truth: all 1.53e-03 | sliding layers 1.84e-03 | full layers 1.20e-03 | worst 8.76e-03 (layer 0 self_attn.q_proj.lora_A) | median tensor 3.83e-03 | loss -4.9e-04 | tensors 128
+       old in bf16 against the truth: all 1.47e-03 | sliding layers 1.79e-03 | full layers 1.12e-03 | worst 8.69e-03 (layer 0 self_attn.q_proj.lora_A) | median tensor 3.79e-03 | loss -2.4e-04 | tensors 128

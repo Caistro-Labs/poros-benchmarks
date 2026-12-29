@@ -1,0 +1,15 @@
+family_gate: tree <path> -> <path>
+start 2026-12-22T05:21:29Z
+PASS  env                                sha unknown dirty=0 {"gpu": "NVIDIA GeForce RTX 4090", "capability": [8, 9], "vram_gib": 23.52, "driver": "580.173.02", "torch": "2.14.1+cu130", "cuda": "13.0", "transformers": "5.22.2", "peft": "0.20.0", "bitsandbytes": "0.50.2", "triton": "3.8.0", "python": "3.12.3", "poros": "
+PASS  data                               6c8609d5be317280 <path>
+--- muse_glimmer (meta-models/Muse-Glimmer-1.5-30B @ 4bc2b405 trunc 8) 2026-12-22T05:21:40Z
+PASS  muse_glimmer:fetch                 FETCH cached <path>
+PASS  muse_glimmer:check                 model_type=muse_glimmer status=validated
+PASS  muse_glimmer:paths                 seq==eff==fast==resident digest 370896bce680795e | ran_path=fast fused_compute=True moe_expert_compute=None moe_expert_cache_gib=None compute_reason=None
+PASS  muse_glimmer:repeat                fast twice bitwise, digest 370896bce680795e
+PASS  muse_glimmer:ran                   every run: the path asked ran, no offload_reason, fused=True reason=none
+PASS  muse_glimmer:refcheck              {"updates": 100, "dev_mean": 0.0002336406707763672, "dev_max": 0.0009546279907226562, "noise_mean": 0.04971933841705322, "noise_max": 0.1861276626586914, "pass": true}
+PASS  muse_glimmer:parity                training gate (scripts/training_parity.py, 8 steps): resident==streamed loss_max_abs_diff=0.0 grads_max_abs_diff=0.0 first_losses=15.13964557647705/15.13964557647705
+PASS  muse_glimmer:resume                {"pass": true, "resumed_steps": [5, 6, 7], "steps_equal": true, "adapter_tensors": 128, "adapter_unequal_n": 0, "full_digest": "370896bce680795e3951ad5e334a76ba027ff3ba4a2fe4f1df5b7a5bf8732b4d", "resumed_digest": 
+end 2026-12-22T08:56:35Z
+FAILS=0

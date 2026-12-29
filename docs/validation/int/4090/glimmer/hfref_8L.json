@@ -1,0 +1,54 @@
+{
+ "model": "<path>",
+ "tokens": 410,
+ "hf_loss": 12.669045448303223,
+ "grads": 128,
+ "hf_ulp_fused0": {
+  "loss": 12.669415473937988,
+  "loss_abs_diff": 0.000370025634765625,
+  "loss_equal": false,
+  "grads_same_names": true,
+  "grads_equal": false,
+  "grad_max_abs_diff": 0.0004642494022846222,
+  "grad_max_rel_l2": 0.011106753721833229,
+  "grad_worst": [
+   "model.language_model.layers.6.self_attn.q_proj.lora_B.default.weight",
+   "model.language_model.layers.4.self_attn.k_proj.lora_B.default.weight",
+   "model.language_model.layers.4.self_attn.q_proj.lora_B.default.weight"
+  ],
+  "grad_global_rel_l2": 0.0022301572984305576,
+  "fused_compute": false
+ },
+ "poros_fused0": {
+  "loss": 12.669045448303223,
+  "loss_abs_diff": 0.0,
+  "loss_equal": true,
+  "grads_same_names": true,
+  "grads_equal": true,
+  "grad_max_abs_diff": 0.0,
+  "grad_max_rel_l2": 0.0,
+  "grad_worst": [
+   "model.language_model.layers.7.mlp.up_proj.lora_B.default.weight",
+   "model.language_model.layers.7.mlp.down_proj.lora_A.default.weight",
+   "model.language_model.layers.7.mlp.down_proj.lora_B.default.weight"
+  ],
+  "grad_global_rel_l2": 0.0,
+  "fused_compute": false
+ },
+ "poros_fused1": {
+  "loss": 12.669434547424316,
+  "loss_abs_diff": 0.00038909912109375,
+  "loss_equal": false,
+  "grads_same_names": true,
+  "grads_equal": false,
+  "grad_max_abs_diff": 0.0007496234029531479,
+  "grad_max_rel_l2": 0.010966725647449493,
+  "grad_worst": [
+   "model.language_model.layers.5.self_attn.q_proj.lora_B.default.weight",
+   "model.language_model.layers.6.self_attn.q_proj.lora_B.default.weight",
+   "model.language_model.layers.4.self_attn.q_proj.lora_B.default.weight"
+  ],
+  "grad_global_rel_l2": 0.0022738881880847426,
+  "fused_compute": true
+ }
+}
